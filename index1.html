@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử: Triết Lý Sống Phật Tử Thời Chúa Nguyễn Phúc Chu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Serif:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050714;
+      --glass: rgba(15, 22, 48, 0.72);
+      --glass-strong: rgba(10, 15, 36, 0.88);
+      --glass-border: rgba(148, 179, 255, 0.22);
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+      --accent-pink: #f472b6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --ui-font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --serif-font: 'Noto Serif', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--ui-font);
+      color: var(--text-main);
+      background: var(--bg-deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #cosmos {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nebula-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 18%, rgba(109, 40, 217, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 24%, rgba(14, 165, 233, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 55% at 50% 90%, rgba(217, 70, 239, 0.16), transparent 75%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.2rem, 2.4vw, 1.72rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #e0f2fe, #c4b5fd, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong { color: var(--accent-gold); font-size: 0.94rem; }
+    .stat-pill.green strong { color: var(--accent-green); }
+    .stat-pill.cyan strong { color: var(--accent-cyan); }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(167, 139, 250, 0.16);
+      color: #fff;
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.34));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .panel { display: none; animation: fadeIn 0.26s ease; }
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"], select, textarea {
+      background: rgba(5, 9, 24, 0.78);
+      border: 1px solid rgba(148, 179, 255, 0.28);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.12); }
+
+    .btn-success { background: rgba(16, 185, 129, 0.22); border-color: var(--accent-green); color: #a7f3d0; }
+    .btn-warn { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); color: #fde68a; }
+    .btn-danger { background: rgba(244, 63, 94, 0.18); border-color: var(--accent-red); color: #fecdd3; }
+
+    /* Formula & Skeleton Memory Banner */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .f-pillar {
+      background: rgba(6, 10, 28, 0.68);
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      border-top-width: 3px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .f-pillar h4 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .f-pillar ul {
+      padding-left: 17px;
+      color: #cbd5e1;
+    }
+    .f-pillar li { margin-bottom: 3px; }
+
+    /* Active Recall Essay Reader */
+    .essay-section {
+      background: rgba(8, 13, 34, 0.72);
+      border: 1px solid rgba(148, 179, 255, 0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .essay-section h3 {
+      font-size: 1.08rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .essay-section h4 {
+      font-size: 0.98rem;
+      color: var(--accent-gold);
+      margin: 14px 0 8px;
+    }
+
+    .essay-section p {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .essay-section ul {
+      padding-left: 20px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .essay-section li {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    /* Interactive Cloze Keywords */
+    .kw {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fef08a;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .kw.masked {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: transparent;
+      user-select: none;
+      text-shadow: none;
+    }
+
+    .kw.masked:hover {
+      background: rgba(167, 139, 250, 0.35);
+    }
+
+    .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+
+    /* Timeline & Golden Facts */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      margin-top: 12px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold));
+    }
+
+    .tl-item {
+      position: relative;
+      background: rgba(8, 13, 34, 0.76);
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+    }
+
+    .tl-year {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #050714;
+      background: linear-gradient(90deg, #fde68a, #38bdf8);
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .fact-tile {
+      background: rgba(8, 13, 34, 0.76);
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      border-radius: 15px;
+      padding: 14px 16px;
+    }
+
+    .fact-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+
+    .fact-desc {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    /* Flashcards 3D */
+    .fc-stage { perspective: 1200px; max-width: 660px; margin: 18px auto; }
+
+    .fc-card {
+      width: 100%;
+      min-height: 330px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(155deg, rgba(20, 29, 68, 0.92), rgba(9, 13, 35, 0.95));
+      border: 1px solid rgba(148, 179, 255, 0.32);
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(56, 189, 248, 0.08);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(31, 20, 68, 0.93), rgba(10, 16, 40, 0.96));
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .fc-q {
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      max-width: 540px;
+    }
+
+    .fc-a {
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      max-width: 540px;
+    }
+
+    .fc-note {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+
+    .fc-meta {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Quiz */
+    .quiz-box { max-width: 780px; margin: 0 auto; }
+
+    .quiz-prompt-card {
+      text-align: center;
+      padding: 26px 22px;
+      background: rgba(7, 11, 28, 0.75);
+      border: 1px solid rgba(148, 179, 255, 0.25);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q-text {
+      font-size: clamp(1.1rem, 2.3vw, 1.38rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .quiz-sub { font-size: 0.88rem; color: var(--text-muted); }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .options-grid.one-col { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      background: rgba(15, 23, 54, 0.84);
+      border: 1px solid rgba(148, 179, 255, 0.24);
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.28); border-color: var(--accent-green); color: #d1fae5; }
+    .opt-btn.wrong { background: rgba(244, 63, 94, 0.26); border-color: var(--accent-red); color: #ffe4e6; }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .guess-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .guess-form input { flex: 1 1 240px; font-size: 1rem; padding: 12px 15px; }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--accent-green); color: #d1fae5; }
+    .feedback-banner.bad { background: rgba(244, 63, 94, 0.18); border: 1px solid var(--accent-red); color: #ffe4e6; }
+
+    /* Essay Exam Simulator */
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(8, 12, 32, 0.84);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timer-badge {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-part {
+      background: rgba(8, 13, 34, 0.78);
+      border: 1px solid rgba(148, 179, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .exam-part-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .exam-part-head label {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 0.96rem;
+    }
+
+    .kw-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .kw-pill {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+    }
+
+    .kw-pill.hit {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .kw-pill.miss {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--accent-red);
+      color: #fecdd3;
+    }
+
+    .model-reveal {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px dashed rgba(167, 139, 250, 0.42);
+      font-size: 0.87rem;
+      color: #e9d5ff;
+      display: none;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.24));
+      border: 1px solid rgba(196, 181, 253, 0.4);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .score-hero .big-score {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .pill-info {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(167, 139, 250, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+
+    .tag-badge {
+      font-size: 0.74rem;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos"></canvas>
+  <div class="nebula-overlay"></div>
+
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <h1>✦ CÂU 1: TRIẾT LÝ SỐNG PHẬT TỬ THỜI CHÚA NGUYỄN PHÚC CHU</h1>
+          <p>Không gian vũ trụ ôn thi cấp tốc • Khung nhớ 3–3–2 • Ẩn từ khóa chủ động • Flashcard 3D • Đố sử &amp; Luyện viết tự luận</p>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-pill green">Thẻ đã thuộc: <strong id="stat-learned">0</strong>/22</div>
+          <div class="stat-pill">Cần ôn: <strong id="stat-starred">0</strong></div>
+          <div class="stat-pill cyan">Điểm luyện viết: <strong id="stat-best">—</strong></div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="study">🗺️ Khung nhớ &amp; Ẩn từ khóa</button>
+        <button class="tab-btn" data-tab="timeline">📅 Mốc năm &amp; Số liệu vàng</button>
+        <button class="tab-btn" data-tab="flashcards">🃏 Flashcard 3D (22 thẻ)</button>
+        <button class="tab-btn" data-tab="quiz">🎯 Đố sử &amp; Xếp luận điểm</button>
+        <button class="tab-btn" data-tab="exam">✍️ Luyện viết tự luận (10đ)</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: OUTLINE & ACTIVE RECALL ESSAY -->
+    <section id="tab-study" class="panel active">
+      <div class="card">
+        <div class="formula-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong style="font-size:1.05rem; color:#fde68a;">⚡ CÔNG THỨC NHỚ SIÊU TỐC BỐ CỤC THÂN BÀI: "3 – 3 – 2"</strong>
+            <span class="pill-info">Vương triều (3) → Tam Bảo (3) → Dân chúng (2)</span>
+          </div>
+          <div class="formula-grid">
+            <div class="f-pillar" style="border-top-color: var(--accent-cyan);">
+              <h4 style="color: var(--accent-cyan);">1. Lãnh đạo Bồ-tát đạo <span>3 ý</span></h4>
+              <ul>
+                <li><strong>Thọ giới</strong> (1695, Thạch Liêm, Thiền Lâm, Hưng Long)</li>
+                <li><strong>Thương dân</strong> (<em>Hộ pháp Kim thang thư</em>, thả tù, giảm thuế)</li>
+                <li><strong>Thân giáo</strong> (1714, an cư 1 tháng vườn Tỳ Da, phát chẩn)</li>
+              </ul>
+            </div>
+            <div class="f-pillar" style="border-top-color: var(--accent-purple);">
+              <h4 style="color: var(--accent-purple);">2. Hộ trì Tam Bảo — Phật quốc <span>3 ý</span></h4>
+              <ul>
+                <li><strong>Xây chùa</strong> (Thiên Mụ 1714, chuông 1710, bia 1715, Kính Thiên 1716, Giác Hoàng 1721)</li>
+                <li><strong>Trọng tăng</strong> (Quốc sư Hưng Liên, Nguyên Thiều 1725, Ty Đăng lục &amp; Nội pháp)</li>
+                <li><strong>Thỉnh kinh</strong> (mang vàng sang TQ thỉnh Đại Tạng kinh → Tàng Kinh Lâu)</li>
+              </ul>
+            </div>
+            <div class="f-pillar" style="border-top-color: var(--accent-green);">
+              <h4 style="color: var(--accent-green);">3. Đời sống cộng đồng <span>2 ý</span></h4>
+              <ul>
+                <li><strong>Quy hướng sâu rộng</strong> ("sư sãi hơn nửa người đi đường", ~400 chùa miếu Huế)</li>
+                <li><strong>Hòa hợp gian lao</strong> (Nhân quả, Nghiệp báo, Bố thí; hòa đồng người Hoa &amp; bản địa)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary" id="btn-mask-all">🙈 Ẩn toàn bộ từ khóa để tự nhẩm</button>
+            <button class="btn" id="btn-reveal-all">👁️ Hiện lại toàn bộ</button>
+          </div>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Mẹo: Khi đang ẩn, bấm vào từng ô xanh mờ để kiểm tra trí nhớ!</span>
+        </div>
+
+        <!-- I. MỞ BÀI -->
+        <div class="essay-section">
+          <h3>I. MỞ BÀI: BỐI CẢNH LỊCH SỬ VÀ SỰ ĐẶT VẤN ĐỀ <span class="tag-badge">Đặt nền tảng</span></h3>
+          <p>
+            <span class="kw">Thế kỷ XVII – XVIII</span> là giai đoạn lịch sử đặc biệt đánh dấu công cuộc mở cõi mạnh mẽ về phương Nam của các chúa Nguyễn tại <span class="kw">xứ Đàng Trong</span>. Trong hành trình khai hoang, lập ấp và định hình văn hóa trên vùng đất mới, các chúa Nguyễn đã nhất quán thực hiện phương châm <span class="kw">"cư Nho mộ Thích"</span> – lấy Nho giáo làm khuôn phép quản lý xã hội, nhưng chọn Phật giáo làm chỗ dựa tâm linh cốt lõi để gắn kết lòng người và thu phục nhân tâm.
+          </p>
+          <p>
+            Đỉnh cao của sự dung hợp và phát triển rực rỡ này diễn ra dưới thời <span class="kw">Quốc chúa Nguyễn Phúc Chu (1691 – 1725)</span>, vị <span class="kw">chúa thứ sáu</span> của dòng họ Nguyễn, còn được xưng tụng là <span class="kw">Minh Vương</span>. Không chỉ là một nhà chính trị – quân sự tài ba có công lớn trong việc mở mang bờ cõi và kiến thiết kinh tế – xã hội, Nguyễn Phúc Chu còn là một Phật tử thuần thành, đã thọ <span class="kw">Bồ-tát giới</span>. Triết lý sống của người Phật tử thời kỳ này – từ bậc quân vương đến hàng quan lại và thứ dân – đã kết tinh thành một mô thức sống động: đem tinh thần <span class="kw">Từ bi, Vô ngã</span> của Bồ-tát đạo hòa nhập vào trách nhiệm thế sự, dùng <span class="kw">Chánh pháp</span> để an dân và cùng nhau kiến thiết một <span class="kw">"cõi Phật an lạc"</span> ngay giữa trần thế.
+          </p>
+        </div>
+
+        <!-- II. THÂN BÀI -->
+        <div class="essay-section">
+          <h3>II. THÂN BÀI: NỘI DUNG VÀ DẪN CHỨNG TRIẾT LÝ SỐNG <span class="tag-badge">3 Luận điểm trọng tâm</span></h3>
+
+          <h4>1. Triết lý Bồ-tát đạo nhập thế và tinh thần nhân đạo trị nước của người Phật tử lãnh đạo</h4>
+          <p>Nét độc đáo nhất trong triết lý sống của người Phật tử thời kỳ này được thể hiện rõ nét qua nhân cách và hành trạng của chính Quốc chúa Nguyễn Phúc Chu:</p>
+          <ul>
+            <li><strong>Tự thân thọ trì Bồ-tát giới:</strong> Năm <span class="kw">1695</span>, khi thỉnh <span class="kw">Hòa thượng Thạch Liêm (Thích Đại Sán)</span> từ <span class="kw">Quảng Đông</span> sang Thuận Hóa truyền giáo, chúa Nguyễn Phúc Chu đã cùng hoàng gia và triều thần phát tâm quy y, thụ giới Bồ-tát tại Đại giới đàn <span class="kw">chùa Thiền Lâm</span>. Ngài được Hòa thượng Thạch Liêm ban pháp danh là <span class="kw">Hưng Long</span> và đạo hiệu là <span class="kw">Thiên Túng Đạo Nhân</span>. Việc người đứng đầu quốc gia chính thức tiếp nhận giới pháp Bồ-tát đã khẳng định một quan điểm sống: dùng tâm Bồ-tát để hành xử việc nước, coi quyền lực là phương tiện để phụng sự chúng sinh.</li>
+            <li><strong>Thực hành Chánh pháp qua chính sự thương dân, khoan dung:</strong> Dưới sự dẫn dắt từ tập sách <span class="kw">Hộ pháp Kim thang thư</span> do Thiền sư Thạch Liêm trao tặng, chúa Nguyễn Phúc Chu đã cụ thể hóa hạnh Từ bi của người con Phật bằng hành động cụ thể: <span class="kw">phóng thích tù nhân</span>, <span class="kw">bãi bỏ các hình phạt nặng nề nhất</span>, <span class="kw">mở kho chẩn tế</span> cho kẻ đói nghèo, <span class="kw">nới rộng sưu thuế</span> và tích cực nâng đỡ tầng lớp lao động nghèo khổ. Đây là sự chuyển hóa triết lý Phật giáo thành nếp sống chính trị nhân bản, lấy sự an lạc của muôn dân làm mục tiêu tối thượng.</li>
+            <li><strong>Thân giáo và nếp sống hướng nội:</strong> Năm <span class="kw">1714</span>, với tư cách <span class="kw">"Tào Động chính tông tam thập thế"</span>, sau khi hoàn thành đại trùng tu <span class="kw">chùa Thiên Mụ</span>, chúa đã đích thân vào <span class="kw">an cư kiết hạ một tháng</span> tại <span class="kw">vườn Tỳ Da</span> phía sau chùa, đồng thời mở hội khánh thành và phát chẩn tiền gạo cứu giúp dân nghèo. Hành động một vị chúa tể buông bỏ vinh hoa để tĩnh tâm tu thiền và bố thí đã làm gương sáng cho toàn thể thần dân về nếp sống tỉnh thức và vị tha.</li>
+          </ul>
+
+          <h4>2. Tinh thần hộ trì Tam Bảo và khát vọng kiến tạo "Phật quốc" tại xứ Đàng Trong</h4>
+          <p>Triết lý sống của người Phật tử dưới thời Nguyễn Phúc Chu còn thể hiện sâu sắc ở ý thức phụng sự, hộ trì Tam Bảo và xây dựng cơ sở tâm linh cho dân tộc:</p>
+          <ul>
+            <li><strong>Trùng tu và kiến tạo danh lam thắng cảnh:</strong> Chúa đã cho đại trùng tu quốc tự Thiên Mụ (<span class="kw">1714</span>) thành một chốn tùng lâm mỹ lệ, tráng lệ với quy mô bề thế để làm biểu tượng "cõi Phật ở Đàng Trong"; dựng bia đá cẩm thạch ngự chế năm <span class="kw">1715</span> (<span class="kw">Ngự kiến Thiên Mụ tự</span>) do <span class="kw">rùa đá trắng</span> chở; đúc đại hồng chung mỹ thuật nặng <span class="kw">3.295 cân</span> đúng vào ngày Phật đản <span class="kw">mồng 8 tháng Tư năm Canh Dần (1710)</span>. Ngoài ra, chúa còn cho dựng <span class="kw">chùa Kính Thiên (1716)</span>, <span class="kw">chùa Giác Hoàng (1721)</span> tại Thuận Hóa.</li>
+            <li><strong>Trọng đãi tăng tài và xây dựng quy củ Phật giáo:</strong> Chúa tôn vinh <span class="kw">Thiền sư Quả Hoằng Hưng Liên</span> (<span class="kw">chùa Tam Thai</span>) làm <span class="kw">Quốc sư</span>, tổ chức Đại giới đàn Thiền Lâm (1695) cho <span class="kw">hơn 4.000 người</span> tham dự, hỗ trợ <span class="kw">Tổ sư Nguyên Thiều</span> và đích thân soạn bài minh khắc bia ca ngợi công đức thiền sư vào năm <span class="kw">1725</span>. Chúa cho đặt ra cơ quan chuyên trách như <span class="kw">Ty Đăng lục, Ty Nội pháp</span> tại kinh đô <span class="kw">Phú Xuân</span> để coi sóc và duy trì kỷ cương Phật giáo.</li>
+            <li><strong>Thỉnh Đại Tạng kinh bồi đắp văn hóa học thuật:</strong> Chúa đã cử sứ bộ <span class="kw">mang vàng sang Trung Quốc</span> thỉnh toàn bộ một bộ <span class="kw">Đại Tạng kinh</span> về tôn trí tại <span class="kw">Tàng Kinh Lâu (chùa Thiên Mụ)</span> để chư tăng và học giả có tư liệu tu học, nghiên cứu lâu dài.</li>
+          </ul>
+
+          <h4>3. Nếp sống thuần hậu, "cư Nho mộ Thích" và sự gắn kết cộng đồng của người dân</h4>
+          <p>Không chỉ ở tầng lớp vương triều, triết lý Phật giáo thời chúa Nguyễn Phúc Chu đã thấm sâu vào đời sống của người dân Đàng Trong, tạo nên cốt cách sống vô cùng đặc trưng:</p>
+          <ul>
+            <li><strong>Phong trào quy hướng Tam Bảo sâu rộng:</strong> Lịch sử ghi nhận hầu hết dân chúng xứ Đàng Trong bấy giờ là những tín đồ Phật tử thuần thành, kính ngưỡng sâu sắc tầng lớp Tăng già, tạo nên hiện tượng <span class="kw">"sư sãi chiếm hơn nửa người đi đường"</span> và hàng trăm ngôi chùa làng mọc lên khắp thôn ấp (chỉ riêng xứ Huế và phụ cận thời bấy giờ đã có <span class="kw">gần 400 ngôi chùa miếu</span>).</li>
+            <li><strong>Nếp sống hòa hợp, tương thân tương ái trong gian lao:</strong> Đối mặt với muôn vàn gian nan, nguy hiểm chốn rừng thiêng nước độc nơi vùng đất mới, người dân đã lấy thuyết <span class="kw">Nhân quả, Nghiệp báo và hạnh Bố thí</span> của đạo Phật làm chỗ dựa tinh thần. Họ học cách bao dung, chia ngọt sẻ bùi, bỏ dần tư tưởng cục bộ sai lầm để cùng xây dựng đời sống chung an lạc. Tinh thần dung nạp ấy còn giúp họ hòa đồng văn hóa với <span class="kw">người Hoa lưu vong và cư dân bản địa</span> mà vẫn giữ vững hồn cốt dân tộc Việt.</li>
+          </ul>
+        </div>
+
+        <!-- III. KẾT BÀI -->
+        <div class="essay-section">
+          <h3>III. KẾT BÀI: Ý NGHĨA LỊCH SỬ VÀ GIÁ TRỊ THỜI ĐẠI <span class="tag-badge">Đúc kết giá trị</span></h3>
+          <p>
+            Tóm lại, triết lý sống của người Phật tử Việt Nam dưới thời chúa Nguyễn Phúc Chu là biểu hiện mẫu mực của tinh thần <span class="kw">Phật giáo nhập thế – Bồ-tát đạo giữa đời thường</span>. Đạo Phật thời kỳ này không thu mình trong rừng sâu hay giáo điều trừu tượng, mà hòa quyện cùng dòng chảy dân tộc: người lãnh đạo trị nước bằng <span class="kw">đức hiếu sinh và lòng nhân ái</span>; nhân dân xây dựng đời sống bằng sự <span class="kw">cần cù, thiện lương và tinh thần tương trợ</span>.
+          </p>
+          <p>
+            Chính triết lý sống nhân văn và hướng thiện ấy đã tạo nên <span class="kw">nội lực tinh thần vững chắc</span>, giúp xứ Đàng Trong đạt đến thời kỳ thái bình thịnh trị, hoàn thành xuất sắc sứ mệnh mở rộng bờ cõi về phương Nam. Di sản đạo đức này không chỉ là trang sử vàng của Phật giáo thời mở đất mà còn để lại bài học thực tiễn vô giá về <span class="kw">văn hóa lãnh đạo</span> và <span class="kw">lối sống vị tha, an lạc</span> cho các thế hệ Phật tử hôm nay.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TIMELINE & GOLDEN FACTS -->
+    <section id="tab-timeline" class="panel">
+      <div class="card">
+        <h2 style="font-size:1.25rem; margin-bottom:4px;">📅 Dòng thời gian 8 mốc năm vàng cần thuộc lòng</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted);">Học theo trình tự thời gian giúp dẫn chứng trong bài thi cực kỳ sắc bén và không bị lộn năm.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-year">1691 – 1725</span>
+            <div><strong>Thời kỳ trị vì của Quốc chúa Nguyễn Phúc Chu (Minh Vương)</strong> — vị chúa thứ 6 của dòng họ Nguyễn ở xứ Đàng Trong (thế kỷ XVII – XVIII).</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1695</span>
+            <div>Thỉnh <strong>Hòa thượng Thạch Liêm (Thích Đại Sán)</strong> từ Quảng Đông sang Thuận Hóa; mở <strong>Đại giới đàn chùa Thiền Lâm</strong> (> 4.000 người dự). Chúa thọ Bồ-tát giới, nhận pháp danh <strong>Hưng Long</strong>, đạo hiệu <strong>Thiên Túng Đạo Nhân</strong> và tập sách <em>Hộ pháp Kim thang thư</em>.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1710 (Mùng 8/4 Canh Dần)</span>
+            <div>Đúng ngày Phật đản, cho đúc <strong>Đại hồng chung</strong> mỹ thuật nặng <strong>3.295 cân</strong> tại chùa Thiên Mụ.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1714</span>
+            <div>Hoàn thành <strong>đại trùng tu quốc tự Thiên Mụ</strong>. Với tư cách <em>"Tào Động chính tông tam thập thế"</em>, chúa đích thân <strong>an cư kiết hạ 1 tháng tại vườn Tỳ Da</strong> phía sau chùa, mở hội khánh thành và phát chẩn tiền gạo.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1715</span>
+            <div>Dựng <strong>bia đá cẩm thạch ngự chế</strong> (<em>Ngự kiến Thiên Mụ tự</em>) do rùa đá trắng chở.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1716</span>
+            <div>Cho dựng <strong>chùa Kính Thiên</strong> tại Thuận Hóa.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1721</span>
+            <div>Cho dựng <strong>chùa Giác Hoàng</strong> tại Thuận Hóa.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1725</span>
+            <div>Đích thân soạn <strong>bài minh khắc bia</strong> ca ngợi công đức <strong>Tổ sư Nguyên Thiều</strong> (cũng là năm cuối triều Nguyễn Phúc Chu).</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px; font-size:1.1rem; color:var(--accent-cyan);">💎 Bảng Số liệu &amp; Danh hiệu dễ ăn điểm nhất</h3>
+        <div class="facts-grid">
+          <div class="fact-tile">
+            <div class="fact-num">Thứ 6</div>
+            <div class="fact-desc">Nguyễn Phúc Chu là vị chúa thứ 6, xưng tụng là <strong>Minh Vương</strong>.</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">3.295 cân</div>
+            <div class="fact-desc">Trọng lượng Đại hồng chung đúc ngày Phật đản 8/4 năm Canh Dần (1710).</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">&gt; 4.000</div>
+            <div class="fact-desc">Số người tham dự Đại giới đàn chùa Thiền Lâm năm 1695.</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">1 tháng</div>
+            <div class="fact-desc">Thời gian chúa đích thân an cư kiết hạ tại <strong>vườn Tỳ Da</strong> (1714).</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">~400 chùa</div>
+            <div class="fact-desc">Số ngôi chùa miếu riêng tại xứ Huế và phụ cận; <em>"sư sãi chiếm hơn nửa người đi đường"</em>.</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">2 Cơ quan</div>
+            <div class="fact-desc"><strong>Ty Đăng lục</strong> &amp; <strong>Ty Nội pháp</strong> đặt tại kinh đô Phú Xuân coi sóc kỷ cương Phật giáo.</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">3 Cao tăng</div>
+            <div class="fact-desc">HT <strong>Thạch Liêm</strong> (Thích Đại Sán) • Quốc sư <strong>Quả Hoằng Hưng Liên</strong> (chùa Tam Thai) • Tổ sư <strong>Nguyên Thiều</strong>.</div>
+          </div>
+          <div class="fact-tile">
+            <div class="fact-num">Đại Tạng kinh</div>
+            <div class="fact-desc">Cử sứ bộ mang vàng sang Trung Quốc thỉnh về tôn trí tại <strong>Tàng Kinh Lâu</strong> (chùa Thiên Mụ).</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-danger" id="btn-reset-progress">🗑️ Đặt lại tiến độ ôn tập</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS 3D -->
+    <section id="tab-flashcards" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <select id="fc-deck">
+              <option value="all">Toàn bộ 22 thẻ kiến thức</option>
+              <option value="intro">Mở bài &amp; Kết bài</option>
+              <option value="p1">Luận điểm 1: Bồ-tát đạo nhập thế</option>
+              <option value="p2">Luận điểm 2: Hộ trì Tam Bảo &amp; Phật quốc</option>
+              <option value="p3">Luận điểm 3: Đời sống cộng đồng</option>
+              <option value="unlearned">Chỉ thẻ chưa thuộc</option>
+              <option value="starred">Chỉ thẻ đánh dấu ★</option>
+            </select>
+            <button class="btn" id="fc-shuffle">🔀 Trộn thẻ</button>
+          </div>
+          <span class="pill-info" id="fc-progress">Thẻ 1 / 22</span>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card">
+            <div class="fc-face fc-front">
+              <div class="fc-meta">
+                <span id="fc-front-id">#1</span>
+                <span id="fc-front-cat" class="tag-badge">Mở bài</span>
+              </div>
+              <div class="fc-q" id="fc-q">Câu hỏi</div>
+              <div class="fc-hint">Bấm vào thẻ hoặc phím Space để lật đáp án</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-meta">
+                <span id="fc-back-id">#1</span>
+                <span id="fc-back-cat">Đáp án</span>
+              </div>
+              <div class="fc-a" id="fc-a">Đáp án</div>
+              <div class="fc-note" id="fc-note">Giải thích</div>
+              <div class="fc-hint">Phím ← / → chuyển thẻ • Phím 1: Cần ôn • Phím 2: Đã thuộc</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn" id="fc-prev">← Trước</button>
+          <button class="btn btn-warn" id="fc-star">☆ Đánh dấu cần ôn</button>
+          <button class="btn btn-success" id="fc-learned">✓ Đã thuộc</button>
+          <button class="btn btn-primary" id="fc-next">Tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tab-quiz" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <select id="quiz-mode">
+              <option value="mc-facts">Trắc nghiệm: Mốc năm, Nhân vật, Chùa &amp; Số liệu</option>
+              <option value="classify">Xếp dẫn chứng vào đúng Luận điểm 1, 2 hay 3 (Phím 1–3)</option>
+              <option value="cloze-type">Đố gõ điền khuyết từ khóa lịch sử</option>
+            </select>
+            <button class="btn btn-primary" id="quiz-new">↻ Đổi câu mới</button>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; font-size:0.9rem;">
+            <span>Chuỗi đúng: <strong id="quiz-streak" style="color:var(--accent-gold);">0</strong> 🔥</span>
+            <span>Đúng: <strong id="quiz-score" style="color:var(--accent-green);">0/0</strong></span>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-prompt-card">
+            <div class="quiz-sub" id="quiz-label">Chọn đáp án đúng:</div>
+            <div class="quiz-q-text" id="quiz-question">...</div>
+            <div class="quiz-sub" id="quiz-extra"></div>
+          </div>
+
+          <div id="quiz-mc-area" class="options-grid"></div>
+
+          <div id="quiz-type-area" style="display:none;">
+            <form class="guess-form" id="quiz-type-form">
+              <input type="text" id="quiz-type-input" placeholder="Nhập từ khóa còn thiếu..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Kiểm tra</button>
+              <button type="button" class="btn" id="quiz-hint-btn">💡 Gợi ý chữ đầu</button>
+            </form>
+          </div>
+
+          <div id="quiz-feedback" class="feedback-banner"></div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button class="btn btn-primary" id="quiz-next-btn" style="display:none;">Câu tiếp theo (Enter) →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ESSAY EXAM SIMULATOR -->
+    <section id="tab-exam" class="panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.22rem;">✍️ Phòng Luyện Viết Tự Luận Câu 1 (Thang 10 điểm)</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              Viết lại bài theo 5 phần bố cục chuẩn. Khi nộp bài, hệ thống tự quét <strong>25 từ khóa/dẫn chứng lịch sử cốt lõi</strong>, chấm điểm độ phủ ý và mở bài mẫu để bạn đối chiếu ngay.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn" id="btn-toggle-live-kw">💡 Ẩn/Hiện gợi ý từ khóa khi viết</button>
+            <button class="btn btn-primary" id="btn-start-timer">⏱ Bắt đầu tính giờ (25 phút)</button>
+          </div>
+        </div>
+
+        <div class="exam-bar">
+          <div>Tiến độ từ khóa đạt: <strong id="exam-kw-live" style="color:var(--accent-cyan);">Đang ẩn (nộp bài để xem)</strong></div>
+          <div class="timer-badge">⏱ <span id="exam-timer">25:00</span></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="btn-clear-exam">↩ Xóa trắng bài</button>
+            <button class="btn btn-success" id="btn-grade-exam">✓ Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+
+        <div id="exam-result-box" style="display:none;" class="score-hero"></div>
+        <div id="exam-parts-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. COSMIC ANIMATED BACKGROUND
+    // =========================================================
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmos");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const stars = [];
+      const shootingStars = [];
+
+      function createStars() {
+        stars.length = 0;
+        for (let i = 0; i < 220; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.3,
+            alpha: Math.random() * 0.8 + 0.2,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+            hue: Math.random() < 0.22 ? 200 : Math.random() < 0.36 ? 265 : 48
+          });
+        }
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * w * 0.8 + w * 0.1,
+          y: Math.random() * h * 0.35,
+          vx: (Math.random() * 6 + 7) * (Math.random() < 0.5 ? 1 : -1),
+          vy: Math.random() * 4 + 3.5,
+          life: 1
+        });
+      }
+
+      createStars();
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        createStars();
+      });
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.fillStyle = "#050714";
+        ctx.fillRect(0, 0, w, h);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${s.hue}, 85%, 90%, ${a * s.alpha})`;
+          ctx.fill();
+        }
+
+        if (frame % 250 === 0 && Math.random() < 0.78) spawnShootingStar();
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.022;
+          if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
+          grad.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // =========================================================
+    // 2. DATA: FLASHCARDS (22), QUIZ, CLASSIFY, CLOZE, ESSAY
+    // =========================================================
+    const FLASHCARDS = [
+      { id: 1, cat: "intro", catLabel: "Mở bài", q: "Phương châm văn hóa – tư tưởng nhất quán của các chúa Nguyễn tại Đàng Trong thế kỷ XVII–XVIII là gì?", a: "\"Cư Nho mộ Thích\"", note: "Lấy Nho giáo làm khuôn phép quản lý xã hội, nhưng chọn Phật giáo làm chỗ dựa tâm linh cốt lõi để gắn kết lòng người." },
+      { id: 2, cat: "intro", catLabel: "Mở bài", q: "Quốc chúa Nguyễn Phúc Chu trị vì trong giai đoạn nào, là vị chúa thứ mấy và có danh xưng là gì?", a: "1691 – 1725 • Chúa thứ sáu • Minh Vương", note: "Ngài là Phật tử thuần thành, đã thọ Bồ-tát giới." },
+      { id: 3, cat: "intro", catLabel: "Mở bài", q: "Cốt lõi triết lý sống của người Phật tử thời chúa Nguyễn Phúc Chu là gì?", a: "Đem Từ bi, Vô ngã của Bồ-tát đạo hòa nhập vào trách nhiệm thế sự", note: "Dùng Chánh pháp để an dân và cùng nhau kiến thiết một \"cõi Phật an lạc\" ngay giữa trần thế." },
+
+      { id: 4, cat: "p1", catLabel: "Luận điểm 1", q: "Năm 1695, chúa Nguyễn Phúc Chu thỉnh vị cao tăng nào từ đâu sang Thuận Hóa truyền giáo?", a: "Hòa thượng Thạch Liêm (Thích Đại Sán) từ Quảng Đông", note: "Chúa cùng hoàng gia và triều thần quy y, thọ Bồ-tát giới tại Đại giới đàn chùa Thiền Lâm." },
+      { id: 5, cat: "p1", catLabel: "Luận điểm 1", q: "Pháp danh và đạo hiệu của chúa Nguyễn Phúc Chu khi thọ Bồ-tát giới năm 1695 là gì?", a: "Pháp danh: Hưng Long • Đạo hiệu: Thiên Túng Đạo Nhân", note: "Khẳng định quan điểm: dùng tâm Bồ-tát hành xử việc nước, coi quyền lực là phương tiện phụng sự chúng sinh." },
+      { id: 6, cat: "p1", catLabel: "Luận điểm 1", q: "Tập sách nào do Thiền sư Thạch Liêm trao tặng đã dẫn dắt chính sự thương dân của chúa?", a: "Hộ pháp Kim thang thư", note: "Giúp chúa cụ thể hóa hạnh Từ bi thành các chính sách nhân bản." },
+      { id: 7, cat: "p1", catLabel: "Luận điểm 1", q: "Kể 4 hành động cụ thể thể hiện chính sự thương dân, khoan dung của chúa Nguyễn Phúc Chu?", a: "Phóng thích tù nhân • Bãi bỏ hình phạt nặng nề nhất • Mở kho chẩn tế • Nới rộng sưu thuế", note: "Đồng thời tích cực nâng đỡ tầng lớp lao động nghèo khổ — lấy an lạc của muôn dân làm mục tiêu tối thượng." },
+      { id: 8, cat: "p1", catLabel: "Luận điểm 1", q: "Năm 1714, với tư cách gì chúa Nguyễn Phúc Chu đã vào an cư kiết hạ, ở đâu và trong bao lâu?", a: "\"Tào Động chính tông tam thập thế\" • 1 tháng tại vườn Tỳ Da (sau chùa Thiên Mụ)", note: "Thực hiện ngay sau khi hoàn thành đại trùng tu chùa Thiên Mụ, kết hợp mở hội khánh thành và phát chẩn tiền gạo." },
+
+      { id: 9, cat: "p2", catLabel: "Luận điểm 2", q: "Chùa Thiên Mụ được chúa đại trùng tu vào năm nào và dựng bia đá ngự chế vào năm nào?", a: "Đại trùng tu: 1714 • Bia ngự chế: 1715", note: "Bia đá cẩm thạch mang tên \"Ngự kiến Thiên Mụ tự\" do rùa đá trắng chở." },
+      { id: 10, cat: "p2", catLabel: "Luận điểm 2", q: "Đại hồng chung chùa Thiên Mụ được đúc vào thời điểm nào và nặng bao nhiêu?", a: "Ngày Phật đản mồng 8/4 năm Canh Dần (1710) • Nặng 3.295 cân", note: "Một kiệt tác mỹ thuật biểu tượng cho cõi Phật ở Đàng Trong." },
+      { id: 11, cat: "p2", catLabel: "Luận điểm 2", q: "Ngoài chùa Thiên Mụ, kể tên 2 ngôi chùa tiêu biểu chúa dựng tại Thuận Hóa kèm năm?", a: "Chùa Kính Thiên (1716) và Chùa Giác Hoàng (1721)", note: "Thuộc dẫn chứng \"Trùng tu và kiến tạo danh lam thắng cảnh\" (Luận điểm 2)." },
+      { id: 12, cat: "p2", catLabel: "Luận điểm 2", q: "Vị Thiền sư nào ở chùa Tam Thai được chúa Nguyễn Phúc Chu tôn vinh làm Quốc sư?", a: "Thiền sư Quả Hoằng Hưng Liên", note: "Thể hiện chính sách trọng đãi tăng tài ở xứ Đàng Trong." },
+      { id: 13, cat: "p2", catLabel: "Luận điểm 2", q: "Đại giới đàn chùa Thiền Lâm (1695) có quy mô bao nhiêu người tham dự?", a: "Hơn 4.000 người tham dự", note: "Cho thấy sức lan tỏa rất lớn của Phật giáo thời chúa Nguyễn Phúc Chu." },
+      { id: 14, cat: "p2", catLabel: "Luận điểm 2", q: "Năm 1725, chúa Nguyễn Phúc Chu đã làm gì để tri ân Tổ sư Nguyên Thiều?", a: "Đích thân soạn bài minh khắc bia ca ngợi công đức Tổ sư Nguyên Thiều", note: "Chúa luôn hết lòng hỗ trợ và tôn kính chư vị cao tăng." },
+      { id: 15, cat: "p2", catLabel: "Luận điểm 2", q: "Hai cơ quan chuyên trách nào được đặt tại kinh đô Phú Xuân để coi sóc kỷ cương Phật giáo?", a: "Ty Đăng lục và Ty Nội pháp", note: "Minh chứng cho việc xây dựng quy củ, tổ chức bài bản cho Phật giáo." },
+      { id: 16, cat: "p2", catLabel: "Luận điểm 2", q: "Chúa đã thỉnh bộ kinh lớn nào từ Trung Quốc và tôn trí tại đâu?", a: "Cử sứ bộ mang vàng sang Trung Quốc thỉnh trọn bộ Đại Tạng kinh → tôn trí tại Tàng Kinh Lâu (chùa Thiên Mụ)", note: "Nhằm bồi đắp văn hóa học thuật, tạo tư liệu tu học, nghiên cứu lâu dài cho chư tăng và học giả." },
+
+      { id: 17, cat: "p3", catLabel: "Luận điểm 3", q: "Câu nói lịch sử nổi tiếng và số liệu về chùa miếu chứng tỏ phong trào quy hướng Tam Bảo sâu rộng ở Đàng Trong?", a: "\"Sư sãi chiếm hơn nửa người đi đường\" • Riêng xứ Huế và phụ cận có gần 400 ngôi chùa miếu", note: "Hầu hết dân chúng là Phật tử thuần thành, hàng trăm chùa làng mọc lên khắp thôn ấp." },
+      { id: 18, cat: "p3", catLabel: "Luận điểm 3", q: "Trong gian lao nơi vùng đất mới, người dân lấy những giáo lý nào làm chỗ dựa tinh thần?", a: "Thuyết Nhân quả, Nghiệp báo và hạnh Bố thí", note: "Giúp họ bao dung, chia ngọt sẻ bùi, bỏ tư tưởng cục bộ sai lầm để xây dựng đời sống an lạc." },
+      { id: 19, cat: "p3", catLabel: "Luận điểm 3", q: "Tinh thần dung nạp của Phật giáo giúp người dân Đàng Trong hòa đồng với những cộng đồng nào?", a: "Người Hoa lưu vong và cư dân bản địa", note: "Hòa đồng văn hóa nhưng vẫn giữ vững hồn cốt dân tộc Việt." },
+
+      { id: 20, cat: "intro", catLabel: "Kết bài", q: "Khái quát lại bản chất triết lý sống thời Nguyễn Phúc Chu ở Kết bài bằng cụm từ đắt giá nào?", a: "Biểu hiện mẫu mực của tinh thần Phật giáo nhập thế – Bồ-tát đạo giữa đời thường", note: "Không thu mình trong rừng sâu hay giáo điều trừu tượng, mà hòa quyện cùng dòng chảy dân tộc." },
+      { id: 21, cat: "intro", catLabel: "Kết bài", q: "Sự phối hợp giữa lãnh đạo và nhân dân trong Kết bài được tóm gọn thế nào?", a: "Lãnh đạo trị nước bằng đức hiếu sinh và lòng nhân ái • Nhân dân cần cù, thiện lương và tương trợ", note: "Tạo nên nội lực tinh thần vững chắc cho Đàng Trong." },
+      { id: 22, cat: "intro", catLabel: "Kết bài", q: "Hai giá trị lớn nhất (lịch sử & thời đại) của triết lý sống này là gì?", a: "Lịch sử: Đàng Trong thái bình thịnh trị, mở rộng bờ cõi phương Nam • Thời đại: Bài học về văn hóa lãnh đạo & lối sống vị tha, an lạc", note: "Dùng để chốt đoạn cuối Kết bài thật tròn trịa." }
+    ];
+
+    const MC_QUESTIONS = [
+      { q: "Phương châm kết hợp Nho – Phật của các chúa Nguyễn ở Đàng Trong là gì?", opts: ["Cư Nho mộ Thích", "Tam giáo đồng nguyên", "Phật giáo hộ quốc", "Cư Trần lạc đạo"], ans: 0, exp: "Cư Nho mộ Thích: lấy Nho giáo quản lý xã hội, chọn Phật giáo làm chỗ dựa tâm linh cốt lõi." },
+      { q: "Quốc chúa Nguyễn Phúc Chu (Minh Vương) là vị chúa thứ mấy và trị vì giai đoạn nào?", opts: ["Chúa thứ 5 (1687–1720)", "Chúa thứ 6 (1691–1725)", "Chúa thứ 7 (1695–1725)", "Chúa thứ 6 (1695–1728)"], ans: 1, exp: "Nguyễn Phúc Chu (1691–1725) là vị chúa thứ sáu, xưng tụng là Minh Vương." },
+      { q: "Pháp danh và đạo hiệu của chúa Nguyễn Phúc Chu do Hòa thượng Thạch Liêm ban tặng là gì?", opts: ["Pháp danh Hưng Liên – Đạo hiệu Minh Vương", "Pháp danh Nguyên Thiều – Đạo hiệu Tào Động", "Pháp danh Hưng Long – Đạo hiệu Thiên Túng Đạo Nhân", "Pháp danh Đại Sán – Đạo hiệu Thiên Túng Đạo Nhân"], ans: 2, exp: "Năm 1695, HT Thạch Liêm (Thích Đại Sán) ban pháp danh Hưng Long và đạo hiệu Thiên Túng Đạo Nhân." },
+      { q: "Tập sách do Thiền sư Thạch Liêm trao tặng giúp chúa thực hành chính sự thương dân có tên là gì?", opts: ["Ngự kiến Thiên Mụ tự", "Đại Tạng kinh", "Hộ pháp Kim thang thư", "Thiền uyển tập anh"], ans: 2, exp: "Tập sách Hộ pháp Kim thang thư dẫn dắt chúa thả tù nhân, bỏ hình phạt nặng, mở kho chẩn tế, nới sưu thuế." },
+      { q: "Năm 1714, chúa Nguyễn Phúc Chu đích thân an cư kiết hạ 1 tháng tại đâu?", opts: ["Chùa Thiền Lâm", "Vườn Tỳ Da phía sau chùa Thiên Mụ", "Chùa Tam Thai", "Chùa Kính Thiên"], ans: 1, exp: "Với tư cách \"Tào Động chính tông tam thập thế\", năm 1714 chúa an cư kiết hạ 1 tháng tại vườn Tỳ Da sau chùa Thiên Mụ." },
+      { q: "Đại hồng chung chùa Thiên Mụ nặng bao nhiêu cân và được đúc vào năm nào?", opts: ["3.295 cân – năm Canh Dần (1710)", "3.925 cân – năm 1714", "2.395 cân – năm 1715", "4.000 cân – năm 1710"], ans: 0, exp: "Đúc đúng ngày Phật đản mồng 8 tháng Tư năm Canh Dần (1710), nặng 3.295 cân." },
+      { q: "Bia đá cẩm thạch ngự chế \"Ngự kiến Thiên Mụ tự\" do rùa đá trắng chở được dựng vào năm nào?", opts: ["1710", "1714", "1715", "1716"], ans: 2, exp: "Chùa Thiên Mụ đại trùng tu năm 1714, dựng bia Ngự kiến Thiên Mụ tự năm 1715." },
+      { q: "Hai ngôi chùa Kính Thiên và Giác Hoàng tại Thuận Hóa được chúa cho dựng lần lượt vào các năm nào?", opts: ["1714 và 1715", "1715 và 1720", "1716 và 1721", "1716 và 1725"], ans: 2, exp: "Chùa Kính Thiên dựng năm 1716, chùa Giác Hoàng dựng năm 1721." },
+      { q: "Vị Thiền sư nào ở chùa Tam Thai được chúa Nguyễn Phúc Chu tôn vinh làm Quốc sư?", opts: ["Thích Đại Sán", "Quả Hoằng Hưng Liên", "Nguyên Thiều", "Hưng Long"], ans: 1, exp: "Chúa tôn vinh Thiền sư Quả Hoằng Hưng Liên (chùa Tam Thai) làm Quốc sư." },
+      { q: "Hai cơ quan chuyên trách coi sóc kỷ cương Phật giáo đặt tại kinh đô Phú Xuân là gì?", opts: ["Ty Lễ bộ và Ty Tăng lục", "Ty Đăng lục và Ty Nội pháp", "Ty Hộ pháp và Ty Nội vụ", "Ty Tàng kinh và Ty Đăng lục"], ans: 1, exp: "Ty Đăng lục và Ty Nội pháp đặt tại kinh đô Phú Xuân để coi sóc và duy trì kỷ cương Phật giáo." },
+      { q: "Bộ Đại Tạng kinh thỉnh từ Trung Quốc về được tôn trí tại công trình nào?", opts: ["Chùa Thiền Lâm", "Chùa Kính Thiên", "Tàng Kinh Lâu (chùa Thiên Mụ)", "Vườn Tỳ Da"], ans: 2, exp: "Sứ bộ mang vàng sang Trung Quốc thỉnh trọn bộ Đại Tạng kinh tôn trí tại Tàng Kinh Lâu (chùa Thiên Mụ)." },
+      { q: "Số liệu nào phản ánh sự phát triển rực rỡ của Phật giáo trong dân chúng xứ Huế và phụ cận?", opts: ["Gần 200 ngôi chùa miếu", "Gần 400 ngôi chùa miếu", "Hơn 1.000 ngôi chùa miếu", "Khoảng 100 ngôi chùa miếu"], ans: 1, exp: "Riêng xứ Huế và phụ cận có gần 400 ngôi chùa miếu; \"sư sãi chiếm hơn nửa người đi đường\"." },
+      { q: "Năm 1725, chúa Nguyễn Phúc Chu đích thân soạn bài minh khắc bia ca ngợi công đức của vị nào?", opts: ["Hòa thượng Thạch Liêm", "Quốc sư Quả Hoằng Hưng Liên", "Tổ sư Nguyên Thiều", "Thiền sư Tào Động"], ans: 2, exp: "Chúa hỗ trợ Tổ sư Nguyên Thiều và đích thân soạn bài minh khắc bia ca ngợi công đức thiền sư năm 1725." }
+    ];
+
+    const CLASSIFY_ITEMS = [
+      { text: "Thỉnh Hòa thượng Thạch Liêm (1695), thọ Bồ-tát giới với pháp danh Hưng Long, đạo hiệu Thiên Túng Đạo Nhân.", p: 1 },
+      { text: "Đọc tập sách Hộ pháp Kim thang thư rồi phóng thích tù nhân, bỏ hình phạt nặng, mở kho chẩn tế, nới sưu thuế.", p: 1 },
+      { text: "Năm 1714, với tư cách \"Tào Động chính tông tam thập thế\", đích thân an cư kiết hạ 1 tháng tại vườn Tỳ Da.", p: 1 },
+      { text: "Đúc đại hồng chung nặng 3.295 cân (1710), trùng tu chùa Thiên Mụ (1714), dựng bia Ngự kiến Thiên Mụ tự (1715).", p: 2 },
+      { text: "Dựng chùa Kính Thiên (1716) và chùa Giác Hoàng (1721) tại Thuận Hóa.", p: 2 },
+      { text: "Tôn Thiền sư Quả Hoằng Hưng Liên làm Quốc sư; lập Ty Đăng lục và Ty Nội pháp tại kinh đô Phú Xuân.", p: 2 },
+      { text: "Cử sứ bộ mang vàng sang Trung Quốc thỉnh trọn bộ Đại Tạng kinh tôn trí tại Tàng Kinh Lâu.", p: 2 },
+      { text: "Hỗ trợ Tổ sư Nguyên Thiều và soạn bài minh khắc bia ca ngợi công đức năm 1725; Đại giới đàn > 4.000 người.", p: 2 },
+      { text: "Hiện tượng \"sư sãi chiếm hơn nửa người đi đường\" và riêng xứ Huế, phụ cận có gần 400 ngôi chùa miếu.", p: 3 },
+      { text: "Lấy thuyết Nhân quả, Nghiệp báo, hạnh Bố thí làm chỗ dựa; hòa đồng với người Hoa lưu vong và cư dân bản địa.", p: 3 }
+    ];
+
+    const CLOZE_ITEMS = [
+      { prompt: "Các chúa Nguyễn nhất quán thực hiện phương châm \"________\" – lấy Nho giáo quản lý xã hội, chọn Phật giáo làm chỗ dựa tâm linh.", ans: ["cư nho mộ thích"], hint: "4 chữ, bắt đầu bằng 'Cư...'" },
+      { prompt: "Chúa Nguyễn Phúc Chu được Hòa thượng Thạch Liêm ban pháp danh là ________ và đạo hiệu là Thiên Túng Đạo Nhân.", ans: ["hưng long"], hint: "2 chữ, bắt đầu bằng 'H...'" },
+      { prompt: "Dưới sự dẫn dắt từ tập sách ________ do Thiền sư Thạch Liêm trao tặng, chúa thực thi chính sự thương dân.", ans: ["hộ pháp kim thang thư", "kim thang thư"], hint: "5 chữ, bắt đầu bằng 'Hộ pháp...'" },
+      { prompt: "Năm 1714, chúa đích thân vào an cư kiết hạ một tháng tại vườn ________ phía sau chùa Thiên Mụ.", ans: ["tỳ da", "tì da"], hint: "2 chữ, bắt đầu bằng 'Tỳ...'" },
+      { prompt: "Đại hồng chung chùa Thiên Mụ đúc năm Canh Dần (1710) nặng ________ cân.", ans: ["3.295", "3295"], hint: "Bốn chữ số, bắt đầu bằng 32..." },
+      { prompt: "Bia đá cẩm thạch ngự chế dựng năm 1715 mang tên ________ do rùa đá trắng chở.", ans: ["ngự kiến thiên mụ tự"], hint: "5 chữ, bắt đầu bằng 'Ngự kiến...'" },
+      { prompt: "Chúa đặt ra hai cơ quan chuyên trách là Ty Đăng lục và ________ tại kinh đô Phú Xuân.", ans: ["ty nội pháp", "nội pháp"], hint: "Bắt đầu bằng 'Ty Nội...'" },
+      { prompt: "Bộ Đại Tạng kinh thỉnh từ Trung Quốc về được tôn trí tại ________ (chùa Thiên Mụ).", ans: ["tàng kinh lâu"], hint: "3 chữ, bắt đầu bằng 'Tàng...'" },
+      { prompt: "Chúa tôn vinh Thiền sư ________ (chùa Tam Thai) làm Quốc sư.", ans: ["quả hoằng hưng liên", "hưng liên"], hint: "4 chữ, bắt đầu bằng 'Quả Hoằng...'" },
+      { prompt: "Năm 1725, chúa đích thân soạn bài minh khắc bia ca ngợi công đức Tổ sư ________.", ans: ["nguyên thiều"], hint: "2 chữ, bắt đầu bằng 'Nguyên...'" }
+    ];
+
+    const EXAM_PARTS = [
+      {
+        id: "intro",
+        title: "I. MỞ BÀI — Bối cảnh lịch sử & Đặt vấn đề (1.5 điểm)",
+        maxPts: 1.5,
+        placeholder: "Nêu bối cảnh TK XVII–XVIII mở cõi Đàng Trong, phương châm 'cư Nho mộ Thích', giới thiệu Quốc chúa Nguyễn Phúc Chu (1691–1725, chúa thứ 6, Minh Vương) và khái quát triết lý Bồ-tát đạo nhập thế...",
+        keywords: [
+          { label: "TK XVII–XVIII / Đàng Trong", match: ["xvii", "xviii", "17", "18", "đàng trong"] },
+          { label: "Cư Nho mộ Thích", match: ["cư nho mộ thích"] },
+          { label: "1691–1725 / Minh Vương", match: ["1691", "1725", "minh vương", "thứ sáu", "thứ 6"] },
+          { label: "Từ bi, Vô ngã / Cõi Phật an lạc", match: ["từ bi", "vô ngã", "bồ-tát", "bồ tát", "cõi phật"] }
+        ],
+        model: "TK XVII–XVIII mở cõi phương Nam xứ Đàng Trong, phương châm \"cư Nho mộ Thích\". Đỉnh cao dưới thời Quốc chúa Nguyễn Phúc Chu (1691–1725), chúa thứ 6, Minh Vương, Phật tử thuần thành thọ Bồ-tát giới. Triết lý: đem Từ bi, Vô ngã của Bồ-tát đạo hòa vào trách nhiệm thế sự, dùng Chánh pháp an dân, kiến thiết \"cõi Phật an lạc\" giữa trần thế."
+      },
+      {
+        id: "p1",
+        title: "II.1. Triết lý Bồ-tát đạo nhập thế & Nhân đạo trị nước (2.5 điểm)",
+        maxPts: 2.5,
+        placeholder: "Nhớ 3 ý: (1) Thọ Bồ-tát giới 1695, HT Thạch Liêm, chùa Thiền Lâm, Hưng Long, Thiên Túng Đạo Nhân; (2) Chính sự thương dân theo Hộ pháp Kim thang thư; (3) Thân giáo 1714 an cư 1 tháng vườn Tỳ Da...",
+        keywords: [
+          { label: "1695 / Thạch Liêm (Đại Sán)", match: ["1695", "thạch liêm", "đại sán"] },
+          { label: "Chùa Thiền Lâm", match: ["thiền lâm"] },
+          { label: "Hưng Long / Thiên Túng Đạo Nhân", match: ["hưng long", "thiên túng"] },
+          { label: "Hộ pháp Kim thang thư", match: ["kim thang thư", "hộ pháp"] },
+          { label: "Thả tù / Bỏ hình phạt / Chẩn tế / Thuế", match: ["tù nhân", "hình phạt", "chẩn tế", "sưu thuế"] },
+          { label: "1714 / Tào Động / Vườn Tỳ Da (1 tháng)", match: ["1714", "tào động", "tỳ da", "tì da", "an cư"] }
+        ],
+        model: "1) Tự thân thọ trì Bồ-tát giới (1695): thỉnh HT Thạch Liêm (Thích Đại Sán) từ Quảng Đông, Đại giới đàn chùa Thiền Lâm, pháp danh Hưng Long, đạo hiệu Thiên Túng Đạo Nhân. 2) Chính sự thương dân theo Hộ pháp Kim thang thư: phóng thích tù nhân, bỏ hình phạt nặng, mở kho chẩn tế, nới sưu thuế. 3) Thân giáo (1714): \"Tào Động chính tông tam thập thế\", sau trùng tu Thiên Mụ đích thân an cư kiết hạ 1 tháng tại vườn Tỳ Da, phát chẩn tiền gạo."
+      },
+      {
+        id: "p2",
+        title: "II.2. Tinh thần hộ trì Tam Bảo & Kiến tạo \"Phật quốc\" (2.5 điểm)",
+        maxPts: 2.5,
+        placeholder: "Nhớ 3 ý: (1) Trùng tu Thiên Mụ 1714, bia 1715, chuông 3.295 cân năm 1710, Kính Thiên 1716, Giác Hoàng 1721; (2) Quốc sư Quả Hoằng Hưng Liên, >4.000 người, Nguyên Thiều 1725, Ty Đăng lục & Ty Nội pháp; (3) Thỉnh Đại Tạng kinh → Tàng Kinh Lâu...",
+        keywords: [
+          { label: "Thiên Mụ 1714 / Bia 1715", match: ["thiên mụ", "1715", "ngự kiến", "rùa đá"] },
+          { label: "Chuông 3.295 cân (1710)", match: ["3.295", "3295", "1710", "đại hồng chung"] },
+          { label: "Kính Thiên (1716) / Giác Hoàng (1721)", match: ["kính thiên", "giác hoàng", "1716", "1721"] },
+          { label: "Quốc sư Hưng Liên / Nguyên Thiều (1725)", match: ["hưng liên", "quả hoằng", "tam thai", "nguyên thiều", "4.000", "4000"] },
+          { label: "Ty Đăng lục & Ty Nội pháp", match: ["đăng lục", "nội pháp", "phú xuân"] },
+          { label: "Đại Tạng kinh / Tàng Kinh Lâu", match: ["đại tạng kinh", "tàng kinh lâu"] }
+        ],
+        model: "1) Danh lam: đại trùng tu Thiên Mụ (1714), bia cẩm thạch Ngự kiến Thiên Mụ tự (1715, rùa đá trắng), đúc đại hồng chung 3.295 cân (Phật đản 8/4 Canh Dần 1710), dựng chùa Kính Thiên (1716), Giác Hoàng (1721). 2) Trọng tăng & quy củ: Quốc sư Quả Hoằng Hưng Liên (chùa Tam Thai), Đại giới đàn Thiền Lâm >4.000 người, soạn bia ca ngợi Tổ sư Nguyên Thiều (1725), lập Ty Đăng lục & Ty Nội pháp tại Phú Xuân. 3) Mang vàng sang TQ thỉnh Đại Tạng kinh tôn trí tại Tàng Kinh Lâu."
+      },
+      {
+        id: "p3",
+        title: "II.3. Nếp sống thuần hậu & Gắn kết cộng đồng nhân dân (2.0 điểm)",
+        maxPts: 2.0,
+        placeholder: "Nhớ 2 ý: (1) Quy hướng Tam Bảo sâu rộng ('sư sãi hơn nửa người đi đường', gần 400 chùa miếu ở Huế & phụ cận); (2) Hòa hợp trong gian lao dựa trên Nhân quả, Nghiệp báo, Bố thí; hòa đồng người Hoa lưu vong & bản địa...",
+        keywords: [
+          { label: "Sư sãi hơn nửa người đi đường", match: ["hơn nửa", "sư sãi"] },
+          { label: "Gần 400 chùa miếu", match: ["400", "chùa làng"] },
+          { label: "Nhân quả / Nghiệp báo / Bố thí", match: ["nhân quả", "nghiệp báo", "bố thí"] },
+          { label: "Người Hoa lưu vong & bản địa", match: ["người hoa", "bản địa", "cục bộ", "hồn cốt"] }
+        ],
+        model: "1) Quy hướng Tam Bảo sâu rộng: dân chúng thuần thành, \"sư sãi chiếm hơn nửa người đi đường\", hàng trăm chùa làng (riêng Huế và phụ cận gần 400 ngôi chùa miếu). 2) Hòa hợp trong gian lao: lấy Nhân quả, Nghiệp báo, Bố thí làm chỗ dựa tinh thần; bao dung, bỏ tư tưởng cục bộ; hòa đồng văn hóa với người Hoa lưu vong và cư dân bản địa nhưng giữ vững hồn cốt Việt."
+      },
+      {
+        id: "outro",
+        title: "III. KẾT BÀI — Ý nghĩa lịch sử & Giá trị thời đại (1.5 điểm)",
+        maxPts: 1.5,
+        placeholder: "Khẳng định mẫu mực Phật giáo nhập thế – Bồ-tát đạo giữa đời thường; lãnh đạo hiếu sinh nhân ái – dân cần cù thiện lương; nội lực mở cõi phương Nam; bài học văn hóa lãnh đạo & lối sống vị tha hôm nay...",
+        keywords: [
+          { label: "Phật giáo nhập thế / đời thường", match: ["nhập thế", "đời thường", "dòng chảy dân tộc"] },
+          { label: "Hiếu sinh, nhân ái / Cần cù, thiện lương", match: ["hiếu sinh", "nhân ái", "cần cù", "thiện lương", "tương trợ"] },
+          { label: "Nội lực / Thái bình thịnh trị / Mở cõi", match: ["nội lực", "thịnh trị", "bờ cõi", "phương nam"] },
+          { label: "Văn hóa lãnh đạo / Lối sống vị tha", match: ["văn hóa lãnh đạo", "vị tha", "thế hệ", "hôm nay"] }
+        ],
+        model: "Biểu hiện mẫu mực của Phật giáo nhập thế – Bồ-tát đạo giữa đời thường. Lãnh đạo trị nước bằng đức hiếu sinh, nhân ái; nhân dân cần cù, thiện lương, tương trợ. Tạo nội lực tinh thần giúp Đàng Trong thái bình thịnh trị, hoàn thành mở cõi phương Nam; để lại bài học vô giá về văn hóa lãnh đạo và lối sống vị tha, an lạc cho hôm nay."
+      }
+    ];
+
+    // =========================================================
+    // 3. STATE & HELPERS
+    // =========================================================
+    const STORAGE_KEY = "lichsu_nguyenphucchu_v1";
+    let state = { learned: [], starred: [], bestExam: null };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.learned) && Array.isArray(saved.starred)) state = saved;
+    } catch (e) {}
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStatsBar();
+    }
+
+    function isLearned(id) { return state.learned.includes(id); }
+    function isStarred(id) { return state.starred.includes(id); }
+    function toggleLearned(id) {
+      state.learned = isLearned(id) ? state.learned.filter(x => x !== id) : [...state.learned, id];
+      saveState();
+    }
+    function toggleStarred(id) {
+      state.starred = isStarred(id) ? state.starred.filter(x => x !== id) : [...state.starred, id];
+      saveState();
+    }
+
+    function updateStatsBar() {
+      document.getElementById("stat-learned").textContent = state.learned.length;
+      document.getElementById("stat-starred").textContent = state.starred.length;
+      document.getElementById("stat-best").textContent = state.bestExam !== null ? `${state.bestExam}/10` : "—";
+    }
+
+    function normVN(str) {
+      return (str || "").normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+
+    function noDia(str) {
+      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================
+    // 4. TAB NAVIGATION
+    // =========================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "flashcards") buildFlashcardDeck(false);
+        if (btn.dataset.tab === "quiz" && !quizState.current) loadNextQuiz();
+      });
+    });
+
+    // =========================================================
+    // 5. TAB 1: ACTIVE RECALL KEYWORD MASKING
+    // =========================================================
+    const kwSpans = Array.from(document.querySelectorAll(".kw"));
+    kwSpans.forEach(sp => {
+      sp.addEventListener("click", () => {
+        if (sp.classList.contains("masked")) {
+          sp.classList.remove("masked");
+          sp.classList.add("revealed");
+        } else {
+          sp.classList.remove("revealed");
+          sp.classList.add("masked");
+        }
+      });
+    });
+
+    document.getElementById("btn-mask-all").addEventListener("click", () => {
+      kwSpans.forEach(sp => {
+        sp.classList.remove("revealed");
+        sp.classList.add("masked");
+      });
+    });
+
+    document.getElementById("btn-reveal-all").addEventListener("click", () => {
+      kwSpans.forEach(sp => {
+        sp.classList.remove("masked", "revealed");
+      });
+    });
+
+    // =========================================================
+    // 6. TAB 3: FLASHCARDS 3D
+    // =========================================================
+    let fcDeck = FLASHCARDS.slice();
+    let fcIndex = 0;
+
+    function buildFlashcardDeck(doShuffle = false) {
+      const mode = document.getElementById("fc-deck").value;
+      let list = FLASHCARDS.slice();
+      if (["intro", "p1", "p2", "p3"].includes(mode)) list = list.filter(x => x.cat === mode);
+      else if (mode === "unlearned") list = list.filter(x => !isLearned(x.id));
+      else if (mode === "starred") list = list.filter(x => isStarred(x.id));
+      if (doShuffle) list = shuffle(list);
+      fcDeck = list;
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById("fc-card");
+      cardEl.classList.remove("flipped");
+
+      if (!fcDeck.length) {
+        document.getElementById("fc-progress").textContent = "0 / 0";
+        document.getElementById("fc-q").textContent = "Bộ thẻ hiện đang trống — Hãy chọn bộ khác ở menu trên.";
+        document.getElementById("fc-a").textContent = "Trống";
+        document.getElementById("fc-note").textContent = "";
+        return;
+      }
+
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+
+      const item = fcDeck[fcIndex];
+      document.getElementById("fc-progress").textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-front-id").textContent = `#${item.id}`;
+      document.getElementById("fc-front-cat").textContent = item.catLabel;
+      document.getElementById("fc-q").textContent = item.q;
+      document.getElementById("fc-back-id").textContent = `#${item.id}`;
+      document.getElementById("fc-back-cat").textContent = item.catLabel;
+      document.getElementById("fc-a").textContent = item.a;
+      document.getElementById("fc-note").textContent = item.note;
+
+      document.getElementById("fc-star").textContent = isStarred(item.id) ? "★ Đã lưu Cần ôn" : "☆ Đánh dấu cần ôn";
+      document.getElementById("fc-learned").textContent = isLearned(item.id) ? "✓ Đã thuộc" : "○ Đánh dấu đã thuộc";
+    }
+
+    document.getElementById("fc-card").addEventListener("click", () => document.getElementById("fc-card").classList.toggle("flipped"));
+    document.getElementById("fc-deck").addEventListener("change", () => buildFlashcardDeck(false));
+    document.getElementById("fc-shuffle").addEventListener("click", () => buildFlashcardDeck(true));
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIndex--; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIndex++; renderFlashcard(); });
+    document.getElementById("fc-star").addEventListener("click", () => { if (fcDeck.length) { toggleStarred(fcDeck[fcIndex].id); renderFlashcard(); } });
+    document.getElementById("fc-learned").addEventListener("click", () => { if (fcDeck.length) { toggleLearned(fcDeck[fcIndex].id); fcIndex++; renderFlashcard(); } });
+
+    // =========================================================
+    // 7. TAB 4: QUIZ (MC + CLASSIFY + CLOZE)
+    // =========================================================
+    const quizState = { current: null, answered: false, streak: 0, correct: 0, total: 0, lastIdx: -1 };
+
+    function updateQuizUI() {
+      document.getElementById("quiz-streak").textContent = quizState.streak;
+      document.getElementById("quiz-score").textContent = `${quizState.correct}/${quizState.total}`;
+    }
+
+    function pickNonRepeat(arr) {
+      let idx = Math.floor(Math.random() * arr.length);
+      if (arr.length > 1 && idx === quizState.lastIdx) idx = (idx + 1) % arr.length;
+      quizState.lastIdx = idx;
+      return arr[idx];
+    }
+
+    function loadNextQuiz() {
+      const mode = document.getElementById("quiz-mode").value;
+      quizState.answered = false;
+
+      const labelEl = document.getElementById("quiz-label");
+      const qEl = document.getElementById("quiz-question");
+      const extraEl = document.getElementById("quiz-extra");
+      const mcArea = document.getElementById("quiz-mc-area");
+      const typeArea = document.getElementById("quiz-type-area");
+      const fb = document.getElementById("quiz-feedback");
+      const nextBtn = document.getElementById("quiz-next-btn");
+
+      fb.className = "feedback-banner";
+      fb.innerHTML = "";
+      nextBtn.style.display = "none";
+      extraEl.textContent = "";
+
+      if (mode === "cloze-type") {
+        const item = pickNonRepeat(CLOZE_ITEMS);
+        quizState.current = item;
+        mcArea.style.display = "none";
+        typeArea.style.display = "block";
+        labelEl.textContent = "Điền từ khóa lịch sử còn thiếu vào chỗ trống:";
+        qEl.textContent = item.prompt;
+        const inp = document.getElementById("quiz-type-input");
+        inp.value = "";
+        inp.disabled = false;
+        setTimeout(() => inp.focus(), 40);
+        return;
+      }
+
+      mcArea.style.display = "grid";
+      typeArea.style.display = "none";
+
+      if (mode === "classify") {
+        const item = pickNonRepeat(CLASSIFY_ITEMS);
+        quizState.current = item;
+        mcArea.className = "options-grid one-col";
+        labelEl.textContent = "Dẫn chứng lịch sử dưới đây thuộc LUẬN ĐIỂM nào trong Thân bài? (Nhấn phím 1–3)";
+        qEl.textContent = item.text;
+        const pillars = [
+          { p: 1, title: "Luận điểm 1: Triết lý Bồ-tát đạo nhập thế & Tinh thần nhân đạo trị nước" },
+          { p: 2, title: "Luận điểm 2: Tinh thần hộ trì Tam Bảo & Khát vọng kiến tạo \"Phật quốc\"" },
+          { p: 3, title: "Luận điểm 3: Nếp sống thuần hậu, \"cư Nho mộ Thích\" & Gắn kết cộng đồng" }
+        ];
+        mcArea.innerHTML = pillars.map(pl => `
+          <button class="opt-btn" data-p="${pl.p}">
+            <span class="opt-key">${pl.p}</span>
+            <span>${pl.title}</span>
+          </button>
+        `).join("");
+        mcArea.querySelectorAll(".opt-btn").forEach(b => {
+          b.addEventListener("click", () => handleClassify(b, Number(b.dataset.p)));
+        });
+        return;
+      }
+
+      // mc-facts
+      const item = pickNonRepeat(MC_QUESTIONS);
+      quizState.current = item;
+      mcArea.className = "options-grid";
+      labelEl.textContent = "Trắc nghiệm kiến thức trọng tâm:";
+      qEl.textContent = item.q;
+      const keys = ["A", "B", "C", "D"];
+      mcArea.innerHTML = item.opts.map((opt, idx) => `
+        <button class="opt-btn" data-idx="${idx}">
+          <span class="opt-key">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+      mcArea.querySelectorAll(".opt-btn").forEach(b => {
+        b.addEventListener("click", () => handleMC(b, Number(b.dataset.idx)));
+      });
+    }
+
+    function handleMC(btn, idx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total++;
+      const cur = quizState.current;
+      const ok = idx === cur.ans;
+
+      document.querySelectorAll("#quiz-mc-area .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.idx) === cur.ans) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Chính xác!</strong> ${cur.exp}`;
+      } else {
+        quizState.streak = 0;
+        btn.classList.add("wrong");
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Chưa đúng!</strong> ${cur.exp}`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    }
+
+    function handleClassify(btn, p) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total++;
+      const cur = quizState.current;
+      const ok = p === cur.p;
+
+      document.querySelectorAll("#quiz-mc-area .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.p) === cur.p) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Chuẩn xác!</strong> Dẫn chứng này thuộc <strong>Luận điểm ${cur.p}</strong>.`;
+      } else {
+        quizState.streak = 0;
+        btn.classList.add("wrong");
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Nhầm luận điểm rồi!</strong> Dẫn chứng này nằm ở <strong>Luận điểm ${cur.p}</strong>.`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    }
+
+    document.getElementById("quiz-type-form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (quizState.answered) { loadNextQuiz(); return; }
+      const inp = document.getElementById("quiz-type-input");
+      const val = inp.value.trim();
+      if (!val) return;
+
+      quizState.answered = true;
+      quizState.total++;
+      inp.disabled = true;
+
+      const cur = quizState.current;
+      const uNorm = normVN(val);
+      const uNoDia = noDia(val);
+      const ok = cur.ans.some(a => normVN(a) === uNorm || noDia(a) === uNoDia);
+      const fb = document.getElementById("quiz-feedback");
+
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Rất chính xác!</strong> Đáp án: <strong>${cur.ans[0]}</strong>.`;
+      } else {
+        quizState.streak = 0;
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Chưa khớp!</strong> Đáp án đúng là: <strong>${cur.ans[0]}</strong>.`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    });
+
+    document.getElementById("quiz-hint-btn").addEventListener("click", () => {
+      if (quizState.current && quizState.current.hint) {
+        document.getElementById("quiz-extra").textContent = "💡 Gợi ý: " + quizState.current.hint;
+      }
+    });
+
+    document.getElementById("quiz-new").addEventListener("click", loadNextQuiz);
+    document.getElementById("quiz-next-btn").addEventListener("click", loadNextQuiz);
+    document.getElementById("quiz-mode").addEventListener("change", loadNextQuiz);
+
+    // =========================================================
+    // 8. TAB 5: ESSAY PRACTICE & KEYWORD AUTO-GRADER
+    // =========================================================
+    let showLiveKw = false;
+    let examTimerId = null;
+    let examSecLeft = 25 * 60;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderExamParts() {
+      const wrap = document.getElementById("exam-parts-wrap");
+      wrap.innerHTML = EXAM_PARTS.map(part => `
+        <div class="exam-part" id="ep-${part.id}">
+          <div class="exam-part-head">
+            <label for="ta-${part.id}">${part.title}</label>
+            <span id="pts-${part.id}" style="font-size:0.84rem; color:var(--accent-gold); font-weight:700;"></span>
+          </div>
+          <textarea id="ta-${part.id}" placeholder="${part.placeholder}"></textarea>
+          <div class="kw-checklist" id="kwc-${part.id}" style="display:${showLiveKw ? "flex" : "none"};">
+            ${part.keywords.map((k, idx) => `<span class="kw-pill" id="kwp-${part.id}-${idx}">${k.label}</span>`).join("")}
+          </div>
+          <div class="model-reveal" id="mod-${part.id}">
+            <strong>📄 Dàn ý chuẩn để đối chiếu:</strong><br />${part.model}
+          </div>
+        </div>
+      `).join("");
+
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`ta-${part.id}`).addEventListener("input", () => {
+          if (showLiveKw) scanKeywords(false);
+        });
+      });
+    }
+
+    function checkKwMatch(text, matchList) {
+      const tLow = normVN(text);
+      const tNo = noDia(text);
+      return matchList.some(m => tLow.includes(m.toLowerCase()) || tNo.includes(noDia(m)));
+    }
+
+    function scanKeywords(isFinal) {
+      let totalHits = 0;
+      let totalKws = 0;
+      let totalScore = 0;
+
+      EXAM_PARTS.forEach(part => {
+        const text = document.getElementById(`ta-${part.id}`).value;
+        let partHits = 0;
+        part.keywords.forEach((k, idx) => {
+          totalKws++;
+          const hit = checkKwMatch(text, k.match);
+          const pill = document.getElementById(`kwp-${part.id}-${idx}`);
+          pill.classList.remove("hit", "miss");
+          if (hit) {
+            partHits++;
+            totalHits++;
+            pill.classList.add("hit");
+          } else if (isFinal) {
+            pill.classList.add("miss");
+          }
+        });
+
+        const partPts = Number(((partHits / part.keywords.length) * part.maxPts).toFixed(2));
+        totalScore += partPts;
+        if (isFinal) {
+          document.getElementById(`pts-${part.id}`).textContent = `Đạt ${partHits}/${part.keywords.length} ý (${partPts}/${part.maxPts}đ)`;
+          document.getElementById(`kwc-${part.id}`).style.display = "flex";
+          document.getElementById(`mod-${part.id}`).style.display = "block";
+        }
+      });
+
+      document.getElementById("exam-kw-live").textContent = `${totalHits} / ${totalKws} ý cốt lõi`;
+
+      if (isFinal) {
+        if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+        const finalScore = Number(totalScore.toFixed(1));
+        if (state.bestExam === null || finalScore > state.bestExam) {
+          state.bestExam = finalScore;
+          saveState();
+        }
+
+        let msg = "Hãy đọc kỹ các ý màu đỏ còn thiếu rồi viết nháp thêm 1 lượt là nhớ chắc ngay!";
+        if (finalScore >= 9) msg = "Quá xuất sắc! Bạn đã thuộc trọn vẹn luận điểm và dẫn chứng lịch sử!";
+        else if (finalScore >= 7.5) msg = "Rất vững! Chỉ cần bổ sung thêm vài mốc năm/tên riêng còn thiếu là ăn trọn điểm.";
+        else if (finalScore >= 5) msg = "Đã nắm được khung chính, hãy rà lại các nhãn đỏ để nạp đủ dẫn chứng nhé.";
+
+        const box = document.getElementById("exam-result-box");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size:0.86rem; color:var(--text-muted);">ĐỘ PHỦ Ý TỰ LUẬN (${totalHits}/${totalKws} TỪ KHÓA LỊCH SỬ)</div>
+          <div class="big-score">${finalScore} / 10 điểm</div>
+          <div style="margin-top:6px; color:#e2e8f0;">${msg}</div>
+        `;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.getElementById("btn-toggle-live-kw").addEventListener("click", function() {
+      showLiveKw = !showLiveKw;
+      this.classList.toggle("btn-warn", showLiveKw);
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`kwc-${part.id}`).style.display = showLiveKw ? "flex" : "none";
+      });
+      if (showLiveKw) scanKeywords(false);
+      else document.getElementById("exam-kw-live").textContent = "Đang ẩn (nộp bài để xem)";
+    });
+
+    document.getElementById("btn-start-timer").addEventListener("click", function() {
+      if (examTimerId) clearInterval(examTimerId);
+      examSecLeft = 25 * 60;
+      document.getElementById("exam-timer").textContent = formatTime(examSecLeft);
+      examTimerId = setInterval(() => {
+        examSecLeft--;
+        document.getElementById("exam-timer").textContent = formatTime(Math.max(0, examSecLeft));
+        if (examSecLeft <= 0) {
+          clearInterval(examTimerId);
+          examTimerId = null;
+          scanKeywords(true);
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btn-grade-exam").addEventListener("click", () => scanKeywords(true));
+
+    document.getElementById("btn-clear-exam").addEventListener("click", () => {
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`ta-${part.id}`).value = "";
+        document.getElementById(`pts-${part.id}`).textContent = "";
+        document.getElementById(`mod-${part.id}`).style.display = "none";
+        document.getElementById(`kwc-${part.id}`).style.display = showLiveKw ? "flex" : "none";
+        part.keywords.forEach((_, idx) => {
+          document.getElementById(`kwp-${part.id}-${idx}`).classList.remove("hit", "miss");
+        });
+      });
+      document.getElementById("exam-result-box").style.display = "none";
+      document.getElementById("exam-kw-live").textContent = showLiveKw ? "0 / 24 ý cốt lõi" : "Đang ẩn (nộp bài để xem)";
+    });
+
+    // =========================================================
+    // 9. KEYBOARD SHORTCUTS & RESET
+    // =========================================================
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      if (document.getElementById("tab-flashcards").classList.contains("active")) {
+        if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-card").classList.toggle("flipped"); }
+        if (e.code === "ArrowRight") { fcIndex++; renderFlashcard(); }
+        if (e.code === "ArrowLeft") { fcIndex--; renderFlashcard(); }
+        if (e.key === "1" && fcDeck.length) { toggleStarred(fcDeck[fcIndex].id); renderFlashcard(); }
+        if (e.key === "2" && fcDeck.length) { toggleLearned(fcDeck[fcIndex].id); fcIndex++; renderFlashcard(); }
+        return;
+      }
+
+      if (document.getElementById("tab-quiz").classList.contains("active")) {
+        if (e.key === "Enter" && quizState.answered) {
+          e.preventDefault();
+          loadNextQuiz();
+          return;
+        }
+        if (document.getElementById("quiz-mode").value === "classify" && !quizState.answered && ["1", "2", "3"].includes(e.key)) {
+          const btn = document.querySelector(`#quiz-mc-area .opt-btn[data-p="${e.key}"]`);
+          if (btn) btn.click();
+        }
+      }
+    });
+
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ ôn tập đã lưu của Câu 1 không?")) {
+        state = { learned: [], starred: [], bestExam: null };
+        saveState();
+        alert("Đã đặt lại tiến độ!");
+      }
+    });
+
+    // Init
+    updateStatsBar();
+    renderExamParts();
+  </script>
+</body>
+</html>
