@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Ôn Thi - Tổng Hợp Bài Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050714;
+      --card-bg: rgba(18, 24, 52, 0.55);
+      --card-border: rgba(148, 163, 255, 0.22);
+      --card-hover-border: rgba(251, 191, 36, 0.65);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-gold: #fbbf24;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      position: relative;
+    }
+
+    /* Nền tinh vân vũ trụ */
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.18), transparent 48%),
+        radial-gradient(circle at 75% 75%, rgba(251, 191, 36, 0.08), transparent 35%),
+        linear-gradient(160deg, #040611 0%, #0a0f2c 52%, #060918 100%);
+    }
+
+    /* Canvas bầu trời sao */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tiêu đề */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #ffffff 10%, #cbd5ff 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    /* Thanh điều khiển nhỏ */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .progress-pill strong {
+      color: var(--accent-gold);
+    }
+
+    .toggle-motion-btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 255, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .toggle-motion-btn:hover {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    /* Lưới thẻ bài học */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px 24px 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+      min-height: 190px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-hover-border);
+      background: rgba(24, 32, 68, 0.72);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(251, 191, 36, 0.14);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card.done {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .card-file {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      opacity: 0.85;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 255, 0.14);
+    }
+
+    .open-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .open-label {
+      transform: translateX(4px);
+    }
+
+    .done-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.28);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .done-btn:hover {
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .card.done .done-btn {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: var(--accent-green);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 26px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nebula-layer"></div>
+  <canvas id="cosmos-canvas"></canvas>
+
+  <main class="container">
+    <header>
+      <div class="badge">✦ Cổng Ôn Tập &amp; Luyện Thi ✦</div>
+      <h1>Tổng Hợp Nội Dung Ôn Thi</h1>
+      <p class="subtitle">
+        Chọn một chuyên đề bên dưới để mở trang học tương ứng. Bạn có thể đánh dấu tiến độ đã ôn cho từng bài.
+      </p>
+      <div class="toolbar">
+        <div class="progress-pill">Tiến độ ôn tập: <strong id="progress-text">0 / 4</strong> bài</div>
+        <button type="button" class="toggle-motion-btn" id="toggle-motion">✦ Tạm dừng sao bay</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- BÀI 1: Chỉnh sửa tiêu đề và mô tả tại đây -->
+      <a href="index1.html" class="card" data-id="index1">
+        <div>
+          <div class="card-top">
+            <span class="card-index">✦ Câu 1</span>
+            <span class="card-file">index1.html</span>
+          </div>
+          <h2 class="card-title">Chuyên đề ôn tập số 1</h2>
+          <p class="card-desc">Nhấn để mở nội dung học tập, flashcard và câu hỏi ôn thi của phần 1.</p>
+        </div>
+        <div class="card-footer">
+          <span class="open-label">Vào học ngay →</span>
+          <button type="button" class="done-btn" onclick="toggleDone(event, 'index1')">Đánh dấu đã ôn</button>
+        </div>
+      </a>
+
+      <!-- BÀI 2: Chỉnh sửa tiêu đề và mô tả tại đây -->
+      <a href="index2.html" class="card" data-id="index2">
+        <div>
+          <div class="card-top">
+            <span class="card-index">✦ Câu 2</span>
+            <span class="card-file">index2.html</span>
+          </div>
+          <h2 class="card-title">Chuyên đề ôn tập số 2</h2>
+          <p class="card-desc">Nhấn để mở nội dung học tập, flashcard và câu hỏi ôn thi của phần 2.</p>
+        </div>
+        <div class="card-footer">
+          <span class="open-label">Vào học ngay →</span>
+          <button type="button" class="done-btn" onclick="toggleDone(event, 'index2')">Đánh dấu đã ôn</button>
+        </div>
+      </a>
+
+      <!-- BÀI 3: Chỉnh sửa tiêu đề và mô tả tại đây -->
+      <a href="index3.html" class="card" data-id="index3">
+        <div>
+          <div class="card-top">
+            <span class="card-index">✦ Câu 3</span>
+            <span class="card-file">index3.html</span>
+          </div>
+          <h2 class="card-title">Chuyên đề ôn tập số 3</h2>
+          <p class="card-desc">Nhấn để mở nội dung học tập, flashcard và câu hỏi ôn thi của phần 3.</p>
+        </div>
+        <div class="card-footer">
+          <span class="open-label">Vào học ngay →</span>
+          <button type="button" class="done-btn" onclick="toggleDone(event, 'index3')">Đánh dấu đã ôn</button>
+        </div>
+      </a>
+
+      <!-- BÀI 4: Chỉnh sửa tiêu đề và mô tả tại đây -->
+      <a href="index4.html" class="card" data-id="index4">
+        <div>
+          <div class="card-top">
+            <span class="card-index">✦ Câu 4</span>
+            <span class="card-file">index4.html</span>
+          </div>
+          <h2 class="card-title">Thiền phái Lâm Tế Liễu Quán ở Đàng Trong</h2>
+          <p class="card-desc">Sự ra đời của Thiền phái Lâm Tế Liễu Quán và đóng góp cho Phật giáo Thiền tông Đàng Trong.</p>
+        </div>
+        <div class="card-footer">
+          <span class="open-label">Vào học ngay →</span>
+          <button type="button" class="done-btn" onclick="toggleDone(event, 'index4')">Đánh dấu đã ôn</button>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      Đặt file này cùng thư mục với <code>index1.html</code> – <code>index4.html</code> để liên kết hoạt động chính xác.
+    </footer>
+  </main>
+
+  <script>
+    // === 1. Quản lý tiến độ ôn tập bằng localStorage ===
+    const STORAGE_KEY = 'cosmos_study_hub_progress_v1';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function updateProgressUI() {
+      const cards = document.querySelectorAll('.card');
+      let doneCount = 0;
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const btn = card.querySelector('.done-btn');
+        if (progress[id]) {
+          card.classList.add('done');
+          btn.textContent = '✓ Đã ôn xong';
+          doneCount++;
+        } else {
+          card.classList.remove('done');
+          btn.textContent = 'Đánh dấu đã ôn';
+        }
+      });
+
+      document.getElementById('progress-text').textContent = `${doneCount} / ${cards.length}`;
+    }
+
+    function toggleDone(event, id) {
+      event.preventDefault();
+      event.stopPropagation();
+      progress[id] = !progress[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateProgressUI();
+    }
+
+    updateProgressUI();
+
+    // === 2. Hiệu ứng nền vũ trụ (sao lấp lánh + sao băng) ===
+    const canvas = document.getElementById('cosmos-canvas');
+    const ctx = canvas.getContext('2d');
+    const toggleMotionBtn = document.getElementById('toggle-motion');
+
+    let width = 0;
+    let height = 0;
+    let stars = [];
+    let shootingStars = [];
+    let isAnimating = true;
+    let animationId = null;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      createStars();
+    }
+
+    function createStars() {
+      const count = Math.min(220, Math.floor((width * height) / 6500));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.6 + 0.3,
+        alpha: Math.random() * 0.8 + 0.2,
+        speed: Math.random() * 0.015 + 0.004,
+        phase: Math.random() * Math.PI * 2,
+        driftY: Math.random() * 0.12 + 0.02
+      }));
+    }
+
+    function spawnShootingStar() {
+      if (Math.random() < 0.012 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * width * 0.8,
+          y: Math.random() * height * 0.35,
+          length: Math.random() * 90 + 60,
+          speed: Math.random() * 9 + 7,
+          angle: Math.PI / 5,
+          life: 1
+        });
+      }
+    }
+
+    function drawCosmos() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Vẽ sao nền
+      for (const s of stars) {
+        s.phase += s.speed;
+        s.y -= s.driftY;
+        if (s.y < -5) {
+          s.y = height + 5;
+          s.x = Math.random() * width;
+        }
+        const twinkle = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 244, 255, ${s.alpha * twinkle})`;
+        ctx.fill();
+      }
+
+      // Vẽ sao băng
+      spawnShootingStar();
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        const endX = st.x - Math.cos(st.angle) * st.length;
+        const endY = st.y - Math.sin(st.angle) * st.length;
+
+        const grad = ctx.createLinearGradient(st.x, st.y, endX, endY);
+        grad.addColorStop(0, `rgba(255, 248, 220, ${st.life})`);
+        grad.addColorStop(1, 'rgba(255, 248, 220, 0)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        st.x += Math.cos(st.angle) * st.speed;
+        st.y += Math.sin(st.angle) * st.speed;
+        st.life -= 0.018;
+
+        if (st.life <= 0 || st.x > width + 100 || st.y > height + 100) {
+          shootingStars.splice(i, 1);
+        }
+      }
+
+      if (isAnimating) {
+        animationId = requestAnimationFrame(drawCosmos);
+      }
+    }
+
+    toggleMotionBtn.addEventListener('click', () => {
+      isAnimating = !isAnimating;
+      if (isAnimating) {
+        toggleMotionBtn.textContent = '✦ Tạm dừng sao bay';
+        drawCosmos();
+      } else {
+        toggleMotionBtn.textContent = '✦ Bật sao bay';
+        cancelAnimationFrame(animationId);
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawCosmos();
+  </script>
+</body>
+</html>
