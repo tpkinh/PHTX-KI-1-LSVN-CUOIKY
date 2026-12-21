@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi: Thiền Phái Lâm Tế Liễu Quán</title>
+    
+    <!-- Google Fonts: Be Vietnam Pro & Merriweather hỗ trợ hoàn hảo tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Merriweather"', 'serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#050714',
+                            900: '#0a0f2c',
+                            800: '#131a42',
+                            gold: '#f5c767',
+                            purple: '#9d7bff',
+                            cyan: '#5ce1e6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Thiết lập cơ bản & Cuộn mượt */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #050714;
+            color: #e2e8f0;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Canvas nền vũ trụ cố định */
+        #cosmic-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng Glassmorphism (Kính mờ vũ trụ) */
+        .glass-panel {
+            background: rgba(13, 18, 43, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(20, 27, 61, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 199, 103, 0.18);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(245, 199, 103, 0.45);
+            box-shadow: 0 0 20px rgba(245, 199, 103, 0.12);
+        }
+
+        /* Từ khóa nổi bật & Chế độ ẩn từ khóa (Cloze Mode) */
+        .kw {
+            display: inline-block;
+            padding: 0 6px;
+            margin: 0 1px;
+            border-radius: 6px;
+            background: rgba(245, 199, 103, 0.16);
+            color: #fde68a;
+            font-weight: 600;
+            border: 1px solid rgba(245, 199, 103, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .cloze-active .kw:not(.revealed) {
+            background: rgba(99, 102, 241, 0.28);
+            color: transparent;
+            border: 1px dashed rgba(165, 180, 252, 0.7);
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .cloze-active .kw:not(.revealed):hover {
+            background: rgba(99, 102, 241, 0.45);
+            transform: translateY(-1px);
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.4);
+        }
+
+        .cloze-active .kw.revealed {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            cursor: pointer;
+        }
+
+        /* Hiệu ứng lật thẻ 3D Flashcard */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Hiệu ứng chòm sao Timeline */
+        .star-node {
+            box-shadow: 0 0 15px rgba(245, 199, 103, 0.6);
+            transition: all 0.3s ease;
+        }
+        .star-node.active {
+            transform: scale(1.25);
+            box-shadow: 0 0 25px rgba(92, 225, 230, 0.9), 0 0 40px rgba(245, 199, 103, 0.6);
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 7, 20, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(157, 123, 255, 0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 199, 103, 0.6);
+        }
+
+        /* Animation xuất hiện mượt */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+    <!-- Canvas nền vũ trụ -->
+    <canvas id="cosmic-canvas"></canvas>
+
+    <!-- Container chính -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+        
+        <!-- Thanh điều khiển trên cùng & Tiến độ tổng quan -->
+        <header class="glass-panel rounded-2xl p-5 sm:p-6 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2">
+                        <span>✦</span> Ôn Thi Lịch Sử Phật Giáo Việt Nam
+                    </div>
+                    <h1 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-purple-200 leading-snug">
+                        CÂU 4: SỰ RA ĐỜI CỦA THIỀN PHÁI LÂM TẾ LIỄU QUÁN VÀ ĐÓNG GÓP CHO SỰ PHÁT TRIỂN PHẬT GIÁO THIỀN TÔNG Ở ĐÀNG TRONG
+                    </h1>
+                </div>
+                
+                <!-- Nút bật/tắt chuyển động nền sao -->
+                <div class="flex items-center gap-3 shrink-0 self-start md:self-center">
+                    <button id="toggle-stars-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 transition-all cursor-pointer" title="Tắt chuyển động sao để tập trung cao độ">
+                        <span id="stars-icon" class="text-amber-300">✨</span>
+                        <span id="stars-text">Nền sao: Bật</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh tiến độ ôn tập tổng quan -->
+            <div class="pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                    <span class="text-slate-300 font-medium">Tiến độ ôn tập tổng quan</span>
+                    <span id="overall-progress-text" class="text-amber-300 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-900/80 rounded-full overflow-hidden border border-white/10">
+                    <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-400 to-amber-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-slate-400">
+                    <span>Từ khóa đã mở: <strong id="stat-kw" class="text-slate-200">0/0</strong></span>
+                    <span>•</span>
+                    <span>Flashcard đã thuộc: <strong id="stat-fc" class="text-slate-200">0/14</strong></span>
+                    <span>•</span>
+                    <span>Trắc nghiệm đúng: <strong id="stat-quiz" class="text-slate-200">0/12</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Thanh điều hướng 4 Tab -->
+        <nav class="glass-panel rounded-2xl p-2 mb-6 sticky top-3 z-30">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+                <button onclick="switchTab('tab-study')" id="btn-tab-study" class="tab-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-indigo-600/80 to-purple-600/80 text-white shadow-lg border border-purple-400/40">
+                    <span>📖</span> <span>Học bài & Ẩn từ</span>
+                </button>
+                <button onclick="switchTab('tab-timeline')" id="btn-tab-timeline" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all border border-transparent">
+                    <span>🌌</span> <span>Dòng thời gian</span>
+                </button>
+                <button onclick="switchTab('tab-flashcards')" id="btn-tab-flashcards" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all border border-transparent">
+                    <span>🗂️</span> <span>Flashcards</span>
+                </button>
+                <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all border border-transparent">
+                    <span>📝</span> <span>Trắc nghiệm & Dàn ý</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== TAB 1: HỌC BÀI & ẨN TỪ KHÓA ==================== -->
+        <section id="tab-study" class="tab-content animate-fade-in">
+            <!-- Thanh công cụ Chế độ Ẩn từ khóa -->
+            <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-amber-400">
+                <div class="flex items-center gap-3">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="cloze-toggle" class="sr-only peer">
+                        <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                    </label>
+                    <div>
+                        <span class="font-semibold text-white block text-sm sm:text-base">Chế độ Ẩn từ khóa ôn tập</span>
+                        <span class="text-xs text-slate-300">Bật lên để làm mờ các mốc năm, địa danh, vị sư. Bấm vào ô mờ để tự kiểm tra!</span>
+                    </div>
+                </div>
+                
+                <div id="cloze-controls" class="flex flex-wrap items-center gap-2 opacity-50 pointer-events-none transition-opacity">
+                    <span class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800/90 text-amber-300 border border-white/10">
+                        Đã mở: <span id="kw-counter">0</span>/<span id="kw-total">0</span>
+                    </span>
+                    <button onclick="revealAllKeywords()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-semibold transition">
+                        Hiện tất cả
+                    </button>
+                    <button onclick="hideAllKeywords()" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-xs font-semibold transition">
+                        Ẩn tất cả
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nội dung bài học chuẩn xác 100% -->
+            <article id="study-article" class="glass-panel rounded-2xl p-6 sm:p-8 space-y-8 leading-relaxed text-slate-200 text-base sm:text-[17px]">
+                
+                <!-- PHẦN I: MỞ BÀI -->
+                <div class="space-y-4">
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2.5 pb-2 border-b border-amber-400/20">
+                        <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-sm">I</span>
+                        MỞ BÀI: BỐI CẢNH LỊCH SỬ XỨ ĐÀNG TRONG VÀ SỰ ĐẶT VẤN ĐỀ
+                    </h2>
+                    
+                    <div class="space-y-4 pl-1 sm:pl-2">
+                        <p class="text-justify">
+                            Vào <span class="kw">thế kỷ XVII – XVIII</span>, cùng với công cuộc Nam tiến mở mang bờ cõi của các chúa Nguyễn, Phật giáo xứ Đàng Trong đã bước vào một thời kỳ phát triển rực rỡ dưới chính sách <span class="kw">"cư Nho mộ Thích"</span>. Trong bối cảnh đó, các dòng thiền từ Trung Hoa như <span class="kw">Tào Động</span> và <span class="kw">Lâm Tế</span> theo chân các di thần, thiền tăng truyền bá vào <span class="kw">Thuận Hóa</span>, <span class="kw">Quảng Nam</span> và các vùng phụ cận. Tuy nhiên, để Phật giáo thực sự cắm rễ sâu bền trong tâm thức của lớp cư dân khai hoang mở đất, đòi hỏi phải có một dòng thiền mang đậm bản sắc văn hóa dân tộc do chính người Việt sáng lập và lãnh đạo.
+                        </p>
+                        <p class="text-justify">
+                            Đáp ứng đòi hỏi tất yếu ấy của lịch sử, <span class="kw">Thiền phái Lâm Tế Liễu Quán</span> đã ra đời tại vùng đất <span class="kw">Thuận Hóa</span> vào đầu <span class="kw">thế kỷ XVIII</span> do Tổ sư <span class="kw">Thiệt Diệu Liễu Quán (1667 – 1742)</span> khai sáng. Sự kiện này không chỉ đánh dấu mốc son Việt hóa hoàn toàn tông phái Lâm Tế trên đất phương Nam, mà còn tạo ra một luồng sinh khí mới, đưa Phật giáo Thiền tông Đàng Trong phát triển hưng thịnh và lan tỏa sâu rộng cho đến tận ngày nay.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PHẦN II: THÂN BÀI -->
+                <div class="space-y-5">
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2.5 pb-2 border-b border-amber-400/20">
+                        <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-sm">II</span>
+                        THÂN BÀI: SỰ RA ĐỜI VÀ NHỮNG ĐÓNG GÓP TO LỚN CỦA THIỀN PHÁI LIỄU QUÁN
+                    </h2>
+
+                    <div class="space-y-4">
+                        <h3 class="font-serif text-base sm:text-lg font-bold text-cyan-300">
+                            1. Hành trạng cần lao cầu đạo và sự khai sinh Thiền phái Lâm Tế Liễu Quán
+                        </h3>
+                        <p class="italic text-slate-300">
+                            Sự ra đời của Thiền phái Lâm Tế Liễu Quán gắn liền với cuộc đời tu chứng phi thường và hạnh nguyện kiên cường của Tổ sư Thiệt Diệu Liễu Quán:
+                        </p>
+
+                        <!-- 4 luận điểm chi tiết -->
+                        <div class="space-y-4">
+                            <!-- Ý 1 -->
+                            <div class="glass-card rounded-xl p-4 sm:p-5">
+                                <h4 class="font-bold text-amber-200 mb-2 flex items-center gap-2">
+                                    <span class="text-purple-400">✦</span> Xuất thân và sơ tâm tu đạo:
+                                </h4>
+                                <p class="text-justify">
+                                    Ngài thế danh là <span class="kw">Lê Thiệt Diệu</span>, sinh năm <span class="kw">Đinh Mùi (1667)</span> tại làng <span class="kw">Bạc Mã</span>, huyện <span class="kw">Đồng Xuân</span>, phủ <span class="kw">Phú Yên</span>. Mồ côi mẹ từ năm 6 tuổi, đến năm <span class="kw">1673</span>, thân phụ đưa Ngài đến chùa <span class="kw">Hội Tông</span> xin xuất gia học đạo với Hòa thượng <span class="kw">Tế Viên</span> (người Trung Hoa). Bảy năm sau, Hòa thượng viên tịch, Ngài chu toàn tang lễ rồi một mình vượt biển ra đất Thuận Hóa theo học Thiền sư <span class="kw">Giác Phong</span> tại chùa <span class="kw">Thiên Thọ</span> (chùa <span class="kw">Báo Quốc</span> trên núi <span class="kw">Hàm Long</span>).
+                                </p>
+                            </div>
+
+                            <!-- Ý 2 -->
+                            <div class="glass-card rounded-xl p-4 sm:p-5">
+                                <h4 class="font-bold text-amber-200 mb-2 flex items-center gap-2">
+                                    <span class="text-purple-400">✦</span> Thực hành hiếu đạo và thọ đại giới:
+                                </h4>
+                                <p class="text-justify">
+                                    Năm <span class="kw">1691</span>, sau hai năm thế phát, Ngài gác việc tu học trở về quê nhà để đích thân chăm sóc, nuôi dưỡng phụ thân già yếu lâm bệnh nặng. Năm <span class="kw">1695</span>, sau khi phụ thân qua đời và lo tròn đạo hiếu, Ngài trở lại Thuận Hóa thọ <span class="kw">Sa-di giới</span> tại Đại giới đàn chùa <span class="kw">Thiền Lâm</span> do Hòa thượng <span class="kw">Thạch Liêm (Thích Đại Sán)</span> truyền trao. Đến năm <span class="kw">1697</span>, Ngài cầu thọ <span class="kw">Cụ túc giới</span> với Lão Hòa thượng <span class="kw">Từ Lâm</span> tại chùa <span class="kw">Từ Lâm</span>.
+                                </p>
+                            </div>
+
+                            <!-- Ý 3 -->
+                            <div class="glass-card rounded-xl p-4 sm:p-5">
+                                <h4 class="font-bold text-amber-200 mb-2 flex items-center gap-2">
+                                    <span class="text-purple-400">✦</span> Quá trình tham thiền và đắc pháp:
+                                </h4>
+                                <p class="text-justify">
+                                    Năm <span class="kw">1699</span>, Ngài trở về thảo am cũ ở chân núi <span class="kw">Ngự Bình</span>, thực hành hạnh <span class="kw">đầu đà</span> khổ hạnh và quyết chí xả thân cầu đạo giải thoát. Đến năm <span class="kw">1702</span>, Ngài đến chùa <span class="kw">Ấn Tôn</span> (Thuận Hóa) tham vấn Thiền sư <span class="kw">Minh Hoằng Tử Dung</span> – vị cao tăng <span class="kw">đời thứ 34</span> của tông Lâm Tế chính tông. Thiền sư Tử Dung đã trao cho Ngài câu thoại đầu: <span class="kw">"Vạn pháp quy nhất, nhất quy hà xứ?"</span> (Muôn pháp về một, một về chỗ nào?). Sau nhiều năm tinh tấn tham cứu và trải qua các cuộc trắc nghiệm thiền cơ bén nhạy, đến năm <span class="kw">1713</span>, Ngài được Tổ Tử Dung ấn khả, truyền trao tâm ấn và phú pháp húy là <span class="kw">Thiệt Diệu</span>, trở thành vị Tổ sư <span class="kw">đời thứ 35</span> của dòng thiền Lâm Tế chính tông.
+                                </p>
+                            </div>
+
+                            <!-- Ý 4 -->
+                            <div class="glass-card rounded-xl p-4 sm:p-5 border-amber-400/40 bg-amber-500/5">
+                                <h4 class="font-bold text-amber-300 mb-2 flex items-center gap-2">
+                                    <span class="text-amber-400">★</span> Sự hình thành thiền phái:
+                                </h4>
+                                <p class="text-justify">
+                                    Từ mốc đắc pháp lịch sử năm <span class="kw">1713</span>, một nhánh thiền độc lập, thuần Việt mang tên <span class="kw">Thiền phái Lâm Tế Liễu Quán</span> (còn gọi là dòng thiền <span class="kw">Tử Dung – Liễu Quán</span>) chính thức ra đời tại Thuận Hóa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== TAB 2: DÒNG THỜI GIAN CHÒM SAO ==================== -->
+        <section id="tab-timeline" class="tab-content hidden animate-fade-in">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="text-center mb-8">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-amber-300 mb-2">Chòm Sao Hành Trạng Tổ Sư Liễu Quán</h2>
+                    <p class="text-sm text-slate-300">Bấm vào từng ngôi sao mốc thời gian để xem chi tiết sự kiện, vị thầy, ngôi chùa và ý nghĩa lịch sử.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Danh sách các mốc sao (Trái) -->
+                    <div class="lg:col-span-5 relative pl-6 border-l-2 border-indigo-500/40 space-y-3" id="timeline-nodes">
+                        <!-- Render bằng JS -->
+                    </div>
+
+                    <!-- Bảng chi tiết mốc sao đang chọn (Phải) -->
+                    <div class="lg:col-span-7 lg:sticky lg:top-24">
+                        <div id="timeline-detail" class="glass-card rounded-2xl p-6 sm:p-7 border-cyan-400/30 min-h-[280px] flex flex-col justify-between">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: FLASHCARDS LẬT 3D ==================== -->
+        <section id="tab-flashcards" class="tab-content hidden animate-fade-in">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <!-- Điều khiển & Tiến độ Flashcards -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-amber-300">Thẻ Ghi Nhớ 3D (Flashcards)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Bấm vào thẻ để lật xem đáp án. Đánh dấu "Đã thuộc" để hoàn thành ôn tập.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 transition flex items-center gap-1.5">
+                            <span>🔀</span> Trộn thẻ
+                        </button>
+                        <button id="filter-unmastered-btn" onclick="toggleUnmasteredFilter()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 transition flex items-center gap-1.5">
+                            <span>🎯</span> Chỉ xem thẻ chưa thuộc
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ Flashcards -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                        <span id="fc-counter">Thẻ 1 / 14</span>
+                        <span id="fc-mastered-count" class="text-emerald-300 font-semibold">Đã thuộc: 0 / 14</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                        <div id="fc-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Vùng hiển thị thẻ 3D -->
+                <div id="fc-empty-state" class="hidden text-center py-14 glass-card rounded-2xl">
+                    <div class="text-4xl mb-3">🌟</div>
+                    <h3 class="text-xl font-bold text-emerald-300 mb-2">Tuyệt vời! Bạn đã thuộc tất cả các thẻ!</h3>
+                    <p class="text-sm text-slate-300 mb-5">Tắt bộ lọc "Chỉ xem thẻ chưa thuộc" hoặc đặt lại để ôn tập thêm.</p>
+                    <button onclick="toggleUnmasteredFilter()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+                        Xem lại tất cả thẻ
+                    </button>
+                </div>
+
+                <div id="fc-stage" class="max-w-2xl mx-auto">
+                    <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer mb-6" onclick="flipCurrentCard()">
+                        <div id="fc-card" class="flip-card w-full h-full">
+                            <div class="flip-card-inner">
+                                <!-- Mặt trước -->
+                                <div class="flip-card-front glass-card p-6 sm:p-8 flex flex-col items-center justify-center text-center border-2 border-indigo-400/30 bg-gradient-to-br from-indigo-950/80 to-slate-900/90">
+                                    <span id="fc-tag" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4 border border-indigo-400/30">Mốc thời gian</span>
+                                    <h3 id="fc-front-text" class="font-serif text-lg sm:text-2xl font-bold text-white leading-relaxed">
+                                        <!-- Câu hỏi -->
+                                    </h3>
+                                    <span class="mt-6 text-xs text-slate-400 flex items-center gap-1.5">
+                                        <span>👆</span> Bấm vào thẻ để lật xem đáp án
+                                    </span>
+                                </div>
+                                <!-- Mặt sau -->
+                                <div class="flip-card-back glass-card p-6 sm:p-8 flex flex-col items-center justify-center text-center border-2 border-amber-400/40 bg-gradient-to-br from-slate-900/95 to-purple-950/85">
+                                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold mb-4 border border-amber-400/30">Đáp án chuẩn</span>
+                                    <p id="fc-back-text" class="text-base sm:text-lg text-amber-100 leading-relaxed font-medium">
+                                        <!-- Đáp án -->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút đánh giá & điều hướng -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                            <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-sm font-medium text-slate-200 transition">
+                                ← Trước
+                            </button>
+                            <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-sm font-medium text-slate-200 transition">
+                                Tiếp →
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+                            <button onclick="markCardStatus(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-sm font-semibold transition">
+                                ⏳ Cần ôn lại
+                            </button>
+                            <button onclick="markCardStatus(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 text-sm font-semibold transition">
+                                ✓ Đã thuộc
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: TRẮC NGHIỆM & DÀN Ý ==================== -->
+        <section id="tab-quiz" class="tab-content hidden animate-fade-in space-y-8">
+            
+            <!-- Phần 1: Trắc nghiệm 12 câu -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-amber-300">Kiểm Tra Nhanh (12 Câu Trắc Nghiệm)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Bám sát 100% nội dung bài học. Chọn đáp án để xem kết quả và giải thích ngay lập tức.</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-sm font-bold text-indigo-200">
+                            Điểm: <span id="quiz-score" class="text-amber-300">0</span> / 12
+                        </div>
+                        <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 transition">
+                            🔄 Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="space-y-5">
+                    <!-- Render 12 câu hỏi bằng JS -->
+                </div>
+            </div>
+
+            <!-- Phần 2: Khung dàn ý 4 bước nhớ nhanh khi vào phòng thi -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border-t-4 border-t-amber-400">
+                <div class="mb-6">
+                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">Bí kíp làm bài tự luận</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mt-2">Khung Dàn Ý 4 Bước Nhớ Nhanh Khi Vào Phòng Thi</h2>
+                    <p class="text-sm text-slate-300 mt-1">Học thuộc cấu trúc sườn này giúp bạn triển khai bài viết mạch lạc, đủ ý và không sót mốc lịch sử quan trọng.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Khối Mở bài -->
+                    <div class="glass-card rounded-xl p-5 md:col-span-2 border-indigo-400/30 bg-indigo-950/30">
+                        <h3 class="font-bold text-indigo-300 text-base mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-indigo-500/30 flex items-center justify-center text-xs">I</span>
+                            MỞ BÀI: Bối cảnh & Đặt vấn đề (Công thức: Bối cảnh → Nhu cầu → Sự ra đời & Ý nghĩa)
+                        </h3>
+                        <ul class="text-sm text-slate-200 space-y-1.5 list-disc list-inside">
+                            <li><strong>Bối cảnh (TK XVII–XVIII):</strong> Chúa Nguyễn Nam tiến, chính sách <em>"cư Nho mộ Thích"</em> → Tào Động, Lâm Tế từ Trung Hoa truyền vào Thuận Hóa, Quảng Nam.</li>
+                            <li><strong>Nhu cầu tất yếu:</strong> Cần một dòng thiền mang bản sắc dân tộc do chính người Việt sáng lập để cắm rễ sâu bền vào tâm thức cư dân khai hoang.</li>
+                            <li><strong>Sự ra đời & Ý nghĩa:</strong> Đầu TK XVIII tại Thuận Hóa, Tổ sư <strong>Thiệt Diệu Liễu Quán (1667–1742)</strong> khai sáng Thiền phái Lâm Tế Liễu Quán → Việt hóa hoàn toàn tông Lâm Tế, tạo luồng sinh khí hưng thịnh cho Thiền tông Đàng Trong đến nay.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bước 1 -->
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Luận điểm 1 (II.1)</div>
+                        <h4 class="font-bold text-white mb-2">1. Xuất thân & Sơ tâm tu đạo</h4>
+                        <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+                            <li><strong>1667 (Đinh Mùi):</strong> Lê Thiệt Diệu, làng Bạc Mã, Đồng Xuân, Phú Yên.</li>
+                            <li><strong>1673 (6 tuổi):</strong> Mồ côi mẹ → Chùa Hội Tông xuất gia với HT Tế Viên.</li>
+                            <li><strong>7 năm sau:</strong> HT viên tịch → vượt biển ra Thuận Hóa học TS Giác Phong (chùa Thiên Thọ / Báo Quốc, núi Hàm Long).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bước 2 -->
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Luận điểm 2 (II.1)</div>
+                        <h4 class="font-bold text-white mb-2">2. Thực hành hiếu đạo & Thọ đại giới</h4>
+                        <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+                            <li><strong>1691:</strong> Gác tu học về quê chăm sóc cha già bệnh nặng.</li>
+                            <li><strong>1695:</strong> Lo tròn đạo hiếu → trở lại Thuận Hóa thọ <em>Sa-di giới</em> (chùa Thiền Lâm, HT Thạch Liêm / Thích Đại Sán).</li>
+                            <li><strong>1697:</strong> Thọ <em>Cụ túc giới</em> (chùa Từ Lâm, Lão HT Từ Lâm).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bước 3 -->
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Luận điểm 3 (II.1)</div>
+                        <h4 class="font-bold text-white mb-2">3. Tham thiền & Đắc pháp</h4>
+                        <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+                            <li><strong>1699:</strong> Về thảo am chân núi Ngự Bình, tu hạnh <em>đầu đà</em> khổ hạnh.</li>
+                            <li><strong>1702:</strong> Chùa Ấn Tôn tham vấn TS Minh Hoằng Tử Dung (đời thứ 34) → nhận thoại đầu: <em>"Vạn pháp quy nhất, nhất quy hà xứ?"</em>.</li>
+                            <li><strong>1713:</strong> Được ấn khả, phú pháp húy <strong>Thiệt Diệu</strong> → Tổ sư <strong>đời thứ 35</strong> Lâm Tế chính tông.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bước 4 -->
+                    <div class="glass-card rounded-xl p-5 border-amber-400/30 bg-amber-500/5">
+                        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Luận điểm 4 (II.1)</div>
+                        <h4 class="font-bold text-amber-200 mb-2">4. Sự hình thành thiền phái</h4>
+                        <ul class="text-sm text-slate-200 space-y-1 list-disc list-inside">
+                            <li><strong>Mốc lịch sử 1713:</strong> Từ sự kiện đắc pháp, nhánh thiền độc lập, thuần Việt chính thức ra đời tại Thuận Hóa.</li>
+                            <li><strong>Tên gọi:</strong> Thiền phái <strong>Lâm Tế Liễu Quán</strong> (hay dòng thiền <strong>Tử Dung – Liễu Quán</strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /* =========================================================
+           1. NỀN VŨ TRỤ HTML5 CANVAS (SAO LẤP LÁNH, TINH VÂN, SAO BĂNG)
+           ========================================================= */
+        const canvas = document.getElementById('cosmic-canvas');
+        const ctx = canvas.getContext('2d');
+        let starsAnimating = true;
+        let animationFrameId;
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 5500), 220);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.5 + 0.3,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    alphaSpeed: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+                    speedY: Math.random() * 0.12 + 0.02, // Hiệu ứng trôi nhẹ đa tầng
+                    color: Math.random() < 0.18 ? '#fde68a' : (Math.random() < 0.2 ? '#c4b5fd' : '#ffffff')
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            if (Math.random() < 0.008 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                    y: Math.random() * canvas.height * 0.35,
+                    len: Math.random() * 90 + 60,
+                    speed: Math.random() * 8 + 7,
+                    angle: Math.PI / 4 + (Math.random() * 0.2 - 0.1),
+                    opacity: 1
+                });
+            }
+        }
+
+        function drawCosmicBackground() {
+            // Nền xanh đêm sâu
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bgGrad.addColorStop(0, '#040613');
+            bgGrad.addColorStop(0.5, '#090e26');
+            bgGrad.addColorStop(1, '#0d0a21');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dải tinh vân (Nebula) tím, xanh và vàng kim nhẹ nhàng
+            const drawNebula = (x, y, r, color1, color2) => {
+                const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+                grad.addColorStop(0, color1);
+                grad.addColorStop(1, color2);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            };
+
+            drawNebula(canvas.width * 0.2, canvas.height * 0.25, canvas.width * 0.35, 'rgba(99, 60, 180, 0.14)', 'rgba(99, 60, 180, 0)');
+            drawNebula(canvas.width * 0.82, canvas.height * 0.65, canvas.width * 0.38, 'rgba(30, 80, 160, 0.15)', 'rgba(30, 80, 160, 0)');
+            drawNebula(canvas.width * 0.5, canvas.height * 0.12, canvas.width * 0.28, 'rgba(245, 199, 103, 0.07)', 'rgba(245, 199, 103, 0)');
+
+            // Vẽ các vì sao lấp lánh
+            for (let s of stars) {
+                if (starsAnimating) {
+                    s.alpha += s.alphaSpeed;
+                    if (s.alpha >= 1 || s.alpha <= 0.15) s.alphaSpeed *= -1;
+                    s.y -= s.speedY;
+                    if (s.y < 0) {
+                        s.y = canvas.height;
+                        s.x = Math.random() * canvas.width;
+                    }
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Vẽ sao băng
+            if (starsAnimating) {
+                spawnShootingStar();
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    let st = shootingStars[i];
+                    const endX = st.x - Math.cos(st.angle) * st.len;
+                    const endY = st.y - Math.sin(st.angle) * st.len;
+
+                    const grad = ctx.createLinearGradient(st.x, st.y, endX, endY);
+                    grad.addColorStop(0, `rgba(255, 245, 200, ${st.opacity})`);
+                    grad.addColorStop(1, 'rgba(255, 245, 200, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(endX, endY);
+                    ctx.stroke();
+
+                    st.x += Math.cos(st.angle) * st.speed;
+                    st.y += Math.sin(st.angle) * st.speed;
+                    st.opacity -= 0.018;
+
+                    if (st.opacity <= 0 || st.x > canvas.width || st.y > canvas.height) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+                animationFrameId = requestAnimationFrame(drawCosmicBackground);
+            }
+        }
+
+        // Bật/tắt chuyển động nền sao
+        document.getElementById('toggle-stars-btn').addEventListener('click', () => {
+            starsAnimating = !starsAnimating;
+            const textEl = document.getElementById('stars-text');
+            const iconEl = document.getElementById('stars-icon');
+            if (starsAnimating) {
+                textEl.textContent = 'Nền sao: Bật';
+                iconEl.textContent = '✨';
+                drawCosmicBackground();
+            } else {
+                textEl.textContent = 'Nền sao: Tĩnh';
+                iconEl.textContent = '🌙';
+                cancelAnimationFrame(animationFrameId);
+            }
+        });
+
+        /* =========================================================
+           2. CHUYỂN ĐỔI TAB & TIẾN ĐỘ TỔNG QUAN
+           ========================================================= */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-indigo-600/80', 'to-purple-600/80', 'text-white', 'shadow-lg', 'border-purple-400/40', 'font-semibold');
+                btn.classList.add('text-slate-300', 'border-transparent', 'font-medium');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-300', 'border-transparent', 'font-medium');
+            activeBtn.classList.add('bg-gradient-to-r', 'from-indigo-600/80', 'to-purple-600/80', 'text-white', 'shadow-lg', 'border-purple-400/40', 'font-semibold');
+        }
+
+        function updateOverallProgress() {
+            const totalKw = document.querySelectorAll('#study-article .kw').length;
+            const revealedKw = document.querySelectorAll('#study-article .kw.revealed').length;
+            const masteredFc = flashcardsData.filter(c => c.mastered).length;
+            const correctQuiz = quizState.correctCount;
+
+            document.getElementById('stat-kw').textContent = `${revealedKw}/${totalKw}`;
+            document.getElementById('stat-fc').textContent = `${masteredFc}/${flashcardsData.length}`;
+            document.getElementById('stat-quiz').textContent = `${correctQuiz}/${quizData.length}`;
+
+            // Tính % trung bình có trọng số (Từ khóa 30%, Flashcard 35%, Trắc nghiệm 35%)
+            const kwPct = totalKw > 0 ? (revealedKw / totalKw) * 30 : 0;
+            const fcPct = (masteredFc / flashcardsData.length) * 35;
+            const quizPct = (correctQuiz / quizData.length) * 35;
+            const totalPct = Math.round(kwPct + fcPct + quizPct);
+
+            document.getElementById('overall-progress-text').textContent = `${totalPct}%`;
+            document.getElementById('overall-progress-bar').style.width = `${totalPct}%`;
+        }
+
+        /* =========================================================
+           3. TAB 1: CHẾ ĐỘ ẨN TỪ KHÓA (CLOZE MODE)
+           ========================================================= */
+        const clozeToggle = document.getElementById('cloze-toggle');
+        const studyArticle = document.getElementById('study-article');
+        const clozeControls = document.getElementById('cloze-controls');
+
+        function initClozeMode() {
+            const kws = document.querySelectorAll('#study-article .kw');
+            document.getElementById('kw-total').textContent = kws.length;
+
+            kws.forEach(kw => {
+                kw.addEventListener('click', () => {
+                    if (!studyArticle.classList.contains('cloze-active')) return;
+                    kw.classList.toggle('revealed');
+                    updateKeywordCounter();
+                });
+            });
+
+            clozeToggle.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    studyArticle.classList.add('cloze-active');
+                    clozeControls.classList.remove('opacity-50', 'pointer-events-none');
+                } else {
+                    studyArticle.classList.remove('cloze-active');
+                    clozeControls.classList.add('opacity-50', 'pointer-events-none');
+                }
+            });
+            updateKeywordCounter();
+        }
+
+        function updateKeywordCounter() {
+            const revealed = document.querySelectorAll('#study-article .kw.revealed').length;
+            document.getElementById('kw-counter').textContent = revealed;
+            updateOverallProgress();
+        }
+
+        function revealAllKeywords() {
+            document.querySelectorAll('#study-article .kw').forEach(kw => kw.classList.add('revealed'));
+            updateKeywordCounter();
+        }
+
+        function hideAllKeywords() {
+            document.querySelectorAll('#study-article .kw').forEach(kw => kw.classList.remove('revealed'));
+            updateKeywordCounter();
+        }
+
+        /* =========================================================
+           4. TAB 2: DÒNG THỜI GIAN CHÒM SAO (TIMELINE)
+           ========================================================= */
+        const timelineData = [
+            {
+                year: "Thế kỷ XVII – XVIII",
+                title: "Bối cảnh lịch sử xứ Đàng Trong",
+                master: "Các chúa Nguyễn & Thiền tăng Trung Hoa",
+                location: "Thuận Hóa, Quảng Nam và vùng phụ cận",
+                detail: "Cùng công cuộc Nam tiến, Phật giáo Đàng Trong phát triển rực rỡ dưới chính sách 'cư Nho mộ Thích'. Các dòng thiền Tào Động, Lâm Tế từ Trung Hoa truyền vào, đặt ra đòi hỏi tất yếu phải có một dòng thiền thuần Việt mang đậm bản sắc dân tộc."
+            },
+            {
+                year: "1667 (Đinh Mùi)",
+                title: "Tổ sư Liễu Quán đản sinh",
+                master: "Thế danh: Lê Thiệt Diệu",
+                location: "Làng Bạc Mã, huyện Đồng Xuân, phủ Phú Yên",
+                detail: "Ngài sinh năm Đinh Mùi (1667) tại phủ Phú Yên. Mồ côi mẹ từ năm 6 tuổi, sớm bộc lộ căn cơ thanh tịnh và sơ tâm hướng đạo."
+            },
+            {
+                year: "1673",
+                title: "Xuất gia học đạo thuở thiếu thời",
+                master: "Hòa thượng Tế Viên (người Trung Hoa)",
+                location: "Chùa Hội Tông (Phú Yên)",
+                detail: "Năm 1673 (lúc 6 tuổi), thân phụ đưa Ngài đến chùa Hội Tông xin xuất gia học đạo với Hòa thượng Tế Viên."
+            },
+            {
+                year: "7 năm sau (1680)",
+                title: "Vượt biển ra đất Thuận Hóa",
+                master: "Thiền sư Giác Phong",
+                location: "Chùa Thiên Thọ (chùa Báo Quốc trên núi Hàm Long)",
+                detail: "Sau khi Hòa thượng Tế Viên viên tịch, Ngài chu toàn tang lễ rồi một mình vượt biển ra Thuận Hóa theo học Thiền sư Giác Phong tại chùa Thiên Thọ."
+            },
+            {
+                year: "1691",
+                title: "Thực hành hiếu đạo cao đẹp",
+                master: "Chăm sóc phụ thân già yếu",
+                location: "Quê nhà (Phú Yên)",
+                detail: "Sau hai năm thế phát, Ngài gác việc tu học trở về quê nhà để đích thân chăm sóc, nuôi dưỡng phụ thân già yếu lâm bệnh nặng."
+            },
+            {
+                year: "1695",
+                title: "Thọ Sa-di giới tại Thuận Hóa",
+                master: "Hòa thượng Thạch Liêm (Thích Đại Sán)",
+                location: "Đại giới đàn chùa Thiền Lâm (Thuận Hóa)",
+                detail: "Sau khi phụ thân qua đời và lo tròn đạo hiếu, Ngài trở lại Thuận Hóa thọ Sa-di giới tại Đại giới đàn chùa Thiền Lâm."
+            },
+            {
+                year: "1697",
+                title: "Cầu thọ Cụ túc giới",
+                master: "Lão Hòa thượng Từ Lâm",
+                location: "Chùa Từ Lâm (Thuận Hóa)",
+                detail: "Ngài cầu thọ Cụ túc giới (Tỳ-kheo giới) với Lão Hòa thượng Từ Lâm, chính thức bước vào hàng ngũ tăng sĩ đại giới."
+            },
+            {
+                year: "1699",
+                title: "Thực hành hạnh đầu đà khổ hạnh",
+                master: "Tự thân tinh tấn tu hành",
+                location: "Thảo am cũ ở chân núi Ngự Bình",
+                detail: "Ngài trở về thảo am cũ ở chân núi Ngự Bình, thực hành hạnh đầu đà khổ hạnh và quyết chí xả thân cầu đạo giải thoát."
+            },
+            {
+                year: "1702",
+                title: "Tham vấn Tổ Tử Dung & Nhận thoại đầu",
+                master: "Thiền sư Minh Hoằng Tử Dung (đời thứ 34 Lâm Tế)",
+                location: "Chùa Ấn Tôn (Thuận Hóa)",
+                detail: "Ngài đến chùa Ấn Tôn tham vấn Thiền sư Minh Hoằng Tử Dung và được trao câu thoại đầu: 'Vạn pháp quy nhất, nhất quy hà xứ?' (Muôn pháp về một, một về chỗ nào?)."
+            },
+            {
+                year: "1713",
+                title: "Đắc pháp & Khai sinh Thiền phái Liễu Quán",
+                master: "Được Tổ Tử Dung ấn khả, phú pháp húy Thiệt Diệu",
+                location: "Thuận Hóa",
+                detail: "Sau nhiều năm tham cứu và vượt qua các cuộc trắc nghiệm thiền cơ, Ngài trở thành Tổ sư đời thứ 35 dòng Lâm Tế chính tông. Từ đây, Thiền phái Lâm Tế Liễu Quán (Tử Dung – Liễu Quán) thuần Việt chính thức ra đời."
+            },
+            {
+                year: "1742",
+                title: "Tổ sư viên tịch – Dòng thiền lan tỏa",
+                master: "Tổ sư Thiệt Diệu Liễu Quán (1667 – 1742)",
+                location: "Xứ Đàng Trong",
+                detail: "Khép lại cuộc đời tu chứng phi thường (1667 – 1742), để lại một dòng thiền Việt hóa hoàn toàn, tạo luồng sinh khí mới đưa Phật giáo Thiền tông Đàng Trong phát triển hưng thịnh cho đến tận ngày nay."
+            }
+        ];
+
+        function initTimeline() {
+            const nodesContainer = document.getElementById('timeline-nodes');
+            nodesContainer.innerHTML = '';
+
+            timelineData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `timeline-item w-full text-left relative pl-5 py-2.5 pr-4 rounded-xl transition-all hover:bg-white/10 flex items-center justify-between group cursor-pointer ${index === 0 ? 'bg-white/10 border border-amber-400/30' : 'border border-transparent'}`;
+                btn.onclick = () => selectTimelineNode(index);
+                btn.innerHTML = `
+                    <span class="star-node absolute -left-[31px] w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-indigo-950 ${index === 0 ? 'active bg-cyan-300' : ''}"></span>
+                    <div>
+                        <div class="text-xs font-bold text-amber-300 tracking-wide">${item.year}</div>
+                        <div class="text-sm font-semibold text-slate-100 group-hover:text-white">${item.title}</div>
+                    </div>
+                    <span class="text-slate-500 group-hover:text-amber-300 text-xs">→</span>
+                `;
+                nodesContainer.appendChild(btn);
+            });
+
+            selectTimelineNode(0);
+        }
+
+        function selectTimelineNode(index) {
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach((el, i) => {
+                const dot = el.querySelector('.star-node');
+                if (i === index) {
+                    el.classList.add('bg-white/10', 'border-amber-400/30');
+                    el.classList.remove('border-transparent');
+                    dot.classList.add('active', 'bg-cyan-300');
+                } else {
+                    el.classList.remove('bg-white/10', 'border-amber-400/30');
+                    el.classList.add('border-transparent');
+                    dot.classList.remove('active', 'bg-cyan-300');
+                }
+            });
+
+            const data = timelineData[index];
+            const detailBox = document.getElementById('timeline-detail');
+            detailBox.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-3">
+                        <span>★</span> MỐC ${data.year}
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-amber-200 mb-4">${data.title}</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Nhân vật / Vị thầy</div>
+                            <div class="text-sm font-semibold text-white">${data.master}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Địa danh / Ngôi chùa</div>
+                            <div class="text-sm font-semibold text-white">${data.location}</div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-200 leading-relaxed text-sm sm:text-base text-justify bg-slate-900/40 p-4 rounded-xl border border-white/5">
+                        ${data.detail}
+                    </p>
+                </div>
+                <div class="flex justify-between items-center mt-6 pt-4 border-t border-white/10">
+                    <button onclick="selectTimelineNode(${Math.max(0, index - 1)})" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-medium text-slate-300 disabled:opacity-30" ${index === 0 ? 'disabled' : ''}>← Mốc trước</button>
+                    <span class="text-xs text-slate-400">${index + 1} / ${timelineData.length}</span>
+                    <button onclick="selectTimelineNode(${Math.min(timelineData.length - 1, index + 1)})" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-medium text-slate-300 disabled:opacity-30" ${index === timelineData.length - 1 ? 'disabled' : ''}>Mốc tiếp →</button>
+                </div>
+            `;
+        }
+
+        /* =========================================================
+           5. TAB 3: FLASHCARDS LẬT 3D (14 THẺ)
+           ========================================================= */
+        let flashcardsData = [
+            { id: 1, tag: "Bối cảnh", front: "Chính sách tôn giáo nổi bật của các chúa Nguyễn ở xứ Đàng Trong thế kỷ XVII – XVIII là gì?", back: "Chính sách \"cư Nho mộ Thích\", giúp Phật giáo Đàng Trong bước vào thời kỳ phát triển rực rỡ.", mastered: false },
+            { id: 2, tag: "Bối cảnh", front: "Hai dòng thiền nào từ Trung Hoa đã truyền bá vào Thuận Hóa, Quảng Nam thế kỷ XVII – XVIII?", back: "Dòng thiền Tào Động và dòng thiền Lâm Tế.", mastered: false },
+            { id: 3, tag: "Khai sáng", front: "Thiền phái Lâm Tế Liễu Quán ra đời vào thời gian nào, ở đâu và do ai khai sáng?", back: "Ra đời vào đầu thế kỷ XVIII tại vùng đất Thuận Hóa, do Tổ sư Thiệt Diệu Liễu Quán (1667 – 1742) khai sáng.", mastered: false },
+            { id: 4, tag: "Xuất thân", front: "Thế danh, năm sinh và quê quán của Tổ sư Liễu Quán?", back: "Thế danh: Lê Thiệt Diệu. Sinh năm Đinh Mùi (1667) tại làng Bạc Mã, huyện Đồng Xuân, phủ Phú Yên.", mastered: false },
+            { id: 5, tag: "Xuất gia", front: "Năm 1673 (lúc 6 tuổi), Tổ Liễu Quán xuất gia tại chùa nào và với vị Hòa thượng nào?", back: "Tại chùa Hội Tông với Hòa thượng Tế Viên (người Trung Hoa).", mastered: false },
+            { id: 6, tag: "Cầu đạo", front: "Sau khi Hòa thượng Tế Viên viên tịch (7 năm sau), Ngài ra Thuận Hóa theo học ai và ở chùa nào?", back: "Theo học Thiền sư Giác Phong tại chùa Thiên Thọ (chùa Báo Quốc trên núi Hàm Long).", mastered: false },
+            { id: 7, tag: "Hiếu đạo", front: "Sự kiện năm 1691 thể hiện đức hạnh nào của Tổ Liễu Quán?", back: "Thực hành hiếu đạo: sau hai năm thế phát, Ngài gác việc tu học trở về quê nhà đích thân chăm sóc, nuôi dưỡng phụ thân già yếu lâm bệnh nặng.", mastered: false },
+            { id: 8, tag: "Thọ giới", front: "Năm 1695, Ngài thọ giới gì, tại ngôi chùa nào và do ai truyền trao?", back: "Thọ Sa-di giới tại Đại giới đàn chùa Thiền Lâm do Hòa thượng Thạch Liêm (Thích Đại Sán) truyền trao.", mastered: false },
+            { id: 9, tag: "Thọ giới", front: "Năm 1697, Ngài cầu thọ Cụ túc giới với ai và tại chùa nào?", back: "Cầu thọ Cụ túc giới với Lão Hòa thượng Từ Lâm tại chùa Từ Lâm.", mastered: false },
+            { id: 10, tag: "Tu tập", front: "Năm 1699, Ngài đã tu tập ở đâu và thực hành hạnh gì?", back: "Trở về thảo am cũ ở chân núi Ngự Bình, thực hành hạnh đầu đà khổ hạnh và quyết chí xả thân cầu đạo giải thoát.", mastered: false },
+            { id: 11, tag: "Tham vấn", front: "Năm 1702, Ngài đến chùa Ấn Tôn tham vấn vị Thiền sư nào? Vị ấy thuộc đời thứ mấy của tông Lâm Tế?", back: "Thiền sư Minh Hoằng Tử Dung – vị cao tăng đời thứ 34 của tông Lâm Tế chính tông.", mastered: false },
+            { id: 12, tag: "Thoại đầu", front: "Câu thoại đầu mà Thiền sư Tử Dung trao cho Tổ Liễu Quán là gì? Nghĩa tiếng Việt?", back: "\"Vạn pháp quy nhất, nhất quy hà xứ?\" (Muôn pháp về một, một về chỗ nào?).", mastered: false },
+            { id: 13, tag: "Đắc pháp", front: "Mốc năm 1713 có ý nghĩa gì đối với Tổ Liễu Quán?", back: "Ngài được Tổ Tử Dung ấn khả, truyền trao tâm ấn, phú pháp húy Thiệt Diệu, trở thành Tổ sư đời thứ 35 của dòng thiền Lâm Tế chính tông.", mastered: false },
+            { id: 14, tag: "Tên gọi", front: "Ngoài tên Thiền phái Lâm Tế Liễu Quán, dòng thiền thuần Việt này còn được gọi là gì?", back: "Còn gọi là dòng thiền Tử Dung – Liễu Quán (chính thức ra đời tại Thuận Hóa từ mốc 1713).", mastered: false }
+        ];
+
+        let fcCurrentIndex = 0;
+        let fcFilterUnmastered = false;
+
+        function getFilteredCards() {
+            return fcFilterUnmastered ? flashcardsData.filter(c => !c.mastered) : flashcardsData;
+        }
+
+        function renderFlashcard() {
+            const list = getFilteredCards();
+            const stage = document.getElementById('fc-stage');
+            const emptyState = document.getElementById('fc-empty-state');
+            const masteredTotal = flashcardsData.filter(c => c.mastered).length;
+
+            document.getElementById('fc-mastered-count').textContent = `Đã thuộc: ${masteredTotal} / ${flashcardsData.length}`;
+            document.getElementById('fc-progress-bar').style.width = `${(masteredTotal / flashcardsData.length) * 100}%`;
+            updateOverallProgress();
+
+            if (list.length === 0) {
+                stage.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                document.getElementById('fc-counter').textContent = `Thẻ 0 / 0`;
+                return;
+            }
+
+            stage.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            if (fcCurrentIndex >= list.length) fcCurrentIndex = 0;
+            if (fcCurrentIndex < 0) fcCurrentIndex = list.length - 1;
+
+            const card = list[fcCurrentIndex];
+            document.getElementById('fc-card').classList.remove('flipped');
+            document.getElementById('fc-tag').textContent = card.mastered ? `${card.tag} • ✓ Đã thuộc` : card.tag;
+            document.getElementById('fc-front-text').textContent = card.front;
+            document.getElementById('fc-back-text').textContent = card.back;
+            document.getElementById('fc-counter').textContent = `Thẻ ${fcCurrentIndex + 1} / ${list.length}`;
+        }
+
+        function flipCurrentCard() {
+            document.getElementById('fc-card').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            fcCurrentIndex++;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            fcCurrentIndex--;
+            renderFlashcard();
+        }
+
+        function markCardStatus(isMastered) {
+            const list = getFilteredCards();
+            if (list.length === 0) return;
+            const cardId = list[fcCurrentIndex].id;
+            const target = flashcardsData.find(c => c.id === cardId);
+            if (target) target.mastered = isMastered;
+
+            if (!fcFilterUnmastered) {
+                fcCurrentIndex++;
+            }
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = flashcardsData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcardsData[i], flashcardsData[j]] = [flashcardsData[j], flashcardsData[i]];
+            }
+            fcCurrentIndex = 0;
+            renderFlashcard();
+        }
+
+        function toggleUnmasteredFilter() {
+            fcFilterUnmastered = !fcFilterUnmastered;
+            const btn = document.getElementById('filter-unmastered-btn');
+            if (fcFilterUnmastered) {
+                btn.classList.add('bg-amber-500/25', 'border-amber-400/50', 'text-amber-200');
+            } else {
+                btn.classList.remove('bg-amber-500/25', 'border-amber-400/50', 'text-amber-200');
+            }
+            fcCurrentIndex = 0;
+            renderFlashcard();
+        }
+
+        /* =========================================================
+           6. TAB 4: TRẮC NGHIỆM 12 CÂU BÁM SÁT VĂN BẢN
+           ========================================================= */
+        const quizData = [
+            {
+                q: "Câu 1: Trong thế kỷ XVII – XVIII, Phật giáo xứ Đàng Trong phát triển rực rỡ dưới chính sách nào của các chúa Nguyễn?",
+                options: ["Tam giáo đồng nguyên", "Cư Nho mộ Thích", "Độc tôn Nho giáo", "Hộ quốc an dân"],
+                answer: 1,
+                explain: "Phật giáo xứ Đàng Trong bước vào thời kỳ phát triển rực rỡ dưới chính sách \"cư Nho mộ Thích\" của các chúa Nguyễn."
+            },
+            {
+                q: "Câu 2: Tổ sư Thiệt Diệu Liễu Quán sinh năm nào và tại đâu?",
+                options: [
+                    "Năm Đinh Mùi (1667) tại làng Bạc Mã, huyện Đồng Xuân, phủ Phú Yên",
+                    "Năm Quý Sửu (1673) tại Thuận Hóa",
+                    "Năm Tân Mùi (1691) tại Quảng Nam",
+                    "Năm Đinh Mùi (1667) tại núi Hàm Long, Thuận Hóa"
+                ],
+                answer: 0,
+                explain: "Ngài thế danh Lê Thiệt Diệu, sinh năm Đinh Mùi (1667) tại làng Bạc Mã, huyện Đồng Xuân, phủ Phú Yên."
+            },
+            {
+                q: "Câu 3: Năm 1673, thân phụ đưa Tổ Liễu Quán đến chùa nào để xin xuất gia học đạo với Hòa thượng Tế Viên?",
+                options: ["Chùa Thiên Thọ", "Chùa Thiền Lâm", "Chùa Hội Tông", "Chùa Ấn Tôn"],
+                answer: 2,
+                explain: "Năm 1673 (khi 6 tuổi), thân phụ đưa Ngài đến chùa Hội Tông xin xuất gia học đạo với Hòa thượng Tế Viên."
+            },
+            {
+                q: "Câu 4: Sau khi Hòa thượng Tế Viên viên tịch, Tổ Liễu Quán vượt biển ra Thuận Hóa theo học vị Thiền sư nào?",
+                options: ["Thiền sư Minh Hoằng Tử Dung", "Thiền sư Giác Phong", "Hòa thượng Thạch Liêm", "Lão Hòa thượng Từ Lâm"],
+                answer: 1,
+                explain: "Ngài một mình vượt biển ra đất Thuận Hóa theo học Thiền sư Giác Phong tại chùa Thiên Thọ (chùa Báo Quốc trên núi Hàm Long)."
+            },
+            {
+                q: "Câu 5: Năm 1691, vì lý do gì Tổ Liễu Quán tạm gác việc tu học để trở về quê nhà?",
+                options: [
+                    "Để xây dựng chùa mới tại Phú Yên",
+                    "Để đích thân chăm sóc, nuôi dưỡng phụ thân già yếu lâm bệnh nặng",
+                    "Để tham dự Đại giới đàn",
+                    "Để tìm vị minh sư mới"
+                ],
+                answer: 1,
+                explain: "Năm 1691, Ngài gác việc tu học trở về quê nhà thực hành hiếu đạo, đích thân chăm sóc phụ thân già yếu lâm bệnh nặng."
+            },
+            {
+                q: "Câu 6: Năm 1695, Tổ Liễu Quán thọ Sa-di giới tại Đại giới đàn chùa Thiền Lâm do vị Hòa thượng nào truyền trao?",
+                options: [
+                    "Hòa thượng Tế Viên",
+                    "Lão Hòa thượng Từ Lâm",
+                    "Hòa thượng Thạch Liêm (Thích Đại Sán)",
+                    "Thiền sư Giác Phong"
+                ],
+                answer: 2,
+                explain: "Năm 1695, Ngài trở lại Thuận Hóa thọ Sa-di giới tại Đại giới đàn chùa Thiền Lâm do Hòa thượng Thạch Liêm (Thích Đại Sán) truyền trao."
+            },
+            {
+                q: "Câu 7: Tổ Liễu Quán cầu thọ Cụ túc giới vào năm nào và tại ngôi chùa nào?",
+                options: [
+                    "Năm 1695 tại chùa Thiền Lâm",
+                    "Năm 1697 tại chùa Từ Lâm",
+                    "Năm 1699 tại núi Ngự Bình",
+                    "Năm 1702 tại chùa Ấn Tôn"
+                ],
+                answer: 1,
+                explain: "Đến năm 1697, Ngài cầu thọ Cụ túc giới với Lão Hòa thượng Từ Lâm tại chùa Từ Lâm."
+            },
+            {
+                q: "Câu 8: Năm 1699, tại thảo am cũ ở chân núi Ngự Bình, Tổ Liễu Quán đã thực hành pháp tu nào?",
+                options: ["Hạnh đầu đà khổ hạnh", "Tịnh độ niệm Phật", "Mật tông trì chú", "Giảng kinh thuyết pháp"],
+                answer: 0,
+                explain: "Năm 1699, Ngài trở về thảo am cũ ở chân núi Ngự Bình, thực hành hạnh đầu đà khổ hạnh và quyết chí xả thân cầu đạo giải thoát."
+            },
+            {
+                q: "Câu 9: Năm 1702, Ngài đến chùa Ấn Tôn (Thuận Hóa) tham vấn Thiền sư Minh Hoằng Tử Dung – vị cao tăng thuộc đời thứ mấy của tông Lâm Tế chính tông?",
+                options: ["Đời thứ 32", "Đời thứ 33", "Đời thứ 34", "Đời thứ 35"],
+                answer: 2,
+                explain: "Thiền sư Minh Hoằng Tử Dung là vị cao tăng đời thứ 34 của tông Lâm Tế chính tông."
+            },
+            {
+                q: "Câu 10: Câu thoại đầu mà Thiền sư Tử Dung trao cho Tổ Liễu Quán tham cứu là gì?",
+                options: [
+                    "\"Bản lai diện mục thị thậm ma?\"",
+                    "\"Vạn pháp quy nhất, nhất quy hà xứ?\"",
+                    "\"Niệm Phật thị thùy?\"",
+                    "\"Tâm tức thị Phật\""
+                ],
+                answer: 1,
+                explain: "Thiền sư Tử Dung trao câu thoại đầu: \"Vạn pháp quy nhất, nhất quy hà xứ?\" (Muôn pháp về một, một về chỗ nào?)."
+            },
+            {
+                q: "Câu 11: Mốc thời gian lịch sử nào đánh dấu Tổ Liễu Quán được ấn khả, trở thành Tổ sư đời thứ 35 và chính thức hình thành Thiền phái Lâm Tế Liễu Quán?",
+                options: ["Năm 1702", "Năm 1710", "Năm 1713", "Năm 1742"],
+                answer: 2,
+                explain: "Đến năm 1713, Ngài được Tổ Tử Dung ấn khả, phú pháp húy Thiệt Diệu, trở thành Tổ sư đời thứ 35, khai sinh Thiền phái Lâm Tế Liễu Quán."
+            },
+            {
+                q: "Câu 12: Ngoài tên Thiền phái Lâm Tế Liễu Quán, nhánh thiền thuần Việt này còn được gọi bằng tên nào khác?",
+                options: [
+                    "Dòng thiền Giác Phong – Liễu Quán",
+                    "Dòng thiền Tử Dung – Liễu Quán",
+                    "Dòng thiền Thạch Liêm – Liễu Quán",
+                    "Dòng thiền Tào Động – Liễu Quán"
+                ],
+                answer: 1,
+                explain: "Thiền phái Lâm Tế Liễu Quán còn được gọi là dòng thiền Tử Dung – Liễu Quán."
+            }
+        ];
+
+        let quizState = {
+            answered: {},
+            correctCount: 0
+        };
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-xl p-5';
+                card.id = `quiz-q-${qIdx}`;
+
+                let optionsHtml = item.options.map((opt, oIdx) => `
+                    <button onclick="selectQuizOption(${qIdx}, ${oIdx})" id="q-${qIdx}-opt-${oIdx}" class="quiz-opt w-full text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-slate-200 transition-all flex items-start gap-3 cursor-pointer">
+                        <span class="w-6 h-6 rounded-full bg-slate-800 border border-white/15 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${String.fromCharCode(65 + oIdx)}</span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <h3 class="font-semibold text-white text-sm sm:text-base mb-3.5 leading-snug">${item.q}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                    <div id="q-${qIdx}-feedback" class="hidden mt-3.5 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            if (quizState.answered[qIdx] !== undefined) return; // Đã chọn rồi thì khóa lại
+
+            const item = quizData[qIdx];
+            const isCorrect = (oIdx === item.answer);
+            quizState.answered[qIdx] = oIdx;
+            if (isCorrect) quizState.correctCount++;
+
+            // Cập nhật giao diện các nút
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-white/10', 'cursor-pointer');
+                if (idx === item.answer) {
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-400/60', 'text-emerald-200');
+                } else if (idx === oIdx && !isCorrect) {
+                    btn.classList.add('bg-rose-500/20', 'border-rose-400/60', 'text-rose-200');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Hiển thị giải thích
+            const fb = document.getElementById(`q-${qIdx}-feedback`);
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = 'mt-3.5 p-3 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 animate-fade-in';
+                fb.innerHTML = `<strong>✓ Chính xác!</strong> ${item.explain}`;
+            } else {
+                fb.className = 'mt-3.5 p-3 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-500/15 border border-rose-400/30 text-rose-200 animate-fade-in';
+                fb.innerHTML = `<strong>✕ Chưa chính xác.</strong> ${item.explain}`;
+            }
+
+            document.getElementById('quiz-score').textContent = quizState.correctCount;
+            updateOverallProgress();
+        }
+
+        function resetQuiz() {
+            quizState = { answered: {}, correctCount: 0 };
+            document.getElementById('quiz-score').textContent = '0';
+            renderQuiz();
+            updateOverallProgress();
+        }
+
+        /* =========================================================
+           7. KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
+           ========================================================= */
+        window.onload = function () {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            drawCosmicBackground();
+
+            initClozeMode();
+            initTimeline();
+            renderFlashcard();
+            renderQuiz();
+            updateOverallProgress();
+        };
+    </script>
+</body>
+</html>
