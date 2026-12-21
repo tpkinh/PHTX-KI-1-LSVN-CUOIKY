@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử - Câu 2: Tinh Thần Hộ Quốc An Dân Của Phật Giáo Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050714;
+      --glass: rgba(15, 22, 48, 0.72);
+      --glass-border: rgba(148, 179, 255, 0.22);
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+      --accent-pink: #f472b6;
+      --accent-orange: #fb923c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --ui-font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--ui-font);
+      color: var(--text-main);
+      background: var(--bg-deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #cosmos {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nebula-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 18%, rgba(109, 40, 217, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 24%, rgba(14, 165, 233, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 55% at 50% 90%, rgba(217, 70, 239, 0.16), transparent 75%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.18rem, 2.4vw, 1.7rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #e0f2fe, #c4b5fd, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong { color: var(--accent-gold); font-size: 0.94rem; }
+    .stat-pill.green strong { color: var(--accent-green); }
+    .stat-pill.cyan strong { color: var(--accent-cyan); }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(167, 139, 250, 0.16);
+      color: #fff;
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.34));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .panel { display: none; animation: fadeIn 0.26s ease; }
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"], select, textarea {
+      background: rgba(5, 9, 24, 0.78);
+      border: 1px solid rgba(148, 179, 255, 0.28);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.12); }
+
+    .btn-success { background: rgba(16, 185, 129, 0.22); border-color: var(--accent-green); color: #a7f3d0; }
+    .btn-warn { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); color: #fde68a; }
+    .btn-danger { background: rgba(244, 63, 94, 0.18); border-color: var(--accent-red); color: #fecdd3; }
+
+    /* Formula Box */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .f-pillar {
+      background: rgba(6, 10, 28, 0.68);
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      border-top-width: 3px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .f-pillar h4 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .f-pillar ul { padding-left: 17px; color: #cbd5e1; }
+    .f-pillar li { margin-bottom: 3px; }
+
+    /* Essay Reader */
+    .essay-section {
+      background: rgba(8, 13, 34, 0.72);
+      border: 1px solid rgba(148, 179, 255, 0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .essay-section h3 {
+      font-size: 1.08rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .essay-section h4 {
+      font-size: 0.97rem;
+      color: var(--accent-gold);
+      margin: 14px 0 6px;
+    }
+
+    .essay-section p {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .essay-section ul {
+      padding-left: 20px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .essay-section li {
+      margin-bottom: 9px;
+      text-align: justify;
+    }
+
+    .essay-section ul ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Cloze Keywords */
+    .kw {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fef08a;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .kw.masked {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: transparent;
+      user-select: none;
+    }
+
+    .kw.masked:hover { background: rgba(167, 139, 250, 0.35); }
+
+    .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+
+    /* Timeline & Quote Cards */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      margin-top: 12px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold), var(--accent-green));
+    }
+
+    .tl-item {
+      position: relative;
+      background: rgba(8, 13, 34, 0.78);
+      border: 1px solid rgba(148, 179, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+    }
+
+    .tl-era {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #050714;
+      background: linear-gradient(90deg, #fde68a, #38bdf8);
+      padding: 2px 11px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .tl-sub {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .quote-tile {
+      background: rgba(8, 13, 34, 0.76);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .quote-who {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .quote-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fef08a;
+      margin: 5px 0;
+      font-style: italic;
+    }
+
+    .quote-mean {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    /* Flashcards 3D */
+    .fc-stage { perspective: 1200px; max-width: 660px; margin: 18px auto; }
+
+    .fc-card {
+      width: 100%;
+      min-height: 335px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(155deg, rgba(20, 29, 68, 0.92), rgba(9, 13, 35, 0.95));
+      border: 1px solid rgba(148, 179, 255, 0.32);
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(56, 189, 248, 0.08);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(31, 20, 68, 0.93), rgba(10, 16, 40, 0.96));
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .fc-q {
+      font-size: clamp(1.12rem, 2.4vw, 1.44rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.48;
+      max-width: 540px;
+    }
+
+    .fc-a {
+      font-size: clamp(1.02rem, 2.2vw, 1.24rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      max-width: 540px;
+    }
+
+    .fc-note {
+      font-size: 0.89rem;
+      color: #cbd5e1;
+      max-width: 530px;
+    }
+
+    .fc-meta {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Quiz */
+    .quiz-box { max-width: 780px; margin: 0 auto; }
+
+    .quiz-prompt-card {
+      text-align: center;
+      padding: 26px 22px;
+      background: rgba(7, 11, 28, 0.75);
+      border: 1px solid rgba(148, 179, 255, 0.25);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q-text {
+      font-size: clamp(1.08rem, 2.3vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .quiz-sub { font-size: 0.88rem; color: var(--text-muted); }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .options-grid.three-cols { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 680px) {
+      .options-grid, .options-grid.three-cols { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      background: rgba(15, 23, 54, 0.84);
+      border: 1px solid rgba(148, 179, 255, 0.24);
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.28); border-color: var(--accent-green); color: #d1fae5; }
+    .opt-btn.wrong { background: rgba(244, 63, 94, 0.26); border-color: var(--accent-red); color: #ffe4e6; }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .guess-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .guess-form input { flex: 1 1 240px; font-size: 1rem; padding: 12px 15px; }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--accent-green); color: #d1fae5; }
+    .feedback-banner.bad { background: rgba(244, 63, 94, 0.18); border: 1px solid var(--accent-red); color: #ffe4e6; }
+
+    /* Essay Exam Simulator */
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(8, 12, 32, 0.84);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timer-badge {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-part {
+      background: rgba(8, 13, 34, 0.78);
+      border: 1px solid rgba(148, 179, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .exam-part-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .exam-part-head label {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+    }
+
+    .kw-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .kw-pill {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+    }
+
+    .kw-pill.hit {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .kw-pill.miss {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--accent-red);
+      color: #fecdd3;
+    }
+
+    .model-reveal {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px dashed rgba(167, 139, 250, 0.42);
+      font-size: 0.87rem;
+      color: #e9d5ff;
+      display: none;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.24));
+      border: 1px solid rgba(196, 181, 253, 0.4);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .score-hero .big-score {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .pill-info {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(167, 139, 250, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+
+    .tag-badge {
+      font-size: 0.74rem;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos"></canvas>
+  <div class="nebula-overlay"></div>
+
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <h1>✦ CÂU 2: TINH THẦN HỘ QUỐC AN DÂN CỦA PHẬT GIÁO VIỆT NAM</h1>
+          <p>Không gian vũ trụ ôn thi cấp tốc • Khung nhớ 2–3–6 • Ẩn từ khóa chủ động • 24 Flashcard 3D • Đố 6 thời kỳ &amp; Luyện viết tự luận</p>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-pill green">Thẻ đã thuộc: <strong id="stat-learned">0</strong>/24</div>
+          <div class="stat-pill">Cần ôn: <strong id="stat-starred">0</strong></div>
+          <div class="stat-pill cyan">Điểm luyện viết: <strong id="stat-best">—</strong></div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="study">🗺️ Khung nhớ &amp; Ẩn từ khóa</button>
+        <button class="tab-btn" data-tab="timeline">📅 6 Thời kỳ &amp; Câu nói bất hủ</button>
+        <button class="tab-btn" data-tab="flashcards">🃏 Flashcard 3D (24 thẻ)</button>
+        <button class="tab-btn" data-tab="quiz">🎯 Đố sử &amp; Xếp 6 thời kỳ</button>
+        <button class="tab-btn" data-tab="exam">✍️ Luyện viết tự luận (10đ)</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: OUTLINE & ACTIVE RECALL ESSAY -->
+    <section id="tab-study" class="panel active">
+      <div class="card">
+        <div class="formula-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong style="font-size:1.05rem; color:#fde68a;">⚡ CÔNG THỨC NHỚ SIÊU TỐC CÂU 2: "2 KHÁI NIỆM – 3 TRỤ CỘT – 6 THỜI KỲ"</strong>
+            <span class="pill-info">Chức năng → Thế sự • Sống đạo = Yêu nước</span>
+          </div>
+          <div class="formula-grid">
+            <div class="f-pillar" style="border-top-color: var(--accent-cyan);">
+              <h4 style="color: var(--accent-cyan);">Mở bài: 2 Khái niệm &amp; Cơ sở</h4>
+              <ul>
+                <li><strong>Hộ quốc</strong> (chủ quyền, văn hóa, kiến thiết) ⇄ <strong>An dân</strong> (hòa bình, an lạc) — quan hệ biện chứng.</li>
+                <li>Cơ sở: <strong>Duyên khởi, Vô ngã, Từ bi, Trí tuệ, Thập thiện, Lục độ</strong> + yêu nước.</li>
+                <li><strong>Mâu Tử</strong> (<em>Lý hoặc luận</em>): Cư gia – Tể quốc – Độc lập.</li>
+              </ul>
+            </div>
+            <div class="f-pillar" style="border-top-color: var(--accent-purple);">
+              <h4 style="color: var(--accent-purple);">Phần I: 3 Trụ cột Cốt lõi</h4>
+              <ul>
+                <li><strong>1. Tồn vong</strong> PG gắn tồn vong dân tộc (nguy biến dấn thân, hòa bình kiến thiết).</li>
+                <li><strong>2. Nội lực cộng sinh</strong> &amp; quan hệ PG – Nhà nước <strong>vô vụ lợi</strong>.</li>
+                <li><strong>3. Tu thân, hiếu đạo</strong> gắn trách nhiệm công dân &amp; giữ bản sắc văn hóa.</li>
+              </ul>
+            </div>
+            <div class="f-pillar" style="border-top-color: var(--accent-green);">
+              <h4 style="color: var(--accent-green);">Phần II: 6 Thời kỳ Lịch sử</h4>
+              <ul>
+                <li><strong>1. Bắc thuộc</strong> (Luy Lâu) • <strong>2. Ngô–Đinh–Tiền Lê</strong> (Khuông Việt, <em>Quốc tộ</em>)</li>
+                <li><strong>3. Nhà Lý</strong> (Vạn Hạnh, Thăng Long, <em>Hình thư</em> 1042, Lý Thường Kiệt)</li>
+                <li><strong>4. Nhà Trần</strong> (Viên Chứng, Trúc Lâm, Diên Hồng)</li>
+                <li><strong>5. Lê–Nguyễn</strong> (Chân Nguyên, Ngô Thì Nhậm) • <strong>6. Cận–Hiện đại</strong> (1963, 1981)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary" id="btn-mask-all">🙈 Ẩn toàn bộ từ khóa để tự nhẩm</button>
+            <button class="btn" id="btn-reveal-all">👁️ Hiện lại toàn bộ</button>
+          </div>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Mẹo: Khi đang ẩn, bấm vào từng ô xanh mờ để kiểm tra trí nhớ!</span>
+        </div>
+
+        <!-- MỞ BÀI & KHÁI NIỆM -->
+        <div class="essay-section">
+          <h3>MỞ BÀI: KHÁI NIỆM VÀ CƠ SỞ TƯ TƯỞNG <span class="tag-badge">Nền tảng lý luận</span></h3>
+          <p>
+            Trong tiến trình lịch sử dựng nước và giữ nước của dân tộc Việt Nam, Phật giáo không tồn tại như một tôn giáo xuất thế thuần túy hay giáo điều kinh viện, mà đã sớm bản địa hóa và hòa quyện sâu sắc với vận mệnh dân tộc. Từ một nền <span class="kw">“Phật giáo chức năng”</span> ở thời kỳ du nhập, Phật giáo đã chuyển hóa thành <span class="kw">“Phật giáo thế sự”</span> kể từ khi đất nước giành lại độc lập tự chủ. Cốt lõi xuyên suốt làm nên vị thế đặc biệt của Phật giáo trong lòng dân tộc chính là tinh thần <span class="kw">“Hộ quốc an dân”</span> – một biểu hiện đỉnh cao của tinh thần nhập thế đạo Phật với phương châm: <span class="kw">sống đạo là yêu nước và yêu nước chính là phụng đạo</span> bằng triết lý hành động.
+          </p>
+          <ul>
+            <li><strong>Hộ quốc:</strong> là góp phần bảo vệ <span class="kw">độc lập, chủ quyền, toàn vẹn lãnh thổ</span>, bảo tồn bản sắc văn hóa và kiến thiết quốc gia.</li>
+            <li><strong>An dân:</strong> là tạo dựng đời sống hòa bình, an lạc về <span class="kw">vật chất, đạo đức và tinh thần</span> cho muôn dân. Giữa hộ quốc và an dân có <span class="kw">mối quan hệ biện chứng</span>: hộ quốc tạo tiền đề cho dân an; an dân giúp quy tụ lòng dân, củng cố gốc rễ quốc gia vững bền.</li>
+            <li><strong>Cơ sở tư tưởng:</strong> Bắt nguồn từ sự tiếp biến nhuần nhuyễn giữa giáo lý <span class="kw">Duyên khởi, Vô ngã, Từ bi, Trí tuệ, Thập thiện, Lục độ</span> với truyền thống yêu nước, nhân nghĩa, tự chủ của dân tộc. Ngay từ thời kỳ đầu, <span class="kw">Mâu Tử</span> trong <span class="kw">Lý hoặc luận</span> đã đúc kết ba trách nhiệm căn bản của người học Phật: <span class="kw">“Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân”</span> (Ở nhà phụng sự cha mẹ, giúp nước trị dân, một mình tu sửa thân tâm).</li>
+          </ul>
+        </div>
+
+        <!-- PHẦN I: BA CỐT LÕI -->
+        <div class="essay-section">
+          <h3>I. BA CỐT LÕI TINH THẦN “HỘ QUỐC AN DÂN” <span class="tag-badge">3 Trụ cột</span></h3>
+          <ul>
+            <li><strong>1. Đặt sự tồn vong và phát triển của Phật giáo trong sự tồn vong và phát triển của dân tộc:</strong> Phật giáo không đứng ngoài cuộc đời; khi non sông nguy biến, Tăng Ni, Phật tử <span class="kw">tùy duyên dấn thân hộ quốc</span>; khi hòa bình, chung tay kiến thiết. Đạo Phật thấu suốt rằng: quốc gia có độc lập, hòa bình thì đạo pháp mới hưng thịnh; ngược lại, đạo đức và trí tuệ Phật giáo là nguồn lực phát huy <span class="kw">sức mạnh nội sinh</span> của dân tộc.</li>
+            <li><strong>2. Phát huy nội lực cộng sinh và mối quan hệ Phật giáo – Nhà nước vô vụ lợi:</strong> Sức mạnh đoàn kết toàn dân được khơi dậy từ tình thương đồng bào và tinh thần hòa hợp. Qua các triều đại, giới Phật giáo tham gia phụng sự qua <span class="kw">cố vấn chính trị, ngoại giao, giáo dục và an sinh xã hội</span>. Sự cống hiến <span class="kw">không vụ lợi</span> đã tạo nên niềm tin tuyệt đối giữa nhà nước, Phật giáo và nhân dân.</li>
+            <li><strong>3. Gắn tu thân, hiếu đạo và nếp sống đạo với trách nhiệm công dân, bảo tồn bản sắc văn hóa:</strong> Tu thân không phải để trốn đời mà để hoàn thiện nhân cách, xây dựng gia đình thuận hòa, phụng sự xã hội. Việc gìn giữ <span class="kw">tiếng nói, văn học, đạo đức truyền thống</span> chính là phương thức “hộ quốc” sâu xa và bền vững nhất.</li>
+          </ul>
+        </div>
+
+        <!-- PHẦN II: HIỆN THỰC HÓA QUA 6 THỜI KỲ -->
+        <div class="essay-section">
+          <h3>II. HIỆN THỰC HÓA TINH THẦN HỘ QUỐC AN DÂN QUA 6 THỜI KỲ <span class="tag-badge">Dẫn chứng lịch sử</span></h3>
+          <ul>
+            <li><strong>1. Thời Bắc thuộc:</strong> Đóng vai trò là nền <span class="kw">“Phật giáo chức năng”</span>, trung tâm <span class="kw">Luy Lâu</span> nuôi dưỡng tâm linh, bảo tồn văn hóa bản địa, hun đúc ý thức tự chủ chống lại mưu đồ đồng hóa của phong kiến phương Bắc.</li>
+            <li><strong>2. Thời Ngô – Đinh – Tiền Lê:</strong> Đánh dấu bước chuyển thành <span class="kw">“Phật giáo thế sự”</span>. Thiền sư <span class="kw">Ngô Chân Lưu</span> được ban hiệu <span class="kw">Khuông Việt</span>. Khi vua <span class="kw">Lê Đại Hành</span> hỏi về vận nước, Thiền sư <span class="kw">Pháp Thuận</span> đã đúc kết cương lĩnh hộ quốc an dân bất hủ trong bài thơ <span class="kw">Quốc tộ</span>: vận nước như <span class="kw">dây mây quấn kết bền chặt</span> khi trên điện các lấy <span class="kw">đức vô vi, thuận lòng dân</span> trị nước thì khắp chốn sẽ dứt sạch đao binh.</li>
+            <li><strong>3. Thời nhà Lý (<span class="kw">Triều đại thuần từ nhất lịch sử</span>):</strong>
+              <ul>
+                <li>Thiền sư <span class="kw">Vạn Hạnh</span> phát khởi triết lý hành động giải thoát, chủ động vận động đưa <span class="kw">Lý Công Uẩn</span> lên ngôi hoàng đế, mở ra vương triều nhà Lý hưng thịnh kéo dài <span class="kw">hơn hai thế kỷ</span>.</li>
+                <li>Vua Lý Thái Tổ ban hành <span class="kw">Chiếu dời đô</span> dời về <span class="kw">Thăng Long</span> để mưu toan đại nghiệp lâu dài. Nhà Lý thi hành chính sách <span class="kw">“Đất vua – chùa làng – phong cảnh Bụt”</span>, biến chùa chiền thành trường học, trung tâm sinh hoạt cộng đồng.</li>
+                <li>Tinh thần an dân thấm sâu vào luật pháp: Năm <span class="kw">1042</span>, <span class="kw">Lý Thái Tông</span> ban hành <span class="kw">Hình thư</span>, đưa tinh thần <span class="kw">Thập thiện và lòng hiếu sinh</span> vào xét xử; giảm nhẹ hình phạt, xóa bỏ cực hình man rợ. Vua <span class="kw">Lý Thánh Tông</span> căn dặn quan coi ngục thương xót phạm nhân như con cái mình.</li>
+                <li>Giữ yên biên giới phía Bắc, mở mang bờ cõi phương Nam của vua Lý Thánh Tông và Thái úy <span class="kw">Lý Thường Kiệt</span>; Lý Thường Kiệt áp dụng giáo lý <span class="kw">Lục độ</span> và tinh thần <span class="kw">“khoan nhân”</span> để giáo hóa, vỗ về nhân dân <span class="kw">Thanh Hóa</span>.</li>
+              </ul>
+            </li>
+            <li><strong>4. Thời nhà Trần (<span class="kw">Đồng tâm nhất trí – Hào khí Đông A</span>):</strong>
+              <ul>
+                <li>Kế thừa lời dặn của Quốc sư <span class="kw">Trúc Lâm Viên Chứng</span> đối với vua <span class="kw">Trần Thái Tông</span>: <span class="kw">“Làm vua phải lấy ý muốn của dân làm ý muốn của mình, lấy lòng dân làm lòng của mình”</span>, các vua Trần kết hợp nhuần nhuyễn vai trò minh quân trị thế và người Phật tử tu trì.</li>
+                <li>Thống nhất tư tưởng với sự ra đời của <span class="kw">Thiền phái Trúc Lâm Yên Tử</span> do Phật hoàng <span class="kw">Trần Nhân Tông</span> sáng lập. Với triết lý <span class="kw">“Cư trần lạc đạo”</span> và <span class="kw">“Hòa quang đồng trần”</span>, Phật giáo nhập thế sâu rộng, phá vỡ ranh giới xuất gia và tại gia.</li>
+                <li>Tỏa sáng qua <span class="kw">ba lần đại thắng Nguyên – Mông</span>. <span class="kw">Hội nghị Diên Hồng</span> là biểu tượng của tinh thần <span class="kw">dân chủ Phật giáo</span>. Sau kháng chiến, Điều Ngự Trần Nhân Tông đi khắp thôn quê khuyên dân <span class="kw">phá bỏ dâm từ, thực hành Thập thiện</span>, giữ yên cương thổ và mở rộng biên cương trong hòa bình.</li>
+              </ul>
+            </li>
+            <li><strong>5. Thời Lê – Nguyễn:</strong> Dưới thời <span class="kw">Lê sơ</span>, khi Nho giáo chiếm vị trí độc tôn, Phật giáo lui về chốn thôn dã nhưng vẫn âm thầm gìn giữ nếp sống đạo đức làng xã. Đến thời <span class="kw">Lê Trung Hưng và Tây Sơn</span>, phong trào phục hưng Phật giáo nở rộ với các bậc danh tăng như <span class="kw">Thiền sư Chân Nguyên</span>, cư sĩ <span class="kw">Ngô Thì Nhậm</span>.</li>
+            <li><strong>6. Thời Cận – Hiện đại và Thời kỳ Đổi mới, Hội nhập:</strong>
+              <ul>
+                <li>Đầu thế kỷ XX, phong trào <span class="kw">Chấn hưng Phật giáo</span> nâng cao dân trí, đào tạo Tăng tài, đánh thức lòng yêu nước. Trong hai cuộc kháng chiến vệ quốc, Tăng Ni Phật tử giương cao tinh thần cứu quốc; phong trào Phật giáo năm <span class="kw">1963</span> đấu tranh <span class="kw">bất bạo động</span> bảo vệ chánh pháp và hòa bình, tiêu biểu là ngọn lửa tự thiêu của <span class="kw">Bồ tát Thích Quảng Đức</span>.</li>
+                <li>Sau giải phóng Đất nước, <span class="kw">Giáo hội Phật giáo Việt Nam</span> được thống nhất năm <span class="kw">1981</span>, tiếp tục giương cao ngọn cờ <span class="kw">“Đạo pháp – Dân tộc – Chủ nghĩa xã hội”</span>, đóng góp to lớn vào an sinh xã hội, giáo dục, hoằng pháp và đối ngoại quốc tế.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- KẾT LUẬN -->
+        <div class="essay-section">
+          <h3>KẾT LUẬN: NGUYÊN LÝ BẤT BIẾN &amp; SỨ MỆNH THỜI ĐẠI <span class="tag-badge">Chốt bài</span></h3>
+          <p>
+            Cốt lõi tinh thần “Hộ quốc an dân” của Phật giáo Việt Nam dù trải qua nhiều thời đại với hình thức biểu hiện khác nhau nhưng luôn bất biến ở nguyên lý: <span class="kw">Yêu nước là yêu đạo, sống đạo chính là phụng sự dân tộc</span>. Trong thời đại <span class="kw">công nghiệp hóa và hội nhập quốc tế</span>, mỗi người con Phật cần <span class="kw">chuyển hóa nội tâm thành nội lực</span>, trau dồi giới đức, phát huy trí tuệ, chấp hành pháp luật và cống hiến cho sự phát triển bền vững của đất nước, giữ cho mạch nguồn hộ quốc an dân mãi trường tồn cùng non sông.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TIMELINE & QUOTES -->
+    <section id="tab-timeline" class="panel">
+      <div class="card">
+        <h2 style="font-size:1.25rem; margin-bottom:4px;">📅 Tiến trình 6 Thời kỳ Hiện thực hóa “Hộ quốc an dân”</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted);">Ghi nhớ nhanh từ khóa đặc trưng của từng triều đại để không bao giờ sót ý khi làm bài.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-era">1. Thời Bắc thuộc</span>
+            <div><strong>“Phật giáo chức năng”</strong> — Trung tâm <strong>Luy Lâu</strong>.</div>
+            <div class="tl-sub">Nuôi dưỡng tâm linh, bảo tồn văn hóa bản địa, hun đúc ý thức tự chủ chống đồng hóa phương Bắc.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-era">2. Thời Ngô – Đinh – Tiền Lê</span>
+            <div><strong>“Phật giáo thế sự”</strong> — Thiền sư <strong>Ngô Chân Lưu (Khuông Việt)</strong> &amp; Thiền sư <strong>Pháp Thuận</strong>.</div>
+            <div class="tl-sub">Bài thơ <em>Quốc tộ</em> trả lời vua Lê Đại Hành: vận nước như dây mây quấn kết, lấy đức vô vi, thuận lòng dân thì dứt sạch đao binh.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-era">3. Thời nhà Lý (Thuần từ nhất lịch sử)</span>
+            <div><strong>Vạn Hạnh • Lý Thái Tổ • Lý Thái Tông (1042) • Lý Thánh Tông • Lý Thường Kiệt</strong></div>
+            <div class="tl-sub">Vận động đưa Lý Công Uẩn lên ngôi (&gt; 2 thế kỷ); <em>Chiếu dời đô</em> về Thăng Long; “Đất vua – chùa làng – phong cảnh Bụt”; bộ luật <em>Hình thư</em> (1042) mang tinh thần Thập thiện &amp; hiếu sinh; Lý Thánh Tông thương phạm nhân như con; Lý Thường Kiệt áp dụng Lục độ &amp; “khoan nhân” giáo hóa dân Thanh Hóa.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-era">4. Thời nhà Trần (Hào khí Đông A)</span>
+            <div><strong>Quốc sư Trúc Lâm Viên Chứng • Trần Thái Tông • Phật hoàng Trần Nhân Tông</strong></div>
+            <div class="tl-sub">Lời dặn lấy lòng dân làm lòng mình; lập <strong>Thiền phái Trúc Lâm Yên Tử</strong> với triết lý <em>“Cư trần lạc đạo”</em> &amp; <em>“Hòa quang đồng trần”</em>; 3 lần đại thắng Nguyên – Mông; <strong>Hội nghị Diên Hồng</strong> (dân chủ Phật giáo); sau chiến tranh khuyên dân phá bỏ dâm từ, thực hành Thập thiện.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-era">5. Thời Lê – Nguyễn</span>
+            <div><strong>Lê sơ (lui về thôn dã) → Lê Trung Hưng &amp; Tây Sơn (phục hưng)</strong></div>
+            <div class="tl-sub">Lê sơ: Nho giáo độc tôn, Phật giáo âm thầm giữ đạo đức làng xã. Lê Trung Hưng &amp; Tây Sơn: phục hưng rực rỡ với <strong>Thiền sư Chân Nguyên</strong> và cư sĩ <strong>Ngô Thì Nhậm</strong>.</div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-era">6. Thời Cận – Hiện đại &amp; Đổi mới, Hội nhập</span>
+            <div><strong>Chấn hưng đầu TK XX • Năm 1963 • Năm 1981 (GHPGVN)</strong></div>
+            <div class="tl-sub">Chấn hưng Phật giáo nâng cao dân trí; 2 cuộc kháng chiến vệ quốc; phong trào bất bạo động <strong>1963</strong> với ngọn lửa tự thiêu của <strong>Bồ tát Thích Quảng Đức</strong>; thống nhất <strong>Giáo hội Phật giáo Việt Nam (1981)</strong> với phương châm <em>“Đạo pháp – Dân tộc – Chủ nghĩa xã hội”</em>.</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px; font-size:1.1rem; color:var(--accent-cyan);">💎 6 Câu nói &amp; Phương châm bất hủ giúp bài viết đạt điểm tuyệt đối</h3>
+        <div class="quotes-grid">
+          <div class="quote-tile">
+            <div class="quote-who">Mâu Tử — Lý hoặc luận</div>
+            <div class="quote-text">“Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân”</div>
+            <div class="quote-mean">Ở nhà phụng sự cha mẹ, giúp nước trị dân, một mình tu sửa thân tâm.</div>
+          </div>
+          <div class="quote-tile">
+            <div class="quote-who">Thiền sư Pháp Thuận — Quốc tộ (Tiền Lê)</div>
+            <div class="quote-text">Vận nước như dây mây quấn kết bền chặt...</div>
+            <div class="quote-mean">Trên điện các lấy đức vô vi, thuận lòng dân trị nước thì khắp chốn dứt sạch đao binh.</div>
+          </div>
+          <div class="quote-tile">
+            <div class="quote-who">Chính sách văn hóa — Thời nhà Lý</div>
+            <div class="quote-text">“Đất vua – chùa làng – phong cảnh Bụt”</div>
+            <div class="quote-mean">Biến chùa chiền thành trường học, trung tâm sinh hoạt cộng đồng kết nối triệu con tim.</div>
+          </div>
+          <div class="quote-tile">
+            <div class="quote-who">Quốc sư Trúc Lâm Viên Chứng dặn Trần Thái Tông</div>
+            <div class="quote-text">“Làm vua phải lấy ý muốn của dân làm ý muốn của mình, lấy lòng dân làm lòng của mình”</div>
+            <div class="quote-mean">Kết hợp nhuần nhuyễn vai trò minh quân trị thế và người Phật tử tu trì.</div>
+          </div>
+          <div class="quote-tile">
+            <div class="quote-who">Phật hoàng Trần Nhân Tông — Trúc Lâm Yên Tử</div>
+            <div class="quote-text">“Cư trần lạc đạo” &amp; “Hòa quang đồng trần”</div>
+            <div class="quote-mean">Phật giáo nhập thế sâu rộng, phá vỡ ranh giới xuất gia và tại gia.</div>
+          </div>
+          <div class="quote-tile">
+            <div class="quote-who">Giáo hội Phật giáo Việt Nam (1981)</div>
+            <div class="quote-text">“Đạo pháp – Dân tộc – Chủ nghĩa xã hội”</div>
+            <div class="quote-mean">Nguyên lý bất biến: Yêu nước là yêu đạo, sống đạo chính là phụng sự dân tộc.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-danger" id="btn-reset-progress">🗑️ Đặt lại tiến độ ôn tập Câu 2</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS 3D -->
+    <section id="tab-flashcards" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <select id="fc-deck">
+              <option value="all">Toàn bộ 24 thẻ kiến thức</option>
+              <option value="base">Khái niệm, Cơ sở &amp; 3 Cốt lõi (8 thẻ)</option>
+              <option value="early">Bắc thuộc &amp; Ngô–Đinh–Tiền Lê (3 thẻ)</option>
+              <option value="ly">Thời nhà Lý (5 thẻ)</option>
+              <option value="tran">Thời nhà Trần (4 thẻ)</option>
+              <option value="modern">Lê–Nguyễn, Cận–Hiện đại &amp; Kết luận (4 thẻ)</option>
+              <option value="unlearned">Chỉ thẻ chưa thuộc</option>
+              <option value="starred">Chỉ thẻ đánh dấu ★</option>
+            </select>
+            <button class="btn" id="fc-shuffle">🔀 Trộn thẻ</button>
+          </div>
+          <span class="pill-info" id="fc-progress">Thẻ 1 / 24</span>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card">
+            <div class="fc-face fc-front">
+              <div class="fc-meta">
+                <span id="fc-front-id">#1</span>
+                <span id="fc-front-cat" class="tag-badge">Cơ sở</span>
+              </div>
+              <div class="fc-q" id="fc-q">Câu hỏi</div>
+              <div class="fc-hint">Bấm vào thẻ hoặc phím Space để lật đáp án</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-meta">
+                <span id="fc-back-id">#1</span>
+                <span id="fc-back-cat">Đáp án</span>
+              </div>
+              <div class="fc-a" id="fc-a">Đáp án</div>
+              <div class="fc-note" id="fc-note">Giải thích</div>
+              <div class="fc-hint">Phím ← / → chuyển thẻ • Phím 1: Cần ôn • Phím 2: Đã thuộc</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn" id="fc-prev">← Trước</button>
+          <button class="btn btn-warn" id="fc-star">☆ Đánh dấu cần ôn</button>
+          <button class="btn btn-success" id="fc-learned">✓ Đã thuộc</button>
+          <button class="btn btn-primary" id="fc-next">Tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tab-quiz" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <select id="quiz-mode">
+              <option value="mc-facts">Trắc nghiệm: Nhân vật, Tác phẩm, Mốc năm &amp; Triết lý</option>
+              <option value="classify">Xếp dẫn chứng vào đúng 6 Thời kỳ lịch sử (Phím 1–6)</option>
+              <option value="cloze-type">Đố gõ điền khuyết từ khóa lịch sử</option>
+            </select>
+            <button class="btn btn-primary" id="quiz-new">↻ Đổi câu mới</button>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; font-size:0.9rem;">
+            <span>Chuỗi đúng: <strong id="quiz-streak" style="color:var(--accent-gold);">0</strong> 🔥</span>
+            <span>Đúng: <strong id="quiz-score" style="color:var(--accent-green);">0/0</strong></span>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-prompt-card">
+            <div class="quiz-sub" id="quiz-label">Chọn đáp án đúng:</div>
+            <div class="quiz-q-text" id="quiz-question">...</div>
+            <div class="quiz-sub" id="quiz-extra"></div>
+          </div>
+
+          <div id="quiz-mc-area" class="options-grid"></div>
+
+          <div id="quiz-type-area" style="display:none;">
+            <form class="guess-form" id="quiz-type-form">
+              <input type="text" id="quiz-type-input" placeholder="Nhập từ khóa còn thiếu..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Kiểm tra</button>
+              <button type="button" class="btn" id="quiz-hint-btn">💡 Gợi ý</button>
+            </form>
+          </div>
+
+          <div id="quiz-feedback" class="feedback-banner"></div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button class="btn btn-primary" id="quiz-next-btn" style="display:none;">Câu tiếp theo (Enter) →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ESSAY EXAM SIMULATOR -->
+    <section id="tab-exam" class="panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.22rem;">✍️ Phòng Luyện Viết Tự Luận Câu 2 (Thang 10 điểm)</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              Viết lại bài theo 5 phần chuẩn. Khi nộp bài, hệ thống tự quét <strong>26 từ khóa/dẫn chứng lịch sử cốt lõi</strong>, chấm điểm độ phủ ý và hiện dàn ý mẫu để bạn đối chiếu.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn" id="btn-toggle-live-kw">💡 Ẩn/Hiện gợi ý từ khóa khi viết</button>
+            <button class="btn btn-primary" id="btn-start-timer">⏱ Bắt đầu tính giờ (25 phút)</button>
+          </div>
+        </div>
+
+        <div class="exam-bar">
+          <div>Tiến độ từ khóa đạt: <strong id="exam-kw-live" style="color:var(--accent-cyan);">Đang ẩn (nộp bài để xem)</strong></div>
+          <div class="timer-badge">⏱ <span id="exam-timer">25:00</span></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="btn-clear-exam">↩ Xóa trắng bài</button>
+            <button class="btn btn-success" id="btn-grade-exam">✓ Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+
+        <div id="exam-result-box" style="display:none;" class="score-hero"></div>
+        <div id="exam-parts-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. COSMIC ANIMATED BACKGROUND
+    // =========================================================
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmos");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const stars = [];
+      const shootingStars = [];
+
+      function createStars() {
+        stars.length = 0;
+        for (let i = 0; i < 220; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.3,
+            alpha: Math.random() * 0.8 + 0.2,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+            hue: Math.random() < 0.22 ? 200 : Math.random() < 0.36 ? 265 : 48
+          });
+        }
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * w * 0.8 + w * 0.1,
+          y: Math.random() * h * 0.35,
+          vx: (Math.random() * 6 + 7) * (Math.random() < 0.5 ? 1 : -1),
+          vy: Math.random() * 4 + 3.5,
+          life: 1
+        });
+      }
+
+      createStars();
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        createStars();
+      });
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.fillStyle = "#050714";
+        ctx.fillRect(0, 0, w, h);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${s.hue}, 85%, 90%, ${a * s.alpha})`;
+          ctx.fill();
+        }
+
+        if (frame % 250 === 0 && Math.random() < 0.78) spawnShootingStar();
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.022;
+          if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
+          grad.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // =========================================================
+    // 2. DATA: 24 FLASHCARDS, 15 MC, 14 CLASSIFY, 12 CLOZE, ESSAY
+    // =========================================================
+    const FLASHCARDS = [
+      { id: 1, cat: "base", catLabel: "Khái niệm", q: "Phật giáo Việt Nam đã chuyển hóa từ mô hình nào sang mô hình nào khi đất nước giành độc lập tự chủ?", a: "Từ “Phật giáo chức năng” (du nhập) → “Phật giáo thế sự” (độc lập tự chủ)", note: "Với phương châm: sống đạo là yêu nước và yêu nước chính là phụng đạo bằng triết lý hành động." },
+      { id: 2, cat: "base", catLabel: "Khái niệm", q: "Nội hàm của “Hộ quốc” và “An dân” là gì, và chúng có mối quan hệ ra sao?", a: "Hộ quốc: độc lập, chủ quyền, văn hóa, kiến thiết • An dân: hòa bình, an lạc vật chất–đạo đức–tinh thần", note: "Quan hệ biện chứng: hộ quốc tạo tiền đề cho dân an; an dân quy tụ lòng dân, củng cố gốc rễ quốc gia vững bền." },
+      { id: 3, cat: "base", catLabel: "Cơ sở tư tưởng", q: "Cơ sở tư tưởng của “Hộ quốc an dân” là sự tiếp biến giữa những giáo lý Phật giáo nào với truyền thống dân tộc?", a: "Duyên khởi, Vô ngã, Từ bi, Trí tuệ, Thập thiện, Lục độ", note: "Hòa quyện nhuần nhuyễn với truyền thống yêu nước, nhân nghĩa, tự chủ của dân tộc Việt Nam." },
+      { id: 4, cat: "base", catLabel: "Cơ sở tư tưởng", q: "Mâu Tử trong “Lý hoặc luận” đúc kết 3 trách nhiệm căn bản nào của người học Phật?", a: "“Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân”", note: "Nghĩa là: Ở nhà phụng sự cha mẹ, giúp nước trị dân, một mình tu sửa thân tâm." },
+      { id: 5, cat: "base", catLabel: "3 Cốt lõi", q: "Cốt lõi thứ 1 của tinh thần “Hộ quốc an dân” là gì?", a: "Đặt sự tồn vong và phát triển của Phật giáo trong sự tồn vong và phát triển của dân tộc", note: "Nguy biến → tùy duyên dấn thân hộ quốc; hòa bình → chung tay kiến thiết; quốc gia độc lập thì đạo pháp hưng thịnh." },
+      { id: 6, cat: "base", catLabel: "3 Cốt lõi", q: "Cốt lõi thứ 2 nhấn mạnh mối quan hệ giữa Phật giáo và Nhà nước mang tính chất gì?", a: "Phát huy nội lực cộng sinh và mối quan hệ Phật giáo – Nhà nước vô vụ lợi", note: "Phụng sự qua cố vấn chính trị, ngoại giao, giáo dục, an sinh xã hội → tạo niềm tin tuyệt đối." },
+      { id: 7, cat: "base", catLabel: "3 Cốt lõi", q: "Cốt lõi thứ 3 gắn việc tu thân, hiếu đạo với điều gì?", a: "Trách nhiệm công dân và bảo tồn bản sắc văn hóa", note: "Gìn giữ tiếng nói, văn học, đạo đức truyền thống là phương thức “hộ quốc” sâu xa và bền vững nhất." },
+      { id: 8, cat: "base", catLabel: "Kết luận", q: "Nguyên lý bất biến và yêu cầu với người con Phật trong thời đại hội nhập là gì?", a: "Nguyên lý: Yêu nước là yêu đạo, sống đạo là phụng sự dân tộc", note: "Thời hội nhập: chuyển hóa nội tâm thành nội lực, trau dồi giới đức, trí tuệ, chấp hành pháp luật, cống hiến phát triển bền vững." },
+
+      { id: 9, cat: "early", catLabel: "Bắc thuộc", q: "Trung tâm Phật giáo nào giữ vai trò “Phật giáo chức năng” trong thời Bắc thuộc?", a: "Trung tâm Luy Lâu", note: "Nuôi dưỡng tâm linh, bảo tồn văn hóa bản địa, hun đúc ý thức tự chủ chống đồng hóa phương Bắc." },
+      { id: 10, cat: "early", catLabel: "Ngô–Đinh–Tiền Lê", q: "Vị Thiền sư nào được ban hiệu Khuông Việt thời Đinh – Tiền Lê?", a: "Thiền sư Ngô Chân Lưu", note: "Giai đoạn này đánh dấu bước chuyển từ “Phật giáo chức năng” sang “Phật giáo thế sự”." },
+      { id: 11, cat: "early", catLabel: "Ngô–Đinh–Tiền Lê", q: "Ai sáng tác bài thơ “Quốc tộ” trả lời vua Lê Đại Hành và thông điệp cốt lõi là gì?", a: "Thiền sư Pháp Thuận — Vận nước như dây mây quấn kết bền chặt", note: "Khi trên điện các lấy đức vô vi, thuận lòng dân trị nước thì khắp chốn sẽ dứt sạch đao binh." },
+
+      { id: 12, cat: "ly", catLabel: "Thời nhà Lý", q: "Vị Thiền sư nào phát khởi triết lý hành động giải thoát, vận động đưa Lý Công Uẩn lên ngôi?", a: "Thiền sư Vạn Hạnh", note: "Mở ra vương triều nhà Lý — “triều đại thuần từ nhất lịch sử” hưng thịnh kéo dài hơn hai thế kỷ." },
+      { id: 13, cat: "ly", catLabel: "Thời nhà Lý", q: "Vua Lý Thái Tổ có hai dấu ấn lớn nào gắn với lập quốc và Phật giáo?", a: "Ban hành Chiếu dời đô (về Thăng Long) & Chính sách “Đất vua – chùa làng – phong cảnh Bụt”", note: "Biến chùa chiền thành trường học, trung tâm sinh hoạt cộng đồng kết nối triệu con tim." },
+      { id: 14, cat: "ly", catLabel: "Thời nhà Lý", q: "Bộ luật nào được ban hành năm 1042 thời Lý và mang tinh thần Phật giáo nào?", a: "Hình thư (vua Lý Thái Tông, 1042)", note: "Đưa tinh thần Thập thiện và lòng hiếu sinh vào xét xử; giảm nhẹ hình phạt, xóa cực hình man rợ." },
+      { id: 15, cat: "ly", catLabel: "Thời nhà Lý", q: "Vua Lý Thánh Tông đã căn dặn quan coi ngục điều gì thể hiện lòng từ ái sâu sắc?", a: "Thương xót phạm nhân như con cái mình", note: "Minh chứng sống động cho tinh thần an dân thấm sâu vào chính trị và luật pháp nhà Lý." },
+      { id: 16, cat: "ly", catLabel: "Thời nhà Lý", q: "Thái úy Lý Thường Kiệt đã vận dụng giáo lý nào để giáo hóa nhân dân Thanh Hóa?", a: "Giáo lý Lục độ và tinh thần “khoan nhân”", note: "Cùng vua Lý Thánh Tông giữ yên biên giới phía Bắc, mở mang bờ cõi phương Nam." },
+
+      { id: 17, cat: "tran", catLabel: "Thời nhà Trần", q: "Quốc sư Trúc Lâm Viên Chứng đã căn dặn vua Trần Thái Tông câu nói bất hủ nào?", a: "“Làm vua phải lấy ý muốn của dân làm ý muốn của mình, lấy lòng dân làm lòng của mình”", note: "Các vua Trần kết hợp nhuần nhuyễn vai trò minh quân trị thế và người Phật tử tu trì." },
+      { id: 18, cat: "tran", catLabel: "Thời nhà Trần", q: "Phật hoàng Trần Nhân Tông sáng lập thiền phái nào và đề cao hai triết lý nhập thế nào?", a: "Thiền phái Trúc Lâm Yên Tử • “Cư trần lạc đạo” & “Hòa quang đồng trần”", note: "Phá vỡ ranh giới xuất gia và tại gia, thống nhất tư tưởng Phật giáo đời Trần." },
+      { id: 19, cat: "tran", catLabel: "Thời nhà Trần", q: "Sự kiện nào thời Trần được xem là biểu tượng của tinh thần “dân chủ Phật giáo”?", a: "Hội nghị Diên Hồng", note: "Nơi ý chí triều đình hòa quyện tuyệt đối với ý nguyện muôn dân, làm nên 3 lần đại thắng Nguyên – Mông." },
+      { id: 20, cat: "tran", catLabel: "Thời nhà Trần", q: "Sau kháng chiến chống Nguyên – Mông, Điều Ngự Trần Nhân Tông đi khắp thôn quê làm gì?", a: "Khuyên dân phá bỏ dâm từ, thực hành Thập thiện", note: "Góp phần giữ yên cương thổ và mở rộng biên cương trong hòa bình." },
+
+      { id: 21, cat: "modern", catLabel: "Thời Lê – Nguyễn", q: "Dưới thời Lê sơ và thời Lê Trung Hưng – Tây Sơn, Phật giáo có đặc điểm gì nổi bật?", a: "Lê sơ: lui về thôn dã giữ đạo đức làng xã • Lê Trung Hưng & Tây Sơn: phục hưng với Thiền sư Chân Nguyên, cư sĩ Ngô Thì Nhậm", note: "Dù Nho giáo độc tôn thời Lê sơ, mạch nguồn đạo đức Phật giáo vẫn bền bỉ trong lòng dân." },
+      { id: 22, cat: "modern", catLabel: "Cận – Hiện đại", q: "Phong trào lớn nào của Phật giáo diễn ra vào đầu thế kỷ XX?", a: "Phong trào Chấn hưng Phật giáo", note: "Nâng cao dân trí, đào tạo Tăng tài, đánh thức lòng yêu nước." },
+      { id: 23, cat: "modern", catLabel: "Cận – Hiện đại", q: "Dấu ấn bất diệt của phong trào Phật giáo đấu tranh bất bạo động năm 1963 là gì?", a: "Ngọn lửa tự thiêu của Bồ tát Thích Quảng Đức", note: "Đấu tranh bất bạo động bảo vệ chánh pháp và hòa bình." },
+      { id: 24, cat: "modern", catLabel: "Đổi mới, Hội nhập", q: "Giáo hội Phật giáo Việt Nam được thống nhất năm nào và giương cao ngọn cờ phương châm gì?", a: "Năm 1981 • “Đạo pháp – Dân tộc – Chủ nghĩa xã hội”", note: "Đóng góp to lớn vào an sinh xã hội, giáo dục, hoằng pháp và đối ngoại quốc tế." }
+    ];
+
+    const MC_QUESTIONS = [
+      { q: "Trong “Lý hoặc luận”, Mâu Tử đúc kết ba trách nhiệm căn bản của người học Phật gồm:", opts: ["Cư gia sự thân – Tể quốc trị dân – Độc lập trị thân", "Cư Nho mộ Thích – Duyên khởi – Vô ngã", "Cư trần lạc đạo – Hòa quang đồng trần – Thập thiện", "Đạo pháp – Dân tộc – Chủ nghĩa xã hội"], ans: 0, exp: "“Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân” (phụng sự cha mẹ, giúp nước trị dân, tu sửa thân tâm)." },
+      { q: "Mối quan hệ giữa “Hộ quốc” và “An dân” được xác định là mối quan hệ gì?", opts: ["Quan hệ đối lập", "Quan hệ biện chứng", "Quan hệ tách biệt", "Quan hệ thứ cấp"], ans: 1, exp: "Hộ quốc tạo tiền đề cho dân an; an dân giúp quy tụ lòng dân, củng cố gốc rễ quốc gia vững bền." },
+      { q: "Trung tâm Phật giáo nào giữ vai trò nền “Phật giáo chức năng” trong thời kỳ Bắc thuộc?", opts: ["Yên Tử", "Thăng Long", "Luy Lâu", "Phú Xuân"], ans: 2, exp: "Trung tâm Luy Lâu nuôi dưỡng tâm linh, bảo tồn văn hóa bản địa, chống đồng hóa phương Bắc." },
+      { q: "Thiền sư nào đã đúc kết cương lĩnh hộ quốc an dân trong bài thơ “Quốc tộ” trả lời vua Lê Đại Hành?", opts: ["Thiền sư Ngô Chân Lưu", "Thiền sư Pháp Thuận", "Thiền sư Vạn Hạnh", "Thiền sư Chân Nguyên"], ans: 1, exp: "Thiền sư Pháp Thuận viết Quốc tộ: vận nước như dây mây quấn kết khi lấy đức vô vi, thuận lòng dân trị nước." },
+      { q: "Thiền sư Ngô Chân Lưu được ban hiệu là gì?", opts: ["Vạn Hạnh", "Khuông Việt", "Điều Ngự", "Viên Chứng"], ans: 1, exp: "Thời Ngô – Đinh – Tiền Lê, Thiền sư Ngô Chân Lưu được ban hiệu Khuông Việt." },
+      { q: "Bộ luật “Hình thư” thấm đẫm tinh thần Thập thiện và hiếu sinh được ban hành vào năm nào, dưới triều vua nào?", opts: ["Năm 1010 – Lý Thái Tổ", "Năm 1042 – Lý Thái Tông", "Năm 1054 – Lý Thánh Tông", "Năm 1225 – Trần Thái Tông"], ans: 1, exp: "Năm 1042, vua Lý Thái Tông ban hành Hình thư, giảm nhẹ hình phạt, xóa bỏ các cực hình man rợ." },
+      { q: "Chính sách nào thời nhà Lý đã biến chùa chiền thành trường học và trung tâm sinh hoạt cộng đồng?", opts: ["Cư Nho mộ Thích", "Đất vua – chùa làng – phong cảnh Bụt", "Cư trần lạc đạo", "Hòa quang đồng trần"], ans: 1, exp: "Ngay khi lập quốc, nhà Lý thi hành chính sách “Đất vua – chùa làng – phong cảnh Bụt”." },
+      { q: "Thái úy Lý Thường Kiệt đã áp dụng giáo lý và tinh thần nào để giáo hóa, vỗ về nhân dân Thanh Hóa?", opts: ["Duyên khởi và Vô vi", "Lục độ và tinh thần “khoan nhân”", "Tứ diệu đế và Bát chánh đạo", "Cư trần lạc đạo"], ans: 1, exp: "Lý Thường Kiệt áp dụng giáo lý Lục độ và tinh thần “khoan nhân” giáo hóa nhân dân Thanh Hóa." },
+      { q: "Vị vua nào thời Lý căn dặn quan coi ngục phải thương xót phạm nhân như con cái mình?", opts: ["Lý Thái Tổ", "Lý Thái Tông", "Lý Thánh Tông", "Lý Nhân Tông"], ans: 2, exp: "Vua Lý Thánh Tông với lòng từ ái sâu sắc căn dặn quan coi ngục thương xót phạm nhân như con cái mình." },
+      { q: "Câu nói “Làm vua phải lấy ý muốn của dân làm ý muốn của mình, lấy lòng dân làm lòng của mình” là lời dặn của ai dành cho vua Trần Thái Tông?", opts: ["Thiền sư Vạn Hạnh", "Quốc sư Trúc Lâm Viên Chứng", "Phật hoàng Trần Nhân Tông", "Thiền sư Pháp Thuận"], ans: 1, exp: "Quốc sư Trúc Lâm Viên Chứng căn dặn vua Trần Thái Tông." },
+      { q: "Sự kiện nào thời Trần là biểu tượng của tinh thần “dân chủ Phật giáo”?", opts: ["Chiếu dời đô", "Đại giới đàn Thiền Lâm", "Hội nghị Diên Hồng", "Phong trào Chấn hưng"], ans: 2, exp: "Hội nghị Diên Hồng là nơi ý chí triều đình hòa quyện tuyệt đối với ý nguyện muôn dân." },
+      { q: "Hai nhân vật tiêu biểu cho phong trào phục hưng Phật giáo thời Lê Trung Hưng và Tây Sơn được nêu trong bài là:", opts: ["Thiền sư Chân Nguyên và cư sĩ Ngô Thì Nhậm", "Thiền sư Thạch Liêm và Tổ sư Nguyên Thiều", "Thiền sư Vạn Hạnh và Lý Thường Kiệt", "Thiền sư Pháp Thuận và Ngô Chân Lưu"], ans: 0, exp: "Thời Lê Trung Hưng & Tây Sơn có Thiền sư Chân Nguyên và cư sĩ Ngô Thì Nhậm." },
+      { q: "Ngọn lửa tự thiêu bất bạo động của Bồ tát Thích Quảng Đức diễn ra trong phong trào Phật giáo năm nào?", opts: ["Năm 1945", "Năm 1954", "Năm 1963", "Năm 1981"], ans: 2, exp: "Phong trào Phật giáo năm 1963 đấu tranh bất bạo động bảo vệ chánh pháp và hòa bình." },
+      { q: "Giáo hội Phật giáo Việt Nam lần đầu tiên được thống nhất vào năm nào?", opts: ["Năm 1963", "Năm 1975", "Năm 1981", "Năm 1986"], ans: 2, exp: "Năm 1981, Giáo hội Phật giáo Việt Nam được thống nhất với phương châm “Đạo pháp – Dân tộc – Chủ nghĩa xã hội”." },
+      { q: "Theo bài học, đâu là phương thức “hộ quốc” sâu xa và bền vững nhất ở trụ cột thứ 3?", opts: ["Chỉ xây dựng thật nhiều chùa lớn", "Gìn giữ tiếng nói, văn học, đạo đức truyền thống", "Tách rời tu hành khỏi đời sống gia đình", "Chỉ chú trọng nghi lễ"], ans: 1, exp: "Gắn tu thân, hiếu đạo với trách nhiệm công dân; gìn giữ tiếng nói, văn học, đạo đức truyền thống là hộ quốc bền vững nhất." }
+    ];
+
+    const ERAS = [
+      { id: 1, name: "1. Bắc thuộc", color: "#38bdf8" },
+      { id: 2, name: "2. Ngô–Đinh–Tiền Lê", color: "#fbbf24" },
+      { id: 3, name: "3. Nhà Lý", color: "#34d399" },
+      { id: 4, name: "4. Nhà Trần", color: "#a78bfa" },
+      { id: 5, name: "5. Lê – Nguyễn", color: "#f472b6" },
+      { id: 6, name: "6. Cận – Hiện đại", color: "#fb923c" }
+    ];
+
+    const CLASSIFY_ITEMS = [
+      { text: "Nền “Phật giáo chức năng”, trung tâm Luy Lâu bảo tồn văn hóa bản địa, chống đồng hóa phương Bắc.", era: 1 },
+      { text: "Bước chuyển thành “Phật giáo thế sự”; Thiền sư Ngô Chân Lưu được ban hiệu Khuông Việt.", era: 2 },
+      { text: "Thiền sư Pháp Thuận sáng tác bài thơ “Quốc tộ” trả lời vua Lê Đại Hành về vận nước.", era: 2 },
+      { text: "Thiền sư Vạn Hạnh phát khởi triết lý hành động giải thoát, vận động đưa Lý Công Uẩn lên ngôi.", era: 3 },
+      { text: "Ban hành Chiếu dời đô về Thăng Long và thi hành chính sách “Đất vua – chùa làng – phong cảnh Bụt”.", era: 3 },
+      { text: "Ban hành bộ luật Hình thư (1042) đưa Thập thiện và hiếu sinh vào xét xử; căn dặn thương phạm nhân như con.", era: 3 },
+      { text: "Thái úy Lý Thường Kiệt áp dụng giáo lý Lục độ và tinh thần “khoan nhân” giáo hóa nhân dân Thanh Hóa.", era: 3 },
+      { text: "Quốc sư Trúc Lâm Viên Chứng căn dặn nhà vua lấy ý muốn và lòng dân làm lòng của mình.", era: 4 },
+      { text: "Phật hoàng Trần Nhân Tông sáng lập Thiền phái Trúc Lâm Yên Tử với triết lý “Cư trần lạc đạo”, “Hòa quang đồng trần”.", era: 4 },
+      { text: "Hội nghị Diên Hồng (biểu tượng dân chủ Phật giáo), 3 lần đại thắng Nguyên – Mông, khuyên dân phá bỏ dâm từ.", era: 4 },
+      { text: "Phật giáo lui về thôn dã giữ đạo đức làng xã khi Nho giáo độc tôn; sau đó phục hưng với Thiền sư Chân Nguyên, cư sĩ Ngô Thì Nhậm.", era: 5 },
+      { text: "Phong trào Chấn hưng Phật giáo đầu thế kỷ XX nâng cao dân trí, đào tạo Tăng tài, đánh thức lòng yêu nước.", era: 6 },
+      { text: "Phong trào Phật giáo năm 1963 đấu tranh bất bạo động với ngọn lửa tự thiêu của Bồ tát Thích Quảng Đức.", era: 6 },
+      { text: "Thống nhất Giáo hội Phật giáo Việt Nam năm 1981 với ngọn cờ “Đạo pháp – Dân tộc – Chủ nghĩa xã hội”.", era: 6 }
+    ];
+
+    const CLOZE_ITEMS = [
+      { prompt: "Từ nền “Phật giáo chức năng” thời du nhập, Phật giáo chuyển hóa thành “________” khi đất nước giành độc lập tự chủ.", ans: ["phật giáo thế sự"], hint: "4 chữ, bắt đầu bằng 'Phật giáo...'" },
+      { prompt: "Mâu Tử viết trong tác phẩm ________: “Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân”.", ans: ["lý hoặc luận"], hint: "3 chữ, bắt đầu bằng 'Lý...'" },
+      { prompt: "Trong thời Bắc thuộc, trung tâm ________ đóng vai trò nuôi dưỡng tâm linh và chống đồng hóa.", ans: ["luy lâu"], hint: "2 chữ, bắt đầu bằng 'Luy...'" },
+      { prompt: "Thiền sư Pháp Thuận đúc kết cương lĩnh hộ quốc an dân trong bài thơ ________.", ans: ["quốc tộ"], hint: "2 chữ, bắt đầu bằng 'Quốc...'" },
+      { prompt: "Chính sách thời nhà Lý biến chùa chiền thành trung tâm cộng đồng là: “Đất vua – chùa làng – ________”.", ans: ["phong cảnh bụt"], hint: "3 chữ, bắt đầu bằng 'phong...'" },
+      { prompt: "Năm 1042, vua Lý Thái Tông ban hành bộ luật ________ đưa tinh thần Thập thiện và hiếu sinh vào xét xử.", ans: ["hình thư"], hint: "2 chữ, bắt đầu bằng 'Hình...'" },
+      { prompt: "Lý Thường Kiệt áp dụng giáo lý ________ và tinh thần “khoan nhân” để giáo hóa nhân dân Thanh Hóa.", ans: ["lục độ"], hint: "2 chữ, bắt đầu bằng 'Lục...'" },
+      { prompt: "Quốc sư ________ căn dặn vua Trần Thái Tông phải lấy lòng dân làm lòng của mình.", ans: ["trúc lâm viên chứng", "viên chứng"], hint: "Bắt đầu bằng 'Trúc Lâm Viên...'" },
+      { prompt: "Thiền phái Trúc Lâm Yên Tử đề cao triết lý “Cư trần lạc đạo” và “________”.", ans: ["hòa quang đồng trần"], hint: "4 chữ, bắt đầu bằng 'Hòa quang...'" },
+      { prompt: "________ là biểu tượng của tinh thần dân chủ Phật giáo thời nhà Trần.", ans: ["hội nghị diên hồng", "diên hồng"], hint: "Bắt đầu bằng 'Hội nghị Diên...'" },
+      { prompt: "Phong trào phục hưng Phật giáo thời Lê Trung Hưng – Tây Sơn tiêu biểu có Thiền sư Chân Nguyên và cư sĩ ________.", ans: ["ngô thì nhậm"], hint: "3 chữ, bắt đầu bằng 'Ngô...'" },
+      { prompt: "Giáo hội Phật giáo Việt Nam thống nhất năm 1981 giương cao ngọn cờ “Đạo pháp – Dân tộc – ________”.", ans: ["chủ nghĩa xã hội"], hint: "4 chữ, bắt đầu bằng 'Chủ nghĩa...'" }
+    ];
+
+    const EXAM_PARTS = [
+      {
+        id: "intro",
+        title: "MỞ BÀI — Khái niệm “Hộ quốc an dân” & Cơ sở tư tưởng (2.0 điểm)",
+        maxPts: 2.0,
+        placeholder: "Nêu bước chuyển Phật giáo chức năng → Phật giáo thế sự; phương châm sống đạo = yêu nước; giải thích Hộ quốc, An dân và mối quan hệ biện chứng; cơ sở giáo lý (Duyên khởi, Vô ngã, Từ bi, Trí tuệ, Thập thiện, Lục độ) & câu nói Mâu Tử trong Lý hoặc luận...",
+        keywords: [
+          { label: "Phật giáo chức năng → thế sự", match: ["chức năng", "thế sự"] },
+          { label: "Sống đạo = yêu nước", match: ["yêu nước", "phụng đạo"] },
+          { label: "Hộ quốc & An dân (biện chứng)", match: ["chủ quyền", "biện chứng", "an lạc"] },
+          { label: "Duyên khởi, Vô ngã, Từ bi, Thập thiện, Lục độ", match: ["duyên khởi", "vô ngã", "từ bi", "thập thiện", "lục độ"] },
+          { label: "Mâu Tử / Lý hoặc luận", match: ["mâu tử", "lý hoặc luận", "cư gia", "tể quốc"] }
+        ],
+        model: "Chuyển hóa từ “Phật giáo chức năng” sang “Phật giáo thế sự”; phương châm sống đạo là yêu nước, yêu nước là phụng đạo. Hộ quốc (bảo vệ độc lập, chủ quyền, văn hóa, kiến thiết) và An dân (hòa bình, an lạc vật chất–đạo đức–tinh thần) có quan hệ biện chứng. Cơ sở tư tưởng: tiếp biến Duyên khởi, Vô ngã, Từ bi, Trí tuệ, Thập thiện, Lục độ với truyền thống yêu nước; dẫn Mâu Tử trong Lý hoặc luận (“Cư gia khả dĩ sự thân, tể quốc khả dĩ trị dân, độc lập khả dĩ trị thân”)."
+      },
+      {
+        id: "core",
+        title: "PHẦN I — Ba cốt lõi tinh thần “Hộ quốc an dân” (2.0 điểm)",
+        maxPts: 2.0,
+        placeholder: "Trình bày đủ 3 trụ cột: (1) Tồn vong PG gắn với tồn vong dân tộc; (2) Nội lực cộng sinh & quan hệ PG – Nhà nước vô vụ lợi; (3) Gắn tu thân, hiếu đạo với trách nhiệm công dân, bảo tồn bản sắc văn hóa...",
+        keywords: [
+          { label: "1. Tồn vong PG gắn dân tộc", match: ["tồn vong", "nguy biến", "nội sinh"] },
+          { label: "2. Cộng sinh & vô vụ lợi", match: ["cộng sinh", "vô vụ lợi", "không vụ lợi", "cố vấn"] },
+          { label: "3. Tu thân, hiếu đạo & công dân", match: ["tu thân", "hiếu đạo", "công dân"] },
+          { label: "Bảo tồn bản sắc văn hóa", match: ["bản sắc", "tiếng nói", "văn học", "đạo đức truyền thống"] }
+        ],
+        model: "1) Đặt sự tồn vong và phát triển của Phật giáo trong sự tồn vong của dân tộc (nguy biến dấn thân, hòa bình kiến thiết, nguồn lực nội sinh). 2) Phát huy nội lực cộng sinh và mối quan hệ Phật giáo – Nhà nước vô vụ lợi (cố vấn chính trị, ngoại giao, giáo dục, an sinh xã hội). 3) Gắn tu thân, hiếu đạo với trách nhiệm công dân và bảo tồn bản sắc văn hóa (tiếng nói, văn học, đạo đức truyền thống)."
+      },
+      {
+        id: "era1",
+        title: "PHẦN II (Nửa đầu) — Bắc thuộc, Ngô–Đinh–Tiền Lê & Nhà Lý (2.5 điểm)",
+        maxPts: 2.5,
+        placeholder: "Nêu dẫn chứng: (1) Bắc thuộc: Luy Lâu chống đồng hóa; (2) Ngô–Đinh–Tiền Lê: Ngô Chân Lưu (Khuông Việt), Pháp Thuận (Quốc tộ); (3) Nhà Lý: Vạn Hạnh, Lý Thái Tổ (Chiếu dời đô, Đất vua chùa làng), Hình thư 1042, Lý Thánh Tông thương phạm nhân, Lý Thường Kiệt (Lục độ, khoan nhân Thanh Hóa)...",
+        keywords: [
+          { label: "Bắc thuộc: Trung tâm Luy Lâu", match: ["luy lâu", "đồng hóa"] },
+          { label: "Ngô Chân Lưu (Khuông Việt)", match: ["ngô chân lưu", "khuông việt"] },
+          { label: "Pháp Thuận / Quốc tộ (dây mây, vô vi)", match: ["pháp thuận", "quốc tộ", "dây mây", "vô vi"] },
+          { label: "Vạn Hạnh / Chiếu dời đô / Đất vua chùa làng", match: ["vạn hạnh", "chiếu dời đô", "thăng long", "chùa làng", "phong cảnh bụt"] },
+          { label: "Hình thư (1042) / Lý Thánh Tông", match: ["1042", "hình thư", "hiếu sinh", "phạm nhân"] },
+          { label: "Lý Thường Kiệt / Lục độ / Thanh Hóa", match: ["lý thường kiệt", "khoan nhân", "thanh hóa"] }
+        ],
+        model: "• Bắc thuộc: “Phật giáo chức năng”, trung tâm Luy Lâu bảo tồn văn hóa, chống đồng hóa.\n• Ngô–Đinh–Tiền Lê: “Phật giáo thế sự”; Ngô Chân Lưu (Khuông Việt); Pháp Thuận viết Quốc tộ trả lời Lê Đại Hành (dây mây, đức vô vi, thuận lòng dân).\n• Nhà Lý (thuần từ nhất): Vạn Hạnh đưa Lý Công Uẩn lên ngôi; Chiếu dời đô về Thăng Long; “Đất vua – chùa làng – phong cảnh Bụt”; Hình thư (1042, Lý Thái Tông) thấm Thập thiện & hiếu sinh; Lý Thánh Tông thương phạm nhân như con; Lý Thường Kiệt áp dụng Lục độ & “khoan nhân” giáo hóa dân Thanh Hóa."
+      },
+      {
+        id: "era2",
+        title: "PHẦN II (Nửa sau) — Nhà Trần, Lê–Nguyễn & Cận–Hiện đại (2.5 điểm)",
+        maxPts: 2.5,
+        placeholder: "Nêu dẫn chứng: (4) Nhà Trần: Trúc Lâm Viên Chứng, Trần Nhân Tông lập Trúc Lâm Yên Tử (Cư trần lạc đạo, Hòa quang đồng trần), 3 lần thắng Nguyên–Mông, Diên Hồng, phá bỏ dâm từ; (5) Lê–Nguyễn: Chân Nguyên, Ngô Thì Nhậm; (6) Chấn hưng đầu TK XX, 1963 Thích Quảng Đức, 1981 GHPGVN...",
+        keywords: [
+          { label: "Trúc Lâm Viên Chứng (lòng dân)", match: ["viên chứng", "lòng dân", "trần thái tông"] },
+          { label: "Trần Nhân Tông / Trúc Lâm Yên Tử", match: ["trần nhân tông", "yên tử", "cư trần lạc đạo", "hòa quang đồng trần"] },
+          { label: "Nguyên–Mông / Diên Hồng / Dâm từ", match: ["nguyên", "mông", "diên hồng", "dâm từ"] },
+          { label: "Lê–Nguyễn: Chân Nguyên, Ngô Thì Nhậm", match: ["chân nguyên", "ngô thì nhậm", "thôn dã", "tây sơn"] },
+          { label: "Chấn hưng / 1963 Thích Quảng Đức", match: ["chấn hưng", "1963", "thích quảng đức", "bất bạo động"] },
+          { label: "1981 GHPGVN / Đạo pháp – Dân tộc – CNXH", match: ["1981", "giáo hội", "đạo pháp", "chủ nghĩa xã hội"] }
+        ],
+        model: "• Nhà Trần (Hào khí Đông A): lời dặn Quốc sư Trúc Lâm Viên Chứng với Trần Thái Tông; Phật hoàng Trần Nhân Tông lập Thiền phái Trúc Lâm Yên Tử (“Cư trần lạc đạo”, “Hòa quang đồng trần”); 3 lần thắng Nguyên–Mông; Hội nghị Diên Hồng (dân chủ Phật giáo); khuyên dân phá bỏ dâm từ, thực hành Thập thiện.\n• Lê–Nguyễn: Lê sơ lui về thôn dã giữ đạo đức làng xã; Lê Trung Hưng & Tây Sơn phục hưng với Thiền sư Chân Nguyên, cư sĩ Ngô Thì Nhậm.\n• Cận–Hiện đại: Chấn hưng Phật giáo đầu TK XX; 2 cuộc kháng chiến; phong trào bất bạo động 1963 (Bồ tát Thích Quảng Đức); thống nhất GHPGVN năm 1981 (“Đạo pháp – Dân tộc – Chủ nghĩa xã hội”)."
+      },
+      {
+        id: "outro",
+        title: "KẾT LUẬN — Nguyên lý bất biến & Trách nhiệm thời hội nhập (1.0 điểm)",
+        maxPts: 1.0,
+        placeholder: "Khẳng định nguyên lý bất biến: Yêu nước là yêu đạo, sống đạo là phụng sự dân tộc; trách nhiệm người con Phật thời công nghiệp hóa, hội nhập quốc tế (chuyển hóa nội tâm thành nội lực, giới đức, trí tuệ, pháp luật)...",
+        keywords: [
+          { label: "Yêu nước là yêu đạo / Phụng sự dân tộc", match: ["yêu nước", "yêu đạo", "phụng sự dân tộc", "bất biến"] },
+          { label: "Công nghiệp hóa & Hội nhập quốc tế", match: ["công nghiệp hóa", "hội nhập"] },
+          { label: "Nội tâm thành nội lực / Giới đức / Pháp luật", match: ["nội tâm", "nội lực", "giới đức", "pháp luật", "bền vững"] }
+        ],
+        model: "Nguyên lý bất biến: Yêu nước là yêu đạo, sống đạo chính là phụng sự dân tộc. Trong thời đại công nghiệp hóa và hội nhập quốc tế, mỗi người con Phật cần chuyển hóa nội tâm thành nội lực, trau dồi giới đức, phát huy trí tuệ, chấp hành pháp luật và cống hiến cho sự phát triển bền vững của đất nước."
+      }
+    ];
+
+    // =========================================================
+    // 3. STATE & HELPERS
+    // =========================================================
+    const STORAGE_KEY = "lichsu_hoquocandan_v1";
+    let state = { learned: [], starred: [], bestExam: null };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.learned) && Array.isArray(saved.starred)) state = saved;
+    } catch (e) {}
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStatsBar();
+    }
+
+    function isLearned(id) { return state.learned.includes(id); }
+    function isStarred(id) { return state.starred.includes(id); }
+    function toggleLearned(id) {
+      state.learned = isLearned(id) ? state.learned.filter(x => x !== id) : [...state.learned, id];
+      saveState();
+    }
+    function toggleStarred(id) {
+      state.starred = isStarred(id) ? state.starred.filter(x => x !== id) : [...state.starred, id];
+      saveState();
+    }
+
+    function updateStatsBar() {
+      document.getElementById("stat-learned").textContent = state.learned.length;
+      document.getElementById("stat-starred").textContent = state.starred.length;
+      document.getElementById("stat-best").textContent = state.bestExam !== null ? `${state.bestExam}/10` : "—";
+    }
+
+    function normVN(str) {
+      return (str || "").normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+
+    function noDia(str) {
+      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================
+    // 4. TAB NAVIGATION
+    // =========================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "flashcards") buildFlashcardDeck(false);
+        if (btn.dataset.tab === "quiz" && !quizState.current) loadNextQuiz();
+      });
+    });
+
+    // =========================================================
+    // 5. TAB 1: ACTIVE RECALL KEYWORD MASKING
+    // =========================================================
+    const kwSpans = Array.from(document.querySelectorAll(".kw"));
+    kwSpans.forEach(sp => {
+      sp.addEventListener("click", () => {
+        if (sp.classList.contains("masked")) {
+          sp.classList.remove("masked");
+          sp.classList.add("revealed");
+        } else {
+          sp.classList.remove("revealed");
+          sp.classList.add("masked");
+        }
+      });
+    });
+
+    document.getElementById("btn-mask-all").addEventListener("click", () => {
+      kwSpans.forEach(sp => {
+        sp.classList.remove("revealed");
+        sp.classList.add("masked");
+      });
+    });
+
+    document.getElementById("btn-reveal-all").addEventListener("click", () => {
+      kwSpans.forEach(sp => sp.classList.remove("masked", "revealed"));
+    });
+
+    // =========================================================
+    // 6. TAB 3: FLASHCARDS 3D
+    // =========================================================
+    let fcDeck = FLASHCARDS.slice();
+    let fcIndex = 0;
+
+    function buildFlashcardDeck(doShuffle = false) {
+      const mode = document.getElementById("fc-deck").value;
+      let list = FLASHCARDS.slice();
+      if (["base", "early", "ly", "tran", "modern"].includes(mode)) list = list.filter(x => x.cat === mode);
+      else if (mode === "unlearned") list = list.filter(x => !isLearned(x.id));
+      else if (mode === "starred") list = list.filter(x => isStarred(x.id));
+      if (doShuffle) list = shuffle(list);
+      fcDeck = list;
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById("fc-card");
+      cardEl.classList.remove("flipped");
+
+      if (!fcDeck.length) {
+        document.getElementById("fc-progress").textContent = "0 / 0";
+        document.getElementById("fc-q").textContent = "Bộ thẻ hiện đang trống — Hãy chọn bộ khác ở menu trên.";
+        document.getElementById("fc-a").textContent = "Trống";
+        document.getElementById("fc-note").textContent = "";
+        return;
+      }
+
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+
+      const item = fcDeck[fcIndex];
+      document.getElementById("fc-progress").textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-front-id").textContent = `#${item.id}`;
+      document.getElementById("fc-front-cat").textContent = item.catLabel;
+      document.getElementById("fc-q").textContent = item.q;
+      document.getElementById("fc-back-id").textContent = `#${item.id}`;
+      document.getElementById("fc-back-cat").textContent = item.catLabel;
+      document.getElementById("fc-a").textContent = item.a;
+      document.getElementById("fc-note").textContent = item.note;
+
+      document.getElementById("fc-star").textContent = isStarred(item.id) ? "★ Đã lưu Cần ôn" : "☆ Đánh dấu cần ôn";
+      document.getElementById("fc-learned").textContent = isLearned(item.id) ? "✓ Đã thuộc" : "○ Đánh dấu đã thuộc";
+    }
+
+    document.getElementById("fc-card").addEventListener("click", () => document.getElementById("fc-card").classList.toggle("flipped"));
+    document.getElementById("fc-deck").addEventListener("change", () => buildFlashcardDeck(false));
+    document.getElementById("fc-shuffle").addEventListener("click", () => buildFlashcardDeck(true));
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIndex--; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIndex++; renderFlashcard(); });
+    document.getElementById("fc-star").addEventListener("click", () => { if (fcDeck.length) { toggleStarred(fcDeck[fcIndex].id); renderFlashcard(); } });
+    document.getElementById("fc-learned").addEventListener("click", () => { if (fcDeck.length) { toggleLearned(fcDeck[fcIndex].id); fcIndex++; renderFlashcard(); } });
+
+    // =========================================================
+    // 7. TAB 4: QUIZ (MC + CLASSIFY 6 ERAS + CLOZE)
+    // =========================================================
+    const quizState = { current: null, answered: false, streak: 0, correct: 0, total: 0, lastIdx: -1 };
+
+    function updateQuizUI() {
+      document.getElementById("quiz-streak").textContent = quizState.streak;
+      document.getElementById("quiz-score").textContent = `${quizState.correct}/${quizState.total}`;
+    }
+
+    function pickNonRepeat(arr) {
+      let idx = Math.floor(Math.random() * arr.length);
+      if (arr.length > 1 && idx === quizState.lastIdx) idx = (idx + 1) % arr.length;
+      quizState.lastIdx = idx;
+      return arr[idx];
+    }
+
+    function loadNextQuiz() {
+      const mode = document.getElementById("quiz-mode").value;
+      quizState.answered = false;
+
+      const labelEl = document.getElementById("quiz-label");
+      const qEl = document.getElementById("quiz-question");
+      const extraEl = document.getElementById("quiz-extra");
+      const mcArea = document.getElementById("quiz-mc-area");
+      const typeArea = document.getElementById("quiz-type-area");
+      const fb = document.getElementById("quiz-feedback");
+      const nextBtn = document.getElementById("quiz-next-btn");
+
+      fb.className = "feedback-banner";
+      fb.innerHTML = "";
+      nextBtn.style.display = "none";
+      extraEl.textContent = "";
+
+      if (mode === "cloze-type") {
+        const item = pickNonRepeat(CLOZE_ITEMS);
+        quizState.current = item;
+        mcArea.style.display = "none";
+        typeArea.style.display = "block";
+        labelEl.textContent = "Điền từ khóa lịch sử còn thiếu vào chỗ trống:";
+        qEl.textContent = item.prompt;
+        const inp = document.getElementById("quiz-type-input");
+        inp.value = "";
+        inp.disabled = false;
+        setTimeout(() => inp.focus(), 40);
+        return;
+      }
+
+      mcArea.style.display = "grid";
+      typeArea.style.display = "none";
+
+      if (mode === "classify") {
+        const item = pickNonRepeat(CLASSIFY_ITEMS);
+        quizState.current = item;
+        mcArea.className = "options-grid three-cols";
+        labelEl.textContent = "Dẫn chứng lịch sử dưới đây thuộc THỜI KỲ nào? (Nhấn phím 1–6 chọn nhanh)";
+        qEl.textContent = item.text;
+        mcArea.innerHTML = ERAS.map(er => `
+          <button class="opt-btn" data-era="${er.id}" style="border-left:3px solid ${er.color};">
+            <span class="opt-key">${er.id}</span>
+            <span>${er.name.replace(/^\d+\.\s*/, "")}</span>
+          </button>
+        `).join("");
+        mcArea.querySelectorAll(".opt-btn").forEach(b => {
+          b.addEventListener("click", () => handleClassify(b, Number(b.dataset.era)));
+        });
+        return;
+      }
+
+      // mc-facts
+      const item = pickNonRepeat(MC_QUESTIONS);
+      quizState.current = item;
+      mcArea.className = "options-grid";
+      labelEl.textContent = "Trắc nghiệm kiến thức trọng tâm:";
+      qEl.textContent = item.q;
+      const keys = ["A", "B", "C", "D"];
+      mcArea.innerHTML = item.opts.map((opt, idx) => `
+        <button class="opt-btn" data-idx="${idx}">
+          <span class="opt-key">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+      mcArea.querySelectorAll(".opt-btn").forEach(b => {
+        b.addEventListener("click", () => handleMC(b, Number(b.dataset.idx)));
+      });
+    }
+
+    function handleMC(btn, idx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total++;
+      const cur = quizState.current;
+      const ok = idx === cur.ans;
+
+      document.querySelectorAll("#quiz-mc-area .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.idx) === cur.ans) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Chính xác!</strong> ${cur.exp}`;
+      } else {
+        quizState.streak = 0;
+        btn.classList.add("wrong");
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Chưa đúng!</strong> ${cur.exp}`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    }
+
+    function handleClassify(btn, eraId) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total++;
+      const cur = quizState.current;
+      const ok = eraId === cur.era;
+      const eraName = ERAS.find(e => e.id === cur.era).name;
+
+      document.querySelectorAll("#quiz-mc-area .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.era) === cur.era) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Chuẩn xác!</strong> Dẫn chứng này thuộc <strong>${eraName}</strong>.`;
+      } else {
+        quizState.streak = 0;
+        btn.classList.add("wrong");
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Nhầm thời kỳ rồi!</strong> Đáp án đúng là <strong>${eraName}</strong>.`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    }
+
+    document.getElementById("quiz-type-form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (quizState.answered) { loadNextQuiz(); return; }
+      const inp = document.getElementById("quiz-type-input");
+      const val = inp.value.trim();
+      if (!val) return;
+
+      quizState.answered = true;
+      quizState.total++;
+      inp.disabled = true;
+
+      const cur = quizState.current;
+      const uNorm = normVN(val);
+      const uNoDia = noDia(val);
+      const ok = cur.ans.some(a => normVN(a) === uNorm || noDia(a) === uNoDia);
+      const fb = document.getElementById("quiz-feedback");
+
+      if (ok) {
+        quizState.correct++;
+        quizState.streak++;
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `<strong>✓ Rất chính xác!</strong> Đáp án: <strong>${cur.ans[0]}</strong>.`;
+      } else {
+        quizState.streak = 0;
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>✗ Chưa khớp!</strong> Đáp án đúng là: <strong>${cur.ans[0]}</strong>.`;
+      }
+      updateQuizUI();
+      document.getElementById("quiz-next-btn").style.display = "inline-flex";
+    });
+
+    document.getElementById("quiz-hint-btn").addEventListener("click", () => {
+      if (quizState.current && quizState.current.hint) {
+        document.getElementById("quiz-extra").textContent = "💡 Gợi ý: " + quizState.current.hint;
+      }
+    });
+
+    document.getElementById("quiz-new").addEventListener("click", loadNextQuiz);
+    document.getElementById("quiz-next-btn").addEventListener("click", loadNextQuiz);
+    document.getElementById("quiz-mode").addEventListener("change", loadNextQuiz);
+
+    // =========================================================
+    // 8. TAB 5: ESSAY PRACTICE & KEYWORD AUTO-GRADER
+    // =========================================================
+    let showLiveKw = false;
+    let examTimerId = null;
+    let examSecLeft = 25 * 60;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderExamParts() {
+      const wrap = document.getElementById("exam-parts-wrap");
+      wrap.innerHTML = EXAM_PARTS.map(part => `
+        <div class="exam-part" id="ep-${part.id}">
+          <div class="exam-part-head">
+            <label for="ta-${part.id}">${part.title}</label>
+            <span id="pts-${part.id}" style="font-size:0.84rem; color:var(--accent-gold); font-weight:700;"></span>
+          </div>
+          <textarea id="ta-${part.id}" placeholder="${part.placeholder}"></textarea>
+          <div class="kw-checklist" id="kwc-${part.id}" style="display:${showLiveKw ? "flex" : "none"};">
+            ${part.keywords.map((k, idx) => `<span class="kw-pill" id="kwp-${part.id}-${idx}">${k.label}</span>`).join("")}
+          </div>
+          <div class="model-reveal" id="mod-${part.id}">
+            <strong>📄 Dàn ý chuẩn để đối chiếu:</strong><br />${part.model.replace(/\n/g, "<br />")}
+          </div>
+        </div>
+      `).join("");
+
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`ta-${part.id}`).addEventListener("input", () => {
+          if (showLiveKw) scanKeywords(false);
+        });
+      });
+    }
+
+    function checkKwMatch(text, matchList) {
+      const tLow = normVN(text);
+      const tNo = noDia(text);
+      return matchList.some(m => tLow.includes(m.toLowerCase()) || tNo.includes(noDia(m)));
+    }
+
+    function scanKeywords(isFinal) {
+      let totalHits = 0;
+      let totalKws = 0;
+      let totalScore = 0;
+
+      EXAM_PARTS.forEach(part => {
+        const text = document.getElementById(`ta-${part.id}`).value;
+        let partHits = 0;
+        part.keywords.forEach((k, idx) => {
+          totalKws++;
+          const hit = checkKwMatch(text, k.match);
+          const pill = document.getElementById(`kwp-${part.id}-${idx}`);
+          pill.classList.remove("hit", "miss");
+          if (hit) {
+            partHits++;
+            totalHits++;
+            pill.classList.add("hit");
+          } else if (isFinal) {
+            pill.classList.add("miss");
+          }
+        });
+
+        const partPts = Number(((partHits / part.keywords.length) * part.maxPts).toFixed(2));
+        totalScore += partPts;
+        if (isFinal) {
+          document.getElementById(`pts-${part.id}`).textContent = `Đạt ${partHits}/${part.keywords.length} ý (${partPts}/${part.maxPts}đ)`;
+          document.getElementById(`kwc-${part.id}`).style.display = "flex";
+          document.getElementById(`mod-${part.id}`).style.display = "block";
+        }
+      });
+
+      document.getElementById("exam-kw-live").textContent = `${totalHits} / ${totalKws} ý cốt lõi`;
+
+      if (isFinal) {
+        if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+        const finalScore = Number(totalScore.toFixed(1));
+        if (state.bestExam === null || finalScore > state.bestExam) {
+          state.bestExam = finalScore;
+          saveState();
+        }
+
+        let msg = "Hãy rà kỹ các nhãn đỏ còn thiếu và nhẩm lại 6 thời kỳ trước khi viết lượt mới nhé!";
+        if (finalScore >= 9) msg = "Quá xuất sắc! Bạn đã nắm trọn 3 trụ cột và toàn bộ dẫn chứng 6 thời kỳ lịch sử!";
+        else if (finalScore >= 7.5) msg = "Rất chắc tay! Bổ sung thêm vài tên riêng hoặc mốc năm còn thiếu là đạt điểm tối đa.";
+        else if (finalScore >= 5) msg = "Khung bài đã ổn, hãy nạp thêm dẫn chứng thời Lý, Trần và Hiện đại nhé.";
+
+        const box = document.getElementById("exam-result-box");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size:0.86rem; color:var(--text-muted);">ĐỘ PHỦ Ý TỰ LUẬN (${totalHits}/${totalKws} Ý &amp; DẪN CHỨNG CỐT LÕI)</div>
+          <div class="big-score">${finalScore} / 10 điểm</div>
+          <div style="margin-top:6px; color:#e2e8f0;">${msg}</div>
+        `;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.getElementById("btn-toggle-live-kw").addEventListener("click", function() {
+      showLiveKw = !showLiveKw;
+      this.classList.toggle("btn-warn", showLiveKw);
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`kwc-${part.id}`).style.display = showLiveKw ? "flex" : "none";
+      });
+      if (showLiveKw) scanKeywords(false);
+      else document.getElementById("exam-kw-live").textContent = "Đang ẩn (nộp bài để xem)";
+    });
+
+    document.getElementById("btn-start-timer").addEventListener("click", () => {
+      if (examTimerId) clearInterval(examTimerId);
+      examSecLeft = 25 * 60;
+      document.getElementById("exam-timer").textContent = formatTime(examSecLeft);
+      examTimerId = setInterval(() => {
+        examSecLeft--;
+        document.getElementById("exam-timer").textContent = formatTime(Math.max(0, examSecLeft));
+        if (examSecLeft <= 0) {
+          clearInterval(examTimerId);
+          examTimerId = null;
+          scanKeywords(true);
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btn-grade-exam").addEventListener("click", () => scanKeywords(true));
+
+    document.getElementById("btn-clear-exam").addEventListener("click", () => {
+      EXAM_PARTS.forEach(part => {
+        document.getElementById(`ta-${part.id}`).value = "";
+        document.getElementById(`pts-${part.id}`).textContent = "";
+        document.getElementById(`mod-${part.id}`).style.display = "none";
+        document.getElementById(`kwc-${part.id}`).style.display = showLiveKw ? "flex" : "none";
+        part.keywords.forEach((_, idx) => {
+          document.getElementById(`kwp-${part.id}-${idx}`).classList.remove("hit", "miss");
+        });
+      });
+      document.getElementById("exam-result-box").style.display = "none";
+      document.getElementById("exam-kw-live").textContent = showLiveKw ? "0 / 24 ý cốt lõi" : "Đang ẩn (nộp bài để xem)";
+    });
+
+    // =========================================================
+    // 9. KEYBOARD SHORTCUTS & RESET
+    // =========================================================
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      if (document.getElementById("tab-flashcards").classList.contains("active")) {
+        if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-card").classList.toggle("flipped"); }
+        if (e.code === "ArrowRight") { fcIndex++; renderFlashcard(); }
+        if (e.code === "ArrowLeft") { fcIndex--; renderFlashcard(); }
+        if (e.key === "1" && fcDeck.length) { toggleStarred(fcDeck[fcIndex].id); renderFlashcard(); }
+        if (e.key === "2" && fcDeck.length) { toggleLearned(fcDeck[fcIndex].id); fcIndex++; renderFlashcard(); }
+        return;
+      }
+
+      if (document.getElementById("tab-quiz").classList.contains("active")) {
+        if (e.key === "Enter" && quizState.answered) {
+          e.preventDefault();
+          loadNextQuiz();
+          return;
+        }
+        if (document.getElementById("quiz-mode").value === "classify" && !quizState.answered && ["1", "2", "3", "4", "5", "6"].includes(e.key)) {
+          const btn = document.querySelector(`#quiz-mc-area .opt-btn[data-era="${e.key}"]`);
+          if (btn) btn.click();
+        }
+      }
+    });
+
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ ôn tập đã lưu của Câu 2 không?")) {
+        state = { learned: [], starred: [], bestExam: null };
+        saveState();
+        alert("Đã đặt lại tiến độ!");
+      }
+    });
+
+    // Init
+    updateStatsBar();
+    renderExamParts();
+  </script>
+</body>
+</html>
